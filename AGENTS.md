@@ -1,0 +1,62 @@
+# AGENTS.md: context for AI agents working on jobwatcher India
+
+The one source of project context for every AI assistant (`CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md` only point here). For people: [README.md](README.md).
+
+## What it is for
+
+It collects **full-time jobs in India for graduates and juniors** in four fields: computer science (B.Tech), BCA, law (LLB, BA LLB) and mechanical engineering. It runs only on GitHub Actions, every 20 minutes. It began on 30 December 2026 as a copy of the engine of the public project `jobwatcher` (Europe, student jobs); the two are separate and share nothing at run time.
+
+Two goals rank above everything else: **never get blocked by a site**, and **never flood or lose alerts**.
+
+## Decisions of the owner
+
+- **Phone alerts are off.** Jobs are only collected and saved until the owner says otherwise. Don't set `enabled = true` under `[notify.ntfy]` on your own.
+- Each field has its own ntfy topic, kept only as a GitHub secret. Never write a topic into a file, log or commit: the repository is public.
+- Every 20 minutes.
+- For now only employers from jobwatcher's list that have jobs in India. Employers from India itself follow when the owner says so.
+- Nothing runs in the background on the owner's PC.
+
+## How a job is judged
+
+1. **Place** (`filters.locations`, `Filters._in_india`): must name a place in India. ", IN" alone is Indiana, "TN, IN" is Tamil Nadu. A job without a place is looked up on its own page and dropped if that names none either.
+2. **Title:** `filters.exclude` (internships, part time), then `filters.level` (senior words, and years in the title).
+3. **Field** (`[topics.*]`, `fields.topics_of`): `words` minus `avoid`. One job may be in two fields. For `settings.open_titles` ("Graduate Engineer Trainee") the degrees named in the ad decide.
+4. **Experience** (`[experience] max_years`, `fields.years_asked`): the ad's whole text is read once (`job_text.py`, by the same public interface as the list where there is one). "2-5 years" counts as 2; several demands count as the highest. "Not stated" stays in. Titles that say graduate or trainee stay in whatever the text says.
+
+A company's first check saves its jobs silently. They stand on the pages at once as "not checked yet", and leave when their text was read and asks for more (`watcher.read_asks`: 80 ads a round, 6 per site).
+
+In the code the one search is still called "student" (tables, function arguments), as in jobwatcher. It means "the search of this project".
+
+## Politeness rules
+
+- One 403 or 429 and that site is left alone for the run. Never work around a refusal, a bot check or robots.txt: no browser imitation, no proxies, no other addresses.
+- Never contact Workable with guessed names, JOIN's bulk list or Remotive's feed; Glassdoor and Naukri pages not by program.
+- Pauses between requests are in `http.py` (lanes per system) and `config.toml` (`request_gap_seconds`, `check_every_minutes`). Workday refuses quickly; keep it at 120 minutes.
+- An answer without its list is an error, not "0 jobs". Compare with the site's own count before and after adding a company.
+
+## Sources
+
+- SmartRecruiters is asked with `country = "in"`, Eightfold with `location = "India"`, Phenom and Siemens with the search word "India". All others give their whole or newest list, and the filter picks India.
+- Oracle and Workday give the newest 100 jobs of the whole world.
+- SuccessFactors lists only a title with the town in front ("Pune Software Developer MH"); `Filters.town_in` reads it.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `config.toml` | All settings, words, the four fields and every company |
+| `src/jobwatcher/fields.py` | Fields, years of experience, degrees |
+| `src/jobwatcher/job_text.py` | The whole text of one job |
+| `src/jobwatcher/config.py` | Loads the config; `Filters` |
+| `src/jobwatcher/watcher.py` | One round: read lists, save, judge, alert |
+| `src/jobwatcher/sources.py` | One reader per hiring system |
+| `src/jobwatcher/notify.py`, `alert_text.py` | Alerts, one ntfy channel per field |
+| `src/jobwatcher/open_page.py` | The pages `OPEN-CS.md`, `OPEN-BCA.md`, `OPEN-LAW.md`, `OPEN-MECHANICAL.md` and `open-jobs.json` |
+| `.github/workflows/watch.yml` | The run; keeps the database on the `state` branch |
+
+## Working here
+
+- `bash scripts/check.sh` must end with ALL GREEN. What is special here is tested in `tests/test_india.py`; add a line there for every changed word or rule.
+- Commit files by name. Never force-push `main`, never touch the `state` branch by hand.
+- Before a push search the staged files for ntfy topics and e-mail addresses.
+- After a push read the next report: `git fetch origin state`, `git show origin/state:README.md`.

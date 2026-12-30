@@ -1,0 +1,175 @@
+# Checks every career page in config.toml about every 20 minutes on GitHub's servers and saves the open
+# jobs for graduates in India, one page per field, on the "state" branch. Phone alerts are off (config.toml).
+#
+# The list of jobs already seen is kept in jobwatcher.db on the "state" branch.
+
+name: jobwatcher India
+
+on:
+  schedule:
+    # Every 20 minutes, at odd minutes: GitHub delays or drops runs set for busy times like :00 and :20.
+    - cron: "14,34,54 * * * *"
+  workflow_dispatch:          # started by hand (Actions tab), by the previous run, or by an outside cron service
+
+permissions:
+  contents: write   # to save jobwatcher.db on the state branch
+  actions: write    # to keep this schedule switched on, and to start the next run (fallback below)
+
+concurrency:
+  group: jobwatcher-india
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60   # check (max 25) + daily health check (max 20) + waiting for the next run (max 20)
+    steps:
+      - name: Note the start time
+        run: echo "RUN_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+
+      # Pause switch: while a file named PAUSED exists in the repository, runs do nothing at all
+      # (no checks, no re-enabling, no next run). Delete the file and click "Run workflow" to resume.
+      - name: Check the pause switch
+        run: |
+          if [ -f PAUSED ]; then
+            echo "PAUSED=1" >> "$GITHUB_ENV"
+            echo "Paused: the PAUSED file exists. Delete it and click Run workflow to resume." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # Never start from an empty database by accident: a run that starts empty because the state couldn't be
+      # loaded would overwrite all history when it saves. So a state branch
+      # that exists but can't be loaded stops the run (nothing checked, nothing saved; the next run
+      # tries again). Only a repository with no state branch at all starts fresh.
+      - name: Load the jobs already seen
+        if: env.PAUSED != '1'
+        run: |
+          for try in 1 2 3; do
+            if git fetch --quiet --depth=1 origin state; then fetched=1; break; fi
+            echo "Fetching the saved state failed (try $try of 3)."; sleep 20
+          done
+          if [ -z "$fetched" ]; then
+            if git ls-remote --exit-code --heads origin state > /dev/null 2>&1; then
+              echo "::error::The saved state exists but could not be loaded. Stopping so it isn't overwritten."
+              exit 1
+            fi
+            echo "No saved state yet: this run records today's jobs without alerts."
+            echo "STATE_OK=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          if git show FETCH_HEAD:jobwatcher.db.gz > /tmp/jobwatcher.db.gz 2>/dev/null; then
+            gunzip -c /tmp/jobwatcher.db.gz > jobwatcher.db
+          elif ! git show FETCH_HEAD:jobwatcher.db > jobwatcher.db 2>/dev/null; then   # before 2026-12-19
+            echo "::error::The state branch has no database. Stopping so it isn't overwritten."
+            exit 1
+          fi
+          saved=$(python3 -c "import sqlite3; print(sqlite3.connect('jobwatcher.db').execute('select count(*) from jobs').fetchone()[0])")
+          git show FETCH_HEAD:health-date.txt > health-date.txt 2>/dev/null || rm -f health-date.txt
+          git show FETCH_HEAD:health-attempt.txt > health-attempt.txt 2>/dev/null || rm -f health-attempt.txt
+          git show FETCH_HEAD:HEALTH.md > HEALTH.md 2>/dev/null || rm -f HEALTH.md
+          # The job-market log: one gzip file per day (market.py).
+          mkdir -p market
+          for f in $(git ls-tree --name-only FETCH_HEAD market/ 2>/dev/null); do git show "FETCH_HEAD:$f" > "$f"; done
+          echo "Market log: $(ls market | wc -l) day files, $(du -sh market | cut -f1)."
+          echo "Loaded $(du -h jobwatcher.db | cut -f1) of saved state ($saved jobs)."
+          echo "SAVED_JOBS=$saved" >> "$GITHUB_ENV"
+          echo "STATE_OK=1" >> "$GITHUB_ENV"
+
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e   # v6.8.0
+        if: env.PAUSED != '1'
+
+      - name: Check career pages
+        if: env.PAUSED != '1' && env.STATE_OK == '1'
+        timeout-minutes: 25   # a round takes ~5-10 min; this cap makes sure the steps below always run
+        env:
+          # One secret topic per field. Alerts stay off until config.toml says enabled = true under [notify.ntfy].
+          JOBWATCHER_NTFY_CS: ${{ secrets.JOBWATCHER_NTFY_CS }}
+          JOBWATCHER_NTFY_BCA: ${{ secrets.JOBWATCHER_NTFY_BCA }}
+          JOBWATCHER_NTFY_LAW: ${{ secrets.JOBWATCHER_NTFY_LAW }}
+          JOBWATCHER_NTFY_MECHANICAL: ${{ secrets.JOBWATCHER_NTFY_MECHANICAL }}
+        # Workday is read from each site's sitemap, with OpenSSL's standard cipher list (http.WIDE_CIPHER_HOSTS).
+        run: |
+          uv run --frozen jobwatcher check --summary last-run.md
+          uv run --frozen jobwatcher market --out MARKET.md || echo "::warning::The market summary failed."
+          uv run --frozen jobwatcher open --out OPEN.md --json open-jobs.json || echo "::warning::The page of open jobs failed."
+
+      # Sample saved links once per UTC day. A failed attempt leaves the previous report intact.
+      - name: Daily health check of every company
+        if: always() && env.PAUSED != '1' && env.STATE_OK == '1'
+        timeout-minutes: 6
+        continue-on-error: true
+        run: python3 scripts/daily_health.py
+
+      # Saved compressed (81 MB of SQLite is 20 MB gzipped; GitHub refuses files over 100 MB), and never
+      # when the database shrank to less than half of what was loaded: that would be a lost history.
+      - name: Save the jobs seen
+        if: always() && env.PAUSED != '1' && env.STATE_OK == '1'
+        run: |
+          [ -s jobwatcher.db ] || exit 0
+          now=$(python3 -c "import sqlite3; print(sqlite3.connect('jobwatcher.db').execute('select count(*) from jobs').fetchone()[0])")
+          if [ -n "$SAVED_JOBS" ] && [ "$now" -lt $(( SAVED_JOBS / 2 )) ]; then
+            echo "::error::Only $now jobs now against $SAVED_JOBS loaded: not saving over the history."
+            exit 1
+          fi
+          python3 -c "import sqlite3; c = sqlite3.connect('jobwatcher.db'); c.execute('VACUUM'); c.close()"
+          dir="$(mktemp -d)"
+          gzip -6 -c jobwatcher.db > "$dir/jobwatcher.db.gz"
+          size=$(stat -c %s "$dir/jobwatcher.db.gz")
+          echo "Saving $now jobs, $(( size / 1000000 )) MB compressed."
+          if [ "$size" -gt 80000000 ]; then
+            echo "::warning::The saved state is $(( size / 1000000 )) MB compressed; GitHub refuses files over 100 MB."
+          fi
+          if [ -f last-run.md ]; then cp last-run.md "$dir/README.md"; fi   # the report shows on the branch page
+          for f in HEALTH.md health-date.txt health-attempt.txt MARKET.md OPEN*.md open-jobs*.json; do if [ -f "$f" ]; then cp "$f" "$dir/"; fi; done
+          if [ -d market ]; then cp -r market "$dir/"; fi
+          # One commit with no parent, replaced each run, so the branch never grows. It is built in this
+          # checkout, which already holds the last saved state: the push then uploads only the files
+          # that changed (the database and today's market file), not every day of the market log again.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/state-index"
+          rm -f "$GIT_INDEX_FILE"
+          (cd "$dir" && git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree="$dir" add -A .)
+          tree=$(git write-tree)
+          commit=$(git -c user.name="jobwatcher" -c user.email="jobwatcher@users.noreply.github.com" \
+                   commit-tree "$tree" -m "Jobs seen up to $(date -u +%Y-%m-%dT%H:%MZ)")
+          git push --quiet --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" \
+              "$commit:refs/heads/state"
+
+      - name: Keep the schedule switched on
+        # GitHub turns off schedules in repositories with no activity for 60 days.
+        if: always() && env.PAUSED != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/${{ github.repository }}/actions/workflows/watch.yml/enable" || true
+
+      # Fallback while GitHub's own schedule does not fire (it can take hours or days to start on a
+      # new repository): each run starts the next one 20 minutes after it began. It steps aside as
+      # soon as scheduled runs appear, and never queues a second run, so the load on career sites
+      # stays at one round per 20 minutes. To stop everything: Actions > jobwatcher India > Disable workflow.
+      # Skipped when an outside service (e.g. cron-job.org) starts a run every 20 minutes:
+      # set the repository variable USE_EXTERNAL_CRON = true (Settings > Secrets and variables >
+      # Actions > Variables). Runs then end right after their check instead of waiting here.
+      - name: Start the next run (fallback while the schedule is not firing)
+        if: always() && env.PAUSED != '1' && vars.USE_EXTERNAL_CRON != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          last=$(gh run list --repo "$REPO" --workflow watch.yml --event schedule --limit 1 \
+                   --json createdAt --jq '.[0].createdAt // ""')
+          if [ -n "$last" ] && [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt 2700 ]; then
+            echo "GitHub's schedule is running (last scheduled run: $last), so no extra run is needed."
+            exit 0
+          fi
+          wait=$(( 1200 - ($(date +%s) - RUN_STARTED) ))
+          if [ "$wait" -gt 0 ]; then
+            echo "Waiting ${wait}s so runs stay 20 minutes apart."
+            sleep "$wait"
+          fi
+          queued=$(gh run list --repo "$REPO" --workflow watch.yml --status queued --json databaseId --jq 'length')
+          if [ "$queued" != "0" ]; then
+            echo "A run is already queued; not starting another."
+            exit 0
+          fi
+          gh workflow run watch.yml --repo "$REPO" --ref "$GITHUB_REF_NAME"
+          echo "Started the next run."

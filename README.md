@@ -1,0 +1,42 @@
+# jobwatcher India
+
+Looks at the career pages of about 600 employers every 20 minutes and collects **full-time jobs in India for graduates and juniors**, sorted into four fields:
+
+| Field | Page of open jobs (on the `state` branch) | Secret with its ntfy topic |
+|---|---|---|
+| Computer Science (B.Tech, B.E.) | `OPEN-CS.md` | `JOBWATCHER_NTFY_CS` |
+| BCA | `OPEN-BCA.md` | `JOBWATCHER_NTFY_BCA` |
+| Law (LLB, BA LLB) | `OPEN-LAW.md` | `JOBWATCHER_NTFY_LAW` |
+| Mechanical Engineering | `OPEN-MECHANICAL.md` | `JOBWATCHER_NTFY_MECHANICAL` |
+
+A job can be in two fields: most software jobs are open to B.Tech and to BCA graduates.
+
+**Phone alerts are off for now.** Jobs are only collected and saved.
+
+## What gets in
+
+- **Place:** only jobs that name a place in India.
+- **Level:** no senior, lead or manager titles and no internships. An ad that asks for more than 1 year of experience is taken out as soon as its text was read. An ad that doesn't say how many years it wants stays in and says "not stated".
+- **Field:** by the words in the title; for titles like "Graduate Engineer Trainee" by the degrees the ad names.
+
+All words are in [config.toml](config.toml) and can be changed there.
+
+## Start it on GitHub
+
+1. Create an empty **public** repository named `jobwatcher-india` (public repositories may use GitHub's machines free of charge) and push this folder.
+2. Open the **Actions** tab, choose **jobwatcher India** and press **Run workflow** once. The first check of every company only saves its jobs. It takes several runs until all companies had their turn.
+3. After that it runs by itself. The reports and lists are on the branch `state`.
+
+More punctual runs with cron-job.org: [CRON-SETUP.md](CRON-SETUP.md).
+
+## Switch the alerts on later
+
+1. In the ntfy app, subscribe to one long, random topic name per field.
+2. On GitHub: **Settings → Secrets and variables → Actions → New repository secret**, one per field, with the names in the table above.
+3. In `config.toml` under `[notify.ntfy]` set `enabled = true`.
+
+Only jobs that appear after that are alerted. A field without its secret stays silent. Never write a topic name into a file: whoever knows it can read along.
+
+## Pause
+
+Add an empty file named `PAUSED` to the repository. Delete it and press **Run workflow** to go on.

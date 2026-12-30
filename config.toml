@@ -1,0 +1,3328 @@
+# jobwatcher India: junior and graduate full-time jobs in India, in four fields.
+# Checked by GitHub Actions every 20 minutes (.github/workflows/watch.yml). What each part means: README.md and AGENTS.md.
+
+[settings]
+interval_minutes = 20
+database = "jobwatcher.db"
+market_log = "market"
+watcher = "india"
+notify_existing_on_first_run = false   # a company's first check only saves its jobs, it never alerts
+request_gap_seconds = 2                # pause between two requests to the same site
+max_parallel = 24
+retire = false                         # a company without matching jobs is checked once a day, never dropped
+# Words for career sites that can only be searched, not listed as a whole.
+search_terms = ["India"]
+# These titles are open to graduates of several fields, or say no field: the job's own text decides.
+open_titles = ["graduate engineer*", "graduate trainee*", "graduate apprentice*", "engineer trainee*", "engineering trainee*", "trainee engineer*",
+               "diploma engineer trainee*", "get", "management trainee*", "graduate program*", "graduate analyst*", "graduate associate*",
+               "campus hire*", "campus graduate*", "fresher*", "early career*", "new grad*", "university grad*", "apprentice*", "trainee*"]
+
+# Minutes between two checks of a company on these systems (the others: every round).
+[settings.check_every_minutes]
+workday = 120
+eightfold = 60
+phenom = 60
+embedded = 40
+dvinci = 60
+onlyfy = 60
+beesite = 40
+softgarden = 60
+personio = 40
+smartrecruiters = 40
+successfactors = 60
+hibob = 60
+cornerstone = 120
+oracle = 40
+
+# An ad that asks for more years than this isn't a job for a graduate. "0-2 years" counts as 0, "2-5 years" as 2.
+[experience]
+max_years = 1
+
+# ---------------------------------------------------------------------------------------------------------------
+# Phone alerts (ntfy). OFF: jobs are only collected and saved. To switch them on:
+# 1. choose one secret topic name per field and save them on GitHub (Settings > Secrets and variables > Actions)
+#    under the four names below; 2. set enabled = true. A field without its secret stays silent.
+# Never write a topic name into this file: the repository is public.
+[notify.ntfy]
+enabled = false
+server = "https://ntfy.sh"
+priority = 4
+
+[notify.ntfy.topics]
+cs = "env:JOBWATCHER_NTFY_CS"
+bca = "env:JOBWATCHER_NTFY_BCA"
+law = "env:JOBWATCHER_NTFY_LAW"
+mechanical = "env:JOBWATCHER_NTFY_MECHANICAL"
+
+# ---------------------------------------------------------------------------------------------------------------
+# The four fields. `words` in the title put a job into the field, `avoid` takes it out again.
+# A * allows more letters there. One job can be in two fields.
+[topics.cs]
+label = "Computer Science"
+words = ["software", "sw", "developer*", "development engineer*", "programmer*", "sde*", "swe", "sdet", "member of technical staff", "mts",
+         "full stack", "fullstack", "front end", "frontend", "back end", "backend", "web", "java", "javascript", "python", "golang", ".net", "dotnet", "c++",
+         "react*", "angular", "node*", "php", "android", "ios", "mobile app*", "mobile engineer*", "flutter",
+         "data engineer*", "data scien*", "data analy*", "data quality", "data platform*", "data associate*", "big data", "analytics", "machine learning", "ml", "mlops",
+         "ai", "artificial intelligence", "genai", "llm*", "nlp", "computer vision", "deep learning", "research engineer*", "quantitative developer*",
+         "cloud", "devops", "devsecops", "sre", "site reliability", "platform engineer*", "infrastructure engineer*", "kubernetes", "aws", "azure", "gcp",
+         "qa", "test engineer*", "test automation", "automation engineer*", "automation test*", "software test*", "tester*", "quality assurance engineer*",
+         "linux", "informatica", "mis coordinator*", "mis executive*", "mis analyst*", "technical specialist*", "technology specialist*", "database*", "dba", "sql", "etl", "power bi", "tableau", "bi developer*", "business intelligence",
+         "it", "information technology", "technical support*", "tech support*", "support engineer*", "application support*", "applications support*", "production support*",
+         "application engineer*", "application development", "network engineer*", "network operation*", "noc", "system engineer*", "systems engineer*",
+         "system admin*", "systems admin*", "systems analyst*", "system analyst*", "service desk", "help desk", "helpdesk",
+         "sap", "abap", "salesforce", "servicenow", "service now", "oracle", "erp", "rpa", "workday consultant*",
+         "cyber*", "security engineer*", "security analyst*", "information security", "infosec", "soc analyst*", "penetration test*",
+         "embedded", "firmware", "vlsi", "asic", "fpga", "rtl", "soc", "silicon", "physical design", "design verification", "dft", "verification engineer*",
+         "technology analyst*", "technology associate*", "technical analyst*", "technical associate*", "technical consultant*", "solution engineer*", "solutions engineer*",
+         "implementation engineer*", "integration engineer*", "forward deployed engineer*", "product engineer*", "computer*", "game*", "blockchain", "ui", "ux",
+         "robotics", "iot", "digital engineer*", "associate engineer*", "graduate engineer*", "engineer trainee*", "engineering trainee*", "trainee engineer*", "get"]
+avoid = ["sales", "account executive*", "account manage*", "marketing", "marketer*", "recruit*", "talent acquisition", "hr", "human resources", "business development", "presales", "pre sales",
+         "finance", "accountant*", "accounting", "tax", "payroll", "procurement", "supply chain", "warehouse", "mechanical", "civil", "electrical design*", "hvac",
+         "nurse*", "clinical", "medical", "teacher*", "tutor*", "content writer*", "copywriter*", "video editor*", "housekeep*", "chef*", "driver*", "receptionist*",
+         "search engine evaluator*", "rater*", "legal", "counsel", "social media", "community", "events", "ai train*", "training contributor*", "annotat*", "transport helpdesk", "facilit*", "maintenance technician*",
+         "vehicle test*", "crash", "powertrain", "chassis", "game presenter*", "computer operator*"]
+
+[topics.bca]
+label = "BCA"
+words = ["software developer*", "software engineer*", "software test*", "web developer*", "web designer*", "wordpress", "php", "java developer*", "python developer*",
+         "javascript", "react*", "angular", "node*", ".net", "dotnet", "full stack", "fullstack", "front end", "frontend", "back end", "backend", "android", "ios", "flutter",
+         "mobile app*", "application developer*", "app developer*", "programmer*", "junior developer*", "associate developer*", "trainee developer*",
+         "qa", "test engineer*", "tester*", "test analyst*", "manual test*", "automation test*",
+         "it support*", "it analyst*", "it engineer*", "it executive*", "it associate*", "it operations", "it service*", "it helpdesk", "information technology",
+         "technical support*", "tech support*", "product support*", "support engineer*", "support analyst*", "application support*", "applications support*", "production support*",
+         "desktop support*", "end user*", "service desk", "help desk", "helpdesk", "system admin*", "systems admin*", "system support*", "network support*", "network admin*", "noc",
+         "sql", "database admin*", "dba", "power bi", "data analyst*", "data associate*", "data operations", "data quality", "mis executive*", "mis analyst*",
+         "servicenow", "service now", "salesforce admin*", "salesforce developer*", "sap abap", "abap", "rpa",
+         "technology associate*", "technical associate*", "technical analyst*", "ui developer*", "soc analyst*"]
+avoid = ["sales", "account executive*", "account manage*", "marketing", "marketer*", "recruit*", "talent acquisition", "hr", "human resources", "business development", "presales", "pre sales",
+         "finance", "accountant*", "accounting", "tax", "payroll", "procurement", "supply chain", "mechanical", "civil", "electrical design*", "clinical", "medical",
+         "legal", "counsel", "embedded", "firmware", "asic", "fpga", "silicon", "phd", "machine learning", "facilit*", "vehicle test*", "search engine evaluator*", "rater*"]
+
+[topics.law]
+label = "Law"
+words = ["legal*", "law", "lawyer*", "counsel*", "attorney*", "advocate", "paralegal*", "litigation*", "solicitor*", "llb", "law graduate*",
+         "contracts", "contract management", "contract administrat*", "contract analyst*", "contract specialist*", "contract associate*", "contract review*", "contracting",
+         "contract drafting", "contract lifecycle", "clm", "company secretar*", "corporate secretar*", "secretarial", "corporate governance",
+         "compliance", "regulatory counsel", "regulatory compliance", "intellectual property", "patent*", "trademark*", "copyright", "ip associate*", "ip analyst*",
+         "data protection", "privacy analyst*", "privacy associate*", "privacy specialist*", "e discovery", "ediscovery", "document review*", "dispute*", "arbitration"]
+avoid = ["controller", "people operations", "liquidity", "forensic*", "global compliance", "tax", "compliance testing", "finance crime", "analytics", "customer*", "client advocate*", "developer advocate*", "patient*", "engineer*", "developer*", "software", "it compliance", "sap", "security compliance", "technology compliance",
+         "tax compliance", "trade compliance", "payroll", "accounting", "gst", "quality", "environment*", "ehs", "hse", "sales", "marketing", "recruit*",
+         "pharmacovigilance", "clinical", "drug", "manufactur*", "business system*", "billing dispute*", "payment dispute*", "chargeback*", "card dispute*", "in law"]
+
+[topics.mechanical]
+label = "Mechanical Engineering"
+words = ["mechanical*", "mechatronic*", "mech", "production engineer*", "production planning", "production trainee*", "manufacturing", "industrial engineer*", "method engineer*", "methods engineer*",
+         "cad", "cae", "cam", "cnc", "vmc", "solidworks", "catia", "creo", "ansys", "nastran", "autocad", "fea", "cfd", "nvh", "simulation engineer*", "finite element*",
+         "hvac", "piping", "thermal", "thermodynamic*", "fluid*", "stress engineer*", "stress analy*", "structural analy*", "design engineer*", "product design engineer*", "tool design*", "tooling",
+         "die casting", "casting*", "forging", "foundry", "press shop", "body in white", "biw", "sheet metal", "injection mold*", "injection mould*", "plastics", "welding*", "machining", "assembly engineer*",
+         "quality engineer*", "quality inspector*", "supplier quality", "maintenance engineer*", "maintenance trainee*", "plant engineer*", "plant maintenance", "process engineer*",
+         "automotive", "automobile", "vehicle*", "engine", "turbine*", "gearbox*", "powertrain", "chassis", "brake*", "suspension", "steering", "hydraulic*", "pneumatic*", "pump*", "compressor*", "valve*",
+         "service engineer*", "field service engineer*", "field engineer*", "commissioning", "erection", "site engineer*", "project engineer*", "npi", "npd", "lean", "metrology", "metallurg*",
+         "materials engineer*", "aerospace", "aerostructure*", "rotating equipment", "reliability engineer*", "supply chain engineer*", "graduate engineer*", "engineer trainee*", "engineering trainee*",
+         "trainee engineer*", "diploma engineer*", "get", "gd&t", "elevator*", "escalator*"]
+avoid = ["software", "sw", "firmware", "embedded", "electrical", "electronic*", "vlsi", "asic", "fpga", "rtl", "silicon", "pcb", "site reliability", "data", "ai", "machine learning", "cloud", "network*",
+         "it", "sap", "search engine*", "customer reliability", "sales", "marketing", "finance", "recruit*", "hr", "web", "java", "python", "full stack", "frontend", "backend",
+         "developer*", "devops", "civil", "technician*", "detailer*", "washer*", "driver*", "ambassador*", "cloud platform", "logic design", "circuit*", "physical design", "video",
+         "mixed signal", "ic design", "eda", "switchgear*", "transformer*", "hvdc", "account executive*", "application reliability", "functional", "d365", "charging", "garment", "softline*", "apparel", "business analyst*", "accountant*", "security", "database reliability", "kubernetes"]
+
+# ---------------------------------------------------------------------------------------------------------------
+# What a job must be, whatever its field.
+[filters]
+# A senior word drops a job, unless a junior word stands before it ("Graduate Engineer (Head Office)").
+level = ["senior", "sr", "snr", "lead", "leads", "leader*", "leading", "team lead*", "teamlead*", "tech lead*", "principal", "principle", "staff engineer*", "staff software*", "staff data*", "staff product*", "staff", "staffprincipal",
+         "manager*", "mgr", "management consultant*", "head", "director*", "vp", "svp", "evp", "avp", "vice president*", "assistant vice president*", "president", "chief", "cto", "ciso", "cio",
+         "architect*", "expert*", "distinguished", "fellow", "partner", "supervisor*", "superintendent*", "foreman", "general counsel", "deputy", "managing",
+         "mid level", "mid senior", "midlevel", "intermediate", "experienced", "seasoned", "professional ii", "professional iii",
+         "ii", "iii", "iv", "vi", "level 2", "level 3", "level 4", "level 5", "l3", "l4", "l5", "l6", "l7", "ic3", "ic4", "ic5", "p3", "p4", "p5", "e4", "e5", "e6", "e7", "t3", "t4", "t5",
+         "smts", "lmts", "pmts", "amts lead", "analyst 4", "sde 2", "sde2", "sde 3", "sde3", "sdet 2", "sdet 3", "engineer 2", "engineer 3", "engineer 4", "developer 2", "developer 3", "analyst 2", "analyst 3", "associate 2", "specialist 2", "specialist 3",
+         "tier 3", "grade 7", "grade 8", "grade 9"]
+# Not a full-time job for a graduate.
+exclude = ["intern", "interns", "internship*", "industrial trainee*", "summer trainee*", "working student*", "co op", "part time", "freelance*", "volunteer*", "talent pool", "talent community",
+           "talent network", "future opportunit*", "general application*", "speculative application*", "expression of interest", "walk in drive for experienced", "contractor", "trainer*", "professor*", "lecturer*",
+           "test job", "do not apply", "warehouse associate*", "security guard*", "security officer*"]
+# Where: only India. A place that names none of these is not in India; a job without a place is looked up on its own page.
+locations = ["india", "bharat", "ind",
+             "bengaluru", "bangalore", "blr", "hyderabad", "secunderabad", "telangana", "pune", "mumbai", "navi mumbai", "bombay", "thane", "airoli", "powai", "maharashtra", "nagpur", "nashik", "nasik",
+             "chakan", "pimpri", "chinchwad", "hinjewadi", "hinjawadi", "talegaon", "ranjangaon", "satara", "kolhapur", "solapur", "ahmednagar", "sambhaji nagar",
+             "chennai", "madras", "coimbatore", "tamil nadu", "tamilnadu", "madurai", "trichy", "tiruchirappalli", "hosur", "sriperumbudur", "oragadam", "vellore", "tirunelveli", "erode",
+             "delhi", "new delhi", "gurgaon", "gurugram", "noida", "greater noida", "ghaziabad", "faridabad", "manesar", "haryana", "sonipat", "panipat", "bahadurgarh", "ncr region",
+             "kolkata", "calcutta", "west bengal", "howrah", "durgapur", "siliguri", "ahmedabad", "gandhinagar", "gujarat", "vadodara", "baroda", "surat", "rajkot", "jamnagar", "sanand", "halol", "bharuch", "ankleshwar", "gift city", "vapi",
+             "jaipur", "rajasthan", "udaipur", "jodhpur", "neemrana", "bhiwadi", "indore", "bhopal", "madhya pradesh", "pithampur", "gwalior", "jabalpur",
+             "kochi", "cochin", "ernakulam", "trivandrum", "thiruvananthapuram", "kerala", "kozhikode", "calicut", "thrissur",
+             "visakhapatnam", "vizag", "vijayawada", "andhra pradesh", "tirupati", "sri city", "guntur", "nellore", "warangal",
+             "mysore", "mysuru", "mangalore", "mangaluru", "hubli", "hubballi", "dharwad", "belgaum", "belagavi", "karnataka", "bidadi", "doddaballapur", "hoskote", "tumkur",
+             "lucknow", "kanpur", "uttar pradesh", "varanasi", "agra", "meerut", "prayagraj", "chandigarh", "mohali", "panchkula", "zirakpur", "ludhiana", "amritsar", "punjab", "himachal pradesh", "baddi", "shimla", "solan",
+             "dehradun", "uttarakhand", "haridwar", "pantnagar", "rudrapur", "jammu", "srinagar", "bhubaneswar", "odisha", "orissa", "cuttack", "rourkela", "jharsuguda", "patna", "bihar", "ranchi", "jharkhand", "jamshedpur", "dhanbad",
+             "raipur", "chhattisgarh", "bhilai", "guwahati", "assam", "goa", "panaji", "verna", "puducherry", "pondicherry", "silvassa", "daman"]
+# Places with the same names elsewhere.
+outside = ["pakistan", "bangladesh", "nepal", "sri lanka", "usa", "united states", "indiana"]
+remote = ["remote", "work from home", "wfh", "anywhere in india", "home based"]
+
+# ---------------------------------------------------------------------------------------------------------------
+# The companies: 594 employers with jobs in India, taken on 30 December 2026 from jobwatcher's saved lists.
+# Companies from India itself come later; add them with `uv run jobwatcher add <careers page>`.
+
+[[company]]
+name = "6sense"
+type = "greenhouse"
+board = "6sense"
+
+[[company]]
+name = "A2MAC1"
+type = "workable"
+account = "a2mac1"
+
+[[company]]
+name = "Abacus Insights"
+type = "greenhouse"
+board = "abacusinsights"
+
+[[company]]
+name = "ABB"
+type = "phenom"
+url = "https://careers.abb/global/en"
+
+[[company]]
+name = "AbbVie"
+type = "smartrecruiters"
+company = "AbbVie"
+country = "in"
+
+[[company]]
+name = "Accenture"
+type = "workday"
+url = "https://accenture.wd103.myworkdayjobs.com/AccentureCareers"
+
+[[company]]
+name = "Accor"
+type = "smartrecruiters"
+company = "Accor"
+country = "in"
+
+[[company]]
+name = "Accor Hotels"
+type = "smartrecruiters"
+company = "AccorHotel"
+country = "in"
+
+[[company]]
+name = "Addepar"
+type = "greenhouse"
+board = "addepar1"
+
+[[company]]
+name = "adidas"
+type = "successfactors"
+url = "https://jobs.adidas-group.com"
+
+[[company]]
+name = "Adobe"
+type = "phenom"
+url = "https://careers.adobe.com/us/en"
+
+[[company]]
+name = "Aduna Global"
+type = "lever"
+site = "adunaglobal"
+
+[[company]]
+name = "Adyen"
+type = "greenhouse"
+board = "adyen"
+
+[[company]]
+name = "Aera Technology"
+type = "lever"
+site = "aeratechnology"
+
+[[company]]
+name = "Aeva, Inc."
+type = "lever"
+site = "aeva"
+
+[[company]]
+name = "Affinidi"
+type = "greenhouse"
+board = "affinidi"
+
+[[company]]
+name = "AFRY"
+type = "smartrecruiters"
+company = "afry"
+country = "in"
+
+[[company]]
+name = "AHEAD"
+type = "lever"
+site = "thinkahead"
+
+[[company]]
+name = "Aioneers"
+type = "personio"
+account = "aioneers"
+domain = "jobs.personio.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Airbnb"
+type = "greenhouse"
+board = "airbnb"
+
+[[company]]
+name = "Airbus"
+type = "workday"
+url = "https://ag.wd3.myworkdayjobs.com/Airbus"
+
+[[company]]
+name = "Aiven"
+type = "html"
+url = "https://aiven.io/careers/job"
+link_pattern = "^https://careers\\.aiven\\.io/openings/(?P<id>\\d+)/?(?:\\?.*)?$"
+title_class = "font-heading-"
+place_class = "font-body-"
+page_details = true
+
+[[company]]
+name = "AkzoNobel"
+type = "phenom"
+url = "https://careers.akzonobel.com/de/de"
+
+[[company]]
+name = "AL-KO Therm GmbH"
+type = "phenom"
+url = "https://careers.tranetechnologies.com/global/en"
+
+[[company]]
+name = "Alimentiv 2"
+type = "lever"
+site = "alimentiv-2"
+
+[[company]]
+name = "All Your BI"
+type = "recruitee"
+account = "allyourbi"
+
+[[company]]
+name = "Allianz"
+type = "phenom"
+url = "https://careers.allianz.com/global/en"
+
+[[company]]
+name = "Allica Bank"
+type = "ashby"
+board = "allica-bank"
+
+[[company]]
+name = "Alpaca"
+type = "greenhouse"
+board = "alpaca"
+
+[[company]]
+name = "AlphaSense"
+type = "greenhouse"
+board = "alphasense"
+
+[[company]]
+name = "Amadeus"
+type = "workday"
+url = "https://amadeus.wd502.myworkdayjobs.com/jobs"
+
+[[company]]
+name = "AMBOSS"
+type = "html"
+url = "https://careers.amboss.com/jobs/"
+link_pattern = "/jobs/job-[0-9a-f-]{36}"
+check_every_minutes = "60"
+
+[[company]]
+name = "American Express"
+type = "oracle"
+url = "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "AMETEK"
+type = "successfactors"
+url = "https://jobs.ametek.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "ams OSRAM GmbH"
+type = "successfactors"
+url = "https://jobboard.osram.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Analog Devices"
+type = "workday"
+url = "https://analogdevices.wd1.myworkdayjobs.com/External"
+
+[[company]]
+name = "Anaplan"
+type = "greenhouse"
+board = "anaplan"
+
+[[company]]
+name = "ANDRITZ"
+type = "successfactors"
+url = "https://careers.andritz.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Anthropic"
+type = "greenhouse"
+board = "anthropic"
+
+[[company]]
+name = "Anton Paar"
+type = "smartrecruiters"
+company = "AntonPaar1"
+country = "in"
+
+[[company]]
+name = "Anydesk"
+type = "greenhouse"
+board = "anydesk"
+
+[[company]]
+name = "Appfire"
+type = "greenhouse"
+board = "appfire"
+
+[[company]]
+name = "Appian"
+type = "greenhouse"
+board = "appian"
+
+[[company]]
+name = "Apryse"
+type = "lever"
+site = "apryse"
+
+[[company]]
+name = "Aptiv"
+type = "workday"
+url = "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS"
+
+[[company]]
+name = "Aptura"
+type = "ashby"
+board = "aptura"
+
+[[company]]
+name = "Arcadis"
+type = "oracle"
+url = "https://ebcs.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Arcana Analytics"
+type = "greenhouse"
+board = "arcanaanalytics"
+
+[[company]]
+name = "ArcelorMittal"
+type = "oracle"
+url = "https://emfg.fa.em4.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/jobs"
+
+[[company]]
+name = "Arcesium LLC"
+type = "greenhouse"
+board = "arcesiumllc"
+
+[[company]]
+name = "Arrive"
+type = "ashby"
+board = "arrive"
+
+[[company]]
+name = "ASID BONZ GmbH"
+type = "workday"
+url = "https://medline.wd5.myworkdayjobs.com/Medline"
+
+[[company]]
+name = "ASSA ABLOY"
+type = "successfactors"
+url = "https://assaabloy.jobs2web.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Assystem"
+type = "smartrecruiters"
+company = "Assystem"
+country = "in"
+
+[[company]]
+name = "Astera Labs"
+type = "greenhouse"
+board = "asteralabs"
+
+[[company]]
+name = "AstraZeneca"
+type = "workday"
+url = "https://astrazeneca.wd3.myworkdayjobs.com/Careers"
+
+[[company]]
+name = "ATOMS Careers page"
+type = "greenhouse"
+board = "cssmerge"
+
+[[company]]
+name = "Aumovio"
+type = "smartrecruiters"
+company = "Aumovio"
+country = "in"
+
+[[company]]
+name = "Auto1Group"
+type = "greenhouse"
+board = "auto1group"
+
+[[company]]
+name = "Autodesk"
+type = "eightfold"
+url = "https://jobs.autodesk.com"
+domain = "autodesk.com"
+location = "India"
+search = [""]
+
+[[company]]
+name = "Avaloq"
+type = "smartrecruiters"
+company = "avaloq1"
+country = "in"
+
+[[company]]
+name = "B. Braun"
+type = "successfactors"
+url = "https://jobs.bbraun.com"
+
+[[company]]
+name = "Backbase"
+type = "greenhouse"
+board = "workatbackbase"
+
+[[company]]
+name = "Backblaze"
+type = "greenhouse"
+board = "backblaze"
+
+[[company]]
+name = "Barry-Wehmiller"
+type = "workday"
+url = "https://barrywehmiller.wd1.myworkdayjobs.com/BWCareers"
+
+[[company]]
+name = "BASF"
+type = "successfactors"
+url = "https://basf.jobs"
+
+[[company]]
+name = "Bayer"
+type = "workday"
+url = "https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site"
+
+[[company]]
+name = "BCG"
+type = "phenom"
+url = "https://careers.bcg.com/global/en"
+
+[[company]]
+name = "Believe"
+type = "smartrecruiters"
+company = "Believe"
+country = "in"
+
+[[company]]
+name = "BEUMER Group"
+type = "smartrecruiters"
+company = "BEUMERGroup1"
+country = "in"
+
+[[company]]
+name = "Binance"
+type = "greenhouse"
+board = "binance"
+
+[[company]]
+name = "BioCatch"
+type = "lever"
+site = "biocatch"
+
+[[company]]
+name = "BIRKENSTOCK Group"
+type = "phenom"
+url = "https://careers.birkenstock-group.com/us/en"
+
+[[company]]
+name = "BitGo"
+type = "greenhouse"
+board = "bitgo"
+
+[[company]]
+name = "Bitwarden"
+type = "greenhouse"
+board = "bitwarden"
+
+[[company]]
+name = "Bjak"
+type = "ashby"
+board = "bjakcareer"
+
+[[company]]
+name = "BlackBerry"
+type = "workday"
+url = "https://bb.wd3.myworkdayjobs.com/en-US/BlackBerry"
+
+[[company]]
+name = "Bloomreach"
+type = "greenhouse"
+board = "bloomreach"
+
+[[company]]
+name = "Bond-Laminates GmbH"
+type = "workable"
+account = "envalior"
+
+[[company]]
+name = "Boomi"
+type = "greenhouse"
+board = "boomilp"
+
+[[company]]
+name = "Bosch"
+type = "smartrecruiters"
+company = "BoschGroup"
+country = "in"
+
+[[company]]
+name = "Bottomline"
+type = "greenhouse"
+board = "bottomlinetechnologies"
+
+[[company]]
+name = "Brave"
+type = "greenhouse"
+board = "brave"
+
+[[company]]
+name = "Brevo"
+type = "lever"
+site = "brevo"
+
+[[company]]
+name = "Brillio"
+type = "lever"
+site = "brillio-2"
+
+[[company]]
+name = "BrowserStack"
+type = "workday"
+url = "https://browserstack.wd3.myworkdayjobs.com/External"
+
+[[company]]
+name = "Bugcrowd"
+type = "greenhouse"
+board = "bugcrowd"
+
+[[company]]
+name = "Business Women Events"
+type = "recruitee"
+account = "bwe"
+check_every_minutes = "240"
+
+[[company]]
+name = "Busuu"
+type = "rss"
+url = "https://busuu.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "C3 AI"
+type = "greenhouse"
+board = "c3iot"
+
+[[company]]
+name = "Cadence"
+type = "workday"
+url = "https://cadence.wd1.myworkdayjobs.com/External_Careers"
+
+[[company]]
+name = "CAF"
+type = "successfactors"
+url = "https://jobs.caf.net"
+check_every_minutes = "60"
+
+[[company]]
+name = "Capco"
+type = "greenhouse"
+board = "capco"
+
+[[company]]
+name = "Car Professional Management"
+type = "workday"
+url = "https://ayvens.wd3.myworkdayjobs.com/AyvensCareers"
+
+[[company]]
+name = "Carl Zeiss"
+type = "workday"
+url = "https://zeissgroup.wd3.myworkdayjobs.com/External"
+
+[[company]]
+name = "Carrier"
+type = "workday"
+url = "https://carrier.wd5.myworkdayjobs.com/jobs"
+
+[[company]]
+name = "Castrol"
+type = "greenhouse"
+board = "castrol"
+
+[[company]]
+name = "Catawiki"
+type = "greenhouse"
+board = "catawiki"
+
+[[company]]
+name = "Celonis"
+type = "greenhouse"
+board = "celonis"
+
+[[company]]
+name = "Cerebras Systems"
+type = "ashby"
+board = "cerebras"
+
+[[company]]
+name = "Certa"
+type = "ashby"
+board = "certa"
+
+[[company]]
+name = "Chainguard"
+type = "greenhouse"
+board = "chainguard"
+
+[[company]]
+name = "Chargepoint"
+type = "greenhouse"
+board = "chargepoint"
+
+[[company]]
+name = "Check Point Software Technologies"
+type = "smartrecruiters"
+company = "CheckPointSoftwareTechnologies2"
+country = "in"
+
+[[company]]
+name = "Cint"
+type = "ashby"
+board = "cint"
+
+[[company]]
+name = "Cisco"
+type = "phenom"
+url = "https://careers.cisco.com/global/en"
+
+[[company]]
+name = "Cision"
+type = "greenhouse"
+board = "cision"
+
+[[company]]
+name = "Classpass"
+type = "ashby"
+board = "classpass"
+
+[[company]]
+name = "ClickHouse"
+type = "ashby"
+board = "clickhouse"
+
+[[company]]
+name = "Clifford Chance"
+type = "smartrecruiters"
+company = "CliffordChance"
+country = "in"
+
+[[company]]
+name = "Clinchoice"
+type = "greenhouse"
+board = "clinchoice"
+
+[[company]]
+name = "Clinisys"
+type = "rss"
+url = "https://clinisys.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Cloudbeds"
+type = "greenhouse"
+board = "cloudbeds"
+
+[[company]]
+name = "CloudRail"
+type = "successfactors"
+url = "https://careers.belden.com"
+
+[[company]]
+name = "CMA CGM Group"
+type = "successfactors"
+url = "https://jobs.cmacgm-group.com"
+
+[[company]]
+name = "CodeRabbit"
+type = "ashby"
+board = "coderabbit"
+
+[[company]]
+name = "Coface"
+type = "smartrecruiters"
+company = "Coface"
+country = "in"
+
+[[company]]
+name = "Cognite"
+type = "greenhouse"
+board = "cognite"
+
+[[company]]
+name = "Cognition"
+type = "ashby"
+board = "cognition"
+
+[[company]]
+name = "Cohere Health"
+type = "greenhouse"
+board = "coherehealth"
+
+[[company]]
+name = "Coinbase"
+type = "greenhouse"
+board = "coinbase"
+
+[[company]]
+name = "Commvault"
+type = "greenhouse"
+board = "commvault"
+
+[[company]]
+name = "CompuGroup Medical"
+type = "workday"
+url = "https://cgm.wd3.myworkdayjobs.com/cgm"
+
+[[company]]
+name = "Concentrix Solar"
+type = "workday"
+url = "https://cnx.wd1.myworkdayjobs.com/external_global"
+
+[[company]]
+name = "conga"
+type = "greenhouse"
+board = "conga"
+
+[[company]]
+name = "Connectwise"
+type = "greenhouse"
+board = "connectwise"
+
+[[company]]
+name = "Contentstack"
+type = "greenhouse"
+board = "contentstack"
+
+[[company]]
+name = "Continental"
+type = "smartrecruiters"
+company = "Continental"
+country = "in"
+
+[[company]]
+name = "Continental Group Sector ContiTech"
+type = "smartrecruiters"
+company = "ContinentalGroupSectorContiTech"
+country = "in"
+
+[[company]]
+name = "Convera"
+type = "greenhouse"
+board = "convera"
+
+[[company]]
+name = "Corning"
+type = "phenom"
+url = "https://careers.corning.com/fr/fr"
+
+[[company]]
+name = "Coupa Software, Inc."
+type = "lever"
+site = "coupa"
+
+[[company]]
+name = "Coupang"
+type = "greenhouse"
+board = "coupang"
+
+[[company]]
+name = "Cube"
+type = "ashby"
+board = "cube"
+
+[[company]]
+name = "Current Global"
+type = "greenhouse"
+board = "currentglobal"
+
+[[company]]
+name = "Da Vinci"
+type = "greenhouse"
+board = "davinciderivatives"
+
+[[company]]
+name = "Danfoss"
+type = "successfactors"
+url = "https://jobs.danfoss.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Databricks"
+type = "greenhouse"
+board = "databricks"
+
+[[company]]
+name = "Datadog"
+type = "greenhouse"
+board = "datadog"
+
+[[company]]
+name = "DDN"
+type = "ashby"
+board = "ddn"
+
+[[company]]
+name = "Deepgram"
+type = "ashby"
+board = "deepgram"
+
+[[company]]
+name = "DeepHealth"
+type = "recruitee"
+account = "deephealth"
+
+[[company]]
+name = "Delinea"
+type = "ashby"
+board = "delinea"
+
+[[company]]
+name = "Deliveroo"
+type = "greenhouse"
+board = "deliveroo"
+
+[[company]]
+name = "DEPT"
+type = "greenhouse"
+board = "dept"
+
+[[company]]
+name = "deugro group"
+type = "cornerstone"
+url = "https://deugro-group.csod.com/ux/ats/careersite/1"
+
+[[company]]
+name = "Deutsche Bank"
+type = "workday"
+url = "https://db.wd3.myworkdayjobs.com/DBWebsite"
+
+[[company]]
+name = "Deutsche Telekom"
+type = "eightfold"
+url = "https://telekom-growthhub.eightfold.ai"
+domain = "telekom-growthhub.com"
+location = "India"
+search = [""]
+
+[[company]]
+name = "DHL Group"
+type = "phenom"
+url = "https://careers.dhl.com/eu/de"
+
+[[company]]
+name = "Diageo"
+type = "workday"
+url = "https://diageo.wd3.myworkdayjobs.com/en-US/Diageo_Careers"
+
+[[company]]
+name = "Diebold Nixdorf"
+type = "oracle"
+url = "https://eeug.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs"
+
+[[company]]
+name = "DNV"
+type = "oracle"
+url = "https://ecyq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Dormakaba"
+type = "successfactors"
+url = "https://jobs.dormakaba.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Dotmatics"
+type = "greenhouse"
+board = "dotmatics"
+
+[[company]]
+name = "Dover"
+type = "workday"
+url = "https://dover.wd103.myworkdayjobs.com/Dover"
+
+[[company]]
+name = "Dragos"
+type = "greenhouse"
+board = "dragos"
+
+[[company]]
+name = "dunnhumby"
+type = "greenhouse"
+board = "dunnhumby"
+
+[[company]]
+name = "DuPont"
+type = "phenom"
+url = "https://careers.dupont.com/us/en"
+
+[[company]]
+name = "Dynatrace"
+type = "dynatrace"
+url = "https://www.dynatrace.com/careers/jobs/"
+
+[[company]]
+name = "Döhler GmbH"
+type = "smartrecruiters"
+company = "DohlerGmbH"
+country = "in"
+
+[[company]]
+name = "Echodyne Corp"
+type = "greenhouse"
+board = "echodynecorp"
+
+[[company]]
+name = "Ecolab"
+type = "phenom"
+url = "https://jobs.ecolab.com/global/en"
+
+[[company]]
+name = "EDB"
+type = "greenhouse"
+board = "edb"
+
+[[company]]
+name = "Elastic"
+type = "greenhouse"
+board = "elastic"
+
+[[company]]
+name = "Element Solutions"
+type = "successfactors"
+url = "https://careers.elementsolutionsinc.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "ElevenLabs"
+type = "ashby"
+board = "elevenlabs"
+
+[[company]]
+name = "Ema"
+type = "ashby"
+board = "ema"
+
+[[company]]
+name = "emagine"
+type = "ashby"
+board = "emagine"
+
+[[company]]
+name = "Emerson"
+type = "oracle"
+url = "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Emma - The Sleep Company"
+type = "lever"
+site = "emma-sleep"
+
+[[company]]
+name = "Endava"
+type = "smartrecruiters"
+company = "Endava"
+country = "in"
+
+[[company]]
+name = "Endorlabs"
+type = "greenhouse"
+board = "endorlabs"
+
+[[company]]
+name = "Enercon"
+type = "successfactors"
+url = "https://career.enercon.de"
+
+[[company]]
+name = "ENGIE"
+type = "successfactors"
+url = "https://jobs.engie.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Ensono"
+type = "greenhouse"
+board = "ensono"
+
+[[company]]
+name = "Entain"
+type = "smartrecruiters"
+company = "Entain"
+country = "in"
+
+[[company]]
+name = "Equal Experts"
+type = "greenhouse"
+board = "equalexperts"
+
+[[company]]
+name = "ERGOMED"
+type = "smartrecruiters"
+company = "ERGOMED"
+country = "in"
+
+[[company]]
+name = "Ericsson"
+type = "eightfold"
+url = "https://jobs.ericsson.com"
+domain = "ericsson.com"
+location = "India"
+search = [""]
+
+[[company]]
+name = "ESET DACH"
+type = "workday"
+url = "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External"
+
+[[company]]
+name = "Eudia"
+type = "greenhouse"
+board = "eudia"
+
+[[company]]
+name = "Eurofins"
+type = "smartrecruiters"
+company = "Eurofins"
+country = "in"
+
+[[company]]
+name = "Everpure"
+type = "greenhouse"
+board = "purestorage"
+
+[[company]]
+name = "Evolution"
+type = "smartrecruiters"
+company = "Evolution"
+country = "in"
+
+[[company]]
+name = "Evonik"
+type = "workday"
+url = "https://evonik.wd3.myworkdayjobs.com/External_Careers"
+
+[[company]]
+name = "Exa"
+type = "ashby"
+board = "exa"
+
+[[company]]
+name = "Expedia Group"
+type = "workday"
+url = "https://expedia.wd108.myworkdayjobs.com/en-US/search"
+
+[[company]]
+name = "Expeditors"
+type = "smartrecruiters"
+company = "expeditors"
+country = "in"
+
+[[company]]
+name = "Experian"
+type = "smartrecruiters"
+company = "Experian"
+country = "in"
+
+[[company]]
+name = "Expleo"
+type = "oracle"
+url = "https://iacfgs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Expleo/jobs"
+site_number = "CX_1001"
+check_every_minutes = 30
+
+[[company]]
+name = "EY Germany"
+type = "successfactors"
+url = "https://careers.ey.com"
+path = "/ey/"
+
+[[company]]
+name = "Factor"
+type = "lever"
+site = "factor"
+
+[[company]]
+name = "Fal Ai"
+type = "ashby"
+board = "fal-ai"
+
+[[company]]
+name = "Fanatics Commerce"
+type = "greenhouse"
+board = "fanaticscommerce"
+
+[[company]]
+name = "Fastly"
+type = "greenhouse"
+board = "fastly"
+
+[[company]]
+name = "Festo"
+type = "successfactors"
+url = "https://jobs.festo.com"
+
+[[company]]
+name = "FeverUp"
+type = "greenhouse"
+board = "feverup"
+
+[[company]]
+name = "Figma"
+type = "greenhouse"
+board = "figma"
+
+[[company]]
+name = "financial.com"
+type = "personio"
+account = "financialcom"
+
+[[company]]
+name = "FireMon"
+type = "lever"
+site = "firemon"
+
+[[company]]
+name = "Firework"
+type = "lever"
+site = "fireworkhq"
+
+[[company]]
+name = "Fivetran"
+type = "greenhouse"
+board = "fivetran"
+
+[[company]]
+name = "Flexport"
+type = "greenhouse"
+board = "flexport"
+
+[[company]]
+name = "Flix"
+type = "greenhouse"
+board = "flix"
+
+[[company]]
+name = "FNZ"
+type = "workday"
+url = "https://fnz.wd3.myworkdayjobs.com/fnz_careers"
+
+[[company]]
+name = "Ford Motor Company"
+type = "oracle"
+url = "https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "FORVIA HELLA"
+type = "cornerstone"
+url = "https://hella.csod.com/ux/ats/careersite/3"
+max_pages = 6
+
+[[company]]
+name = "Foxitsoftware"
+type = "lever"
+site = "foxitsoftware"
+
+[[company]]
+name = "Framestore"
+type = "recruitee"
+account = "framestore"
+
+[[company]]
+name = "Fresenius Medical Care"
+type = "workday"
+url = "https://freseniusmedicalcare.wd3.myworkdayjobs.com/fme"
+
+[[company]]
+name = "Freshworks"
+type = "smartrecruiters"
+company = "Freshworks"
+country = "in"
+
+[[company]]
+name = "FTI-Andersch"
+type = "workday"
+url = "https://fticonsulting.wd108.myworkdayjobs.com/FTIConsultingCareers"
+
+[[company]]
+name = "Fugro Germany Land GmbH"
+type = "workday"
+url = "https://fugro.wd3.myworkdayjobs.com/Careers"
+
+[[company]]
+name = "Fusion Consulting"
+type = "smartrecruiters"
+company = "FusionConsulting"
+country = "in"
+
+[[company]]
+name = "Fyber"
+type = "workday"
+url = "https://digitalturbine.wd501.myworkdayjobs.com/Digital_Turbine_External_Careers"
+
+[[company]]
+name = "G-P"
+type = "greenhouse"
+board = "globalizationpartners"
+
+[[company]]
+name = "Galaxy"
+type = "greenhouse"
+board = "galaxydigitalservices"
+
+[[company]]
+name = "Gallup"
+type = "greenhouse"
+board = "gallup"
+
+[[company]]
+name = "GE HealthCare"
+type = "phenom"
+url = "https://careers.gehealthcare.com/global/en"
+
+[[company]]
+name = "GE Vernova"
+type = "workday"
+url = "https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite"
+
+[[company]]
+name = "GEA"
+type = "workday"
+url = "https://gea.wd3.myworkdayjobs.com/GEACareers"
+
+[[company]]
+name = "Gen Digital"
+type = "ashby"
+board = "gen-digital"
+
+[[company]]
+name = "Gen Re"
+type = "cornerstone"
+url = "https://genre.csod.com/ux/ats/careersite/1"
+
+[[company]]
+name = "General Mind"
+type = "html"
+url = "https://jobs.needle.so/general-mind"
+format = "needle"
+check_every_minutes = 60
+
+[[company]]
+name = "Gerresheimer"
+type = "smartrecruiters"
+company = "Gerresheimer"
+country = "in"
+
+[[company]]
+name = "Getinge"
+type = "successfactors"
+url = "https://careers.getinge.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "GFT Technologies"
+type = "successfactors"
+url = "https://jobs.gft.com"
+
+[[company]]
+name = "GitLab"
+type = "greenhouse"
+board = "gitlab"
+
+[[company]]
+name = "Givaudan"
+type = "html"
+format = "vacancy_sitemap"
+url = "https://careers.givaudan.com/global/de/sitemap.xml"
+careers_url = "https://careers.givaudan.com/global/de"
+link_pattern = "^https://careers\\.givaudan\\.com/global/de/job/GIVGIVGB(?P<id>\\d+)EXTERNALDEGLOBAL/(?P<title>[^/?#]+)/?$"
+page_details = true
+check_every_minutes = 30
+
+[[company]]
+name = "GlobalFoundries"
+type = "workday"
+url = "https://globalfoundries.wd1.myworkdayjobs.com/External"
+
+[[company]]
+name = "GLP Deutschland"
+type = "workday"
+url = "https://aresmgmt.wd1.myworkdayjobs.com/External"
+
+[[company]]
+name = "Gomotive"
+type = "greenhouse"
+board = "gomotive"
+
+[[company]]
+name = "Google"
+type = "xmljobs"
+url = "https://www.google.com/about/careers/applications/jobs/feed.xml"
+link = "https://www.google.com/about/careers/applications/jobs/results/{jobid}"
+fields = { id = "jobid", posted = "published", location = "locations/location", category = "categories/category", remote = "isRemote" }
+careers_url = "https://www.google.com/about/careers/applications/jobs/results/?location=Germany"
+check_every_minutes = 360
+
+[[company]]
+name = "Graphcore"
+type = "greenhouse"
+board = "graphcore"
+
+[[company]]
+name = "Graviton Research Capital LLP"
+type = "greenhouse"
+board = "gravitonresearchcapital"
+
+[[company]]
+name = "Groz-Beckert"
+type = "successfactors"
+url = "https://jobs.groz-beckert.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "Grundfos"
+type = "successfactors"
+url = "https://jobs.grundfos.com"
+
+[[company]]
+name = "GSK"
+type = "phenom"
+url = "https://jobs.gsk.com/gb/en"
+
+[[company]]
+name = "Gusti Leder GmbH"
+type = "recruitee"
+account = "gustileder"
+
+[[company]]
+name = "Güntner"
+type = "softgarden"
+url = "https://guentner.softgarden.io"
+check_every_minutes = 90
+
+[[company]]
+name = "H&M Group"
+type = "smartrecruiters"
+company = "HMGroup"
+country = "in"
+
+[[company]]
+name = "Hach"
+type = "workday"
+url = "https://veralto.wd1.myworkdayjobs.com/HachJobs"
+
+[[company]]
+name = "HackerRank"
+type = "greenhouse"
+board = "hackerrank"
+
+[[company]]
+name = "Handshake"
+type = "ashby"
+board = "handshake"
+
+[[company]]
+name = "Hapag-Lloyd"
+type = "oracle"
+url = "https://fa-etuy-saasfaeuraprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "HARTING Technology Group"
+type = "successfactors"
+url = "https://jobs.harting.com"
+
+[[company]]
+name = "Harvey"
+type = "ashby"
+board = "harvey"
+
+[[company]]
+name = "Hasbro"
+type = "greenhouse"
+board = "hasbro"
+
+[[company]]
+name = "HEIDELBERG"
+type = "workday"
+url = "https://heidelberg.wd502.myworkdayjobs.com/careersHEIDELBERG"
+
+[[company]]
+name = "Helm AG"
+type = "successfactors"
+url = "https://jobs.helmag.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Hensoldt"
+type = "successfactors"
+url = "https://jobs.hensoldt.net"
+
+[[company]]
+name = "Hermès"
+type = "oracle"
+url = "https://fa-eoic-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_18001/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Hexagon"
+type = "successfactors"
+url = "https://careers.hexagon.com"
+
+[[company]]
+name = "Hikma"
+type = "phenom"
+url = "https://talents.hikma.com/gb/en"
+
+[[company]]
+name = "HiKOKI Power Tools Europe"
+type = "workday"
+url = "https://metabo.wd3.myworkdayjobs.com/de-DE/kokicareers"
+
+[[company]]
+name = "Himalayas"
+type = "remoteboard"
+site = "himalayas"
+careers_url = "https://himalayas.app/jobs/countries/india"
+many_employers = true
+check_every_minutes = 60
+
+[[company]]
+name = "Hire Hangar"
+type = "ashby"
+board = "hirehangar"
+
+[[company]]
+name = "Hitachi"
+type = "workday"
+url = "https://hitachi.wd1.myworkdayjobs.com/hitachi"
+
+[[company]]
+name = "Hitachi Solutions Germany"
+type = "smartrecruiters"
+company = "HitachiSolutions"
+country = "in"
+
+[[company]]
+name = "HOERBIGER Deutschland Holding GmbH"
+type = "successfactors"
+url = "https://careers.hoerbiger.com"
+
+[[company]]
+name = "Honeywell"
+type = "oracle"
+url = "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywell/jobs"
+site_number = "CX_1"
+
+[[company]]
+name = "Hootsuite"
+type = "greenhouse"
+board = "hootsuite"
+
+[[company]]
+name = "Hopper"
+type = "ashby"
+board = "hopper"
+
+[[company]]
+name = "HP Inc."
+type = "workday"
+url = "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite"
+
+[[company]]
+name = "HPE"
+type = "html"
+format = "vacancy_sitemap"
+url = "https://careers.hpe.com/ca/fr/sitemap_index.xml"
+careers_url = "https://careers.hpe.com/ca/fr"
+link_pattern = "^https://careers\\.hpe\\.com/ca/fr/job/(?P<id>\\d+)/(?P<title>[^/?#]+)/?$"
+page_details = true
+check_every_minutes = 60
+
+[[company]]
+name = "HRS Group"
+type = "ashby"
+board = "HRS"
+
+[[company]]
+name = "Huber + Suhner AG"
+type = "smartrecruiters"
+company = "HuberSuhnerAG"
+country = "in"
+
+[[company]]
+name = "Huzzle"
+type = "workable"
+account = "huzzle"
+
+[[company]]
+name = "HyPlus Technology GmbH"
+type = "recruitee"
+account = "hyand"
+check_every_minutes = "240"
+
+[[company]]
+name = "iCapital"
+type = "greenhouse"
+board = "icapitalnetwork"
+
+[[company]]
+name = "ICEYE"
+type = "ashby"
+board = "iceye"
+
+[[company]]
+name = "IFS"
+type = "smartrecruiters"
+company = "IFS1"
+country = "in"
+
+[[company]]
+name = "IGEL Technology"
+type = "hibob"
+url = "https://igeltechnology.careers.hibob.com"
+
+[[company]]
+name = "IMC"
+type = "greenhouse"
+board = "imc"
+
+[[company]]
+name = "Infineon"
+type = "eightfold"
+url = "https://jobs.infineon.com"
+domain = "infineon.com"
+location = "India"
+search = [""]
+
+[[company]]
+name = "Infobip"
+type = "workday"
+url = "https://infobip.wd3.myworkdayjobs.com/en-US/InfobipCareers"
+
+[[company]]
+name = "Inizio"
+type = "greenhouse"
+board = "inizio"
+
+[[company]]
+name = "Inizio Ignite"
+type = "greenhouse"
+board = "ashfieldadvisory"
+
+[[company]]
+name = "Inmobi"
+type = "greenhouse"
+board = "inmobi"
+
+[[company]]
+name = "Instead"
+type = "greenhouse"
+board = "instead"
+
+[[company]]
+name = "Intel"
+type = "workday"
+url = "https://intel.wd1.myworkdayjobs.com/External"
+
+[[company]]
+name = "Interviewengineering"
+type = "greenhouse"
+board = "interviewengineering"
+
+[[company]]
+name = "Intuitive"
+type = "smartrecruiters"
+company = "intuitive"
+country = "in"
+
+[[company]]
+name = "ION Group"
+type = "lever"
+site = "ion"
+
+[[company]]
+name = "IonQ"
+type = "greenhouse"
+board = "ionq"
+
+[[company]]
+name = "IOTAGROUP"
+type = "smartrecruiters"
+company = "IOTAGROUP"
+country = "in"
+
+[[company]]
+name = "ISS STOXX (Qontigo)"
+type = "workday"
+url = "https://issgovernance.wd1.myworkdayjobs.com/en-US/ISScareers"
+
+[[company]]
+name = "itelligence"
+type = "successfactors"
+url = "https://careers.nttdata-solutions.com"
+
+[[company]]
+name = "Ivalua"
+type = "greenhouse"
+board = "ivalua"
+
+[[company]]
+name = "Jabil"
+type = "workday"
+url = "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers"
+
+[[company]]
+name = "Janes"
+type = "greenhouse"
+board = "janes"
+
+[[company]]
+name = "Jenoptik"
+type = "successfactors"
+url = "https://careers.jenoptik.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Jensenhughes"
+type = "greenhouse"
+board = "jensenhughes"
+
+[[company]]
+name = "Jfrog"
+type = "greenhouse"
+board = "jfrog"
+
+[[company]]
+name = "JLL Workplace Strategy DACH"
+type = "workday"
+url = "https://jll.wd1.myworkdayjobs.com/jllcareers"
+
+[[company]]
+name = "jobber"
+type = "ashby"
+board = "jobber"
+
+[[company]]
+name = "Jumio"
+type = "greenhouse"
+board = "jumio"
+
+[[company]]
+name = "JYSK"
+type = "smartrecruiters"
+company = "jysk"
+country = "in"
+
+[[company]]
+name = "Kandou Ai"
+type = "ashby"
+board = "kandou-ai"
+
+[[company]]
+name = "KARL STORZ"
+type = "successfactors"
+url = "https://career.karlstorz.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Kayzen"
+type = "greenhouse"
+board = "kayzen"
+
+[[company]]
+name = "Keenfinity Group"
+type = "smartrecruiters"
+company = "Keenfinity"
+country = "in"
+
+[[company]]
+name = "Kelvion"
+type = "softgarden"
+url = "https://kelvion.softgarden.io"
+check_every_minutes = "60"
+
+[[company]]
+name = "Kerkhoff Consulting GmbH"
+type = "workable"
+account = "interpath-advisory"
+
+[[company]]
+name = "Keyloop"
+type = "lever"
+site = "keyloop"
+
+[[company]]
+name = "Kiabi"
+type = "smartrecruiters"
+company = "Kiabi"
+country = "in"
+
+[[company]]
+name = "Kimchi"
+type = "greenhouse"
+board = "kimchi"
+
+[[company]]
+name = "Knorr-Bremse"
+type = "successfactors"
+url = "https://careers.knorr-bremse.com"
+
+[[company]]
+name = "KnowBe4"
+type = "greenhouse"
+board = "knowbe4"
+
+[[company]]
+name = "Konecranes"
+type = "smartrecruiters"
+company = "Konecranes"
+country = "in"
+
+[[company]]
+name = "Kong"
+type = "ashby"
+board = "kong"
+
+[[company]]
+name = "Kroll"
+type = "oracle"
+url = "https://hcxs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Kyriba DACH"
+type = "workday"
+url = "https://kyriba.wd5.myworkdayjobs.com/Kyriba-Careers"
+
+[[company]]
+name = "Landor"
+type = "greenhouse"
+board = "landor"
+
+[[company]]
+name = "Launchdarkly"
+type = "greenhouse"
+board = "launchdarkly"
+
+[[company]]
+name = "LemFi"
+type = "ashby"
+board = "lemfi"
+
+[[company]]
+name = "Lesaffre"
+type = "smartrecruiters"
+company = "Lesaffre"
+country = "in"
+
+[[company]]
+name = "Level (jobsbylevel.com) via AI Jobs List"
+type = "level_index"
+careers_url = "https://github.com/finalburner/ai-jobs-list"
+check_every_minutes = 60
+
+[[company]]
+name = "LexisNexis"
+type = "workday"
+url = "https://relx.wd3.myworkdayjobs.com/en-US/LexisNexisLegal"
+
+[[company]]
+name = "Lighthouse"
+type = "greenhouse"
+board = "lighthouse"
+
+[[company]]
+name = "Lilly"
+type = "phenom"
+url = "https://careers.lilly.com/us/en"
+
+[[company]]
+name = "LILT (Production)"
+type = "ashby"
+board = "lilt-production"
+
+[[company]]
+name = "Logitech"
+type = "workday"
+url = "https://logitech.wd5.myworkdayjobs.com/Logitech"
+
+[[company]]
+name = "Lufthansa Group"
+type = "beesite"
+url = "https://api-apply.lufthansagroup.careers/search/"
+codes = []
+careers_url = "https://apply.lufthansagroup.careers"
+
+[[company]]
+name = "Mahle"
+type = "successfactors"
+url = "https://careers.mahle.com"
+
+[[company]]
+name = "MAP"
+type = "greenhouse"
+board = "map"
+
+[[company]]
+name = "Mars"
+type = "phenom"
+url = "https://careers.mars.com/global/en"
+
+[[company]]
+name = "Marsh Germany"
+type = "phenom"
+url = "https://careers.marsh.com/global/en"
+
+[[company]]
+name = "Mastercard"
+type = "workday"
+url = "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers"
+
+[[company]]
+name = "MAXIMA"
+type = "ashby"
+board = "maxima"
+
+[[company]]
+name = "Mercedes-Benz"
+type = "beesite"
+url = "https://jobs.api.mercedes-benz.com/search"
+codes = ["19", "25", "20"]
+careers_url = "https://jobs.mercedes-benz.com"
+
+[[company]]
+name = "Merck"
+type = "phenom"
+url = "https://careers.merckgroup.com/global/en"
+
+[[company]]
+name = "Merck KGaA"
+type = "workday"
+url = "https://msd.wd5.myworkdayjobs.com/SearchJobs"
+
+[[company]]
+name = "Meridial"
+type = "greenhouse"
+board = "agency"
+
+[[company]]
+name = "METRO/MAKRO"
+type = "smartrecruiters"
+company = "metromakro"
+country = "in"
+
+[[company]]
+name = "Metyis AG"
+type = "recruitee"
+account = "metyisag"
+check_every_minutes = 60
+
+[[company]]
+name = "MinIO"
+type = "greenhouse"
+board = "minio"
+
+[[company]]
+name = "Mirantis"
+type = "smartrecruiters"
+company = "Mirantis"
+country = "in"
+
+[[company]]
+name = "Mistral"
+type = "ashby"
+board = "mistral.ai"
+
+[[company]]
+name = "Mitratech"
+type = "greenhouse"
+board = "mitratech"
+
+[[company]]
+name = "MongoDB"
+type = "greenhouse"
+board = "mongodb"
+
+[[company]]
+name = "MSX International"
+type = "smartrecruiters"
+company = "MSXInternational"
+country = "in"
+
+[[company]]
+name = "mthree Recruiting Portal"
+type = "greenhouse"
+board = "mthreerecruitingportal"
+
+[[company]]
+name = "Munich Re"
+type = "successfactors"
+url = "https://careerstore.munichre.com"
+
+[[company]]
+name = "Myriad360"
+type = "greenhouse"
+board = "myriad360"
+
+[[company]]
+name = "N-iX"
+type = "greenhouse"
+board = "nix"
+
+[[company]]
+name = "Nasdaq"
+type = "greenhouse"
+board = "nasdaq"
+
+[[company]]
+name = "Neara"
+type = "ashby"
+board = "neara"
+
+[[company]]
+name = "Nebius"
+type = "greenhouse"
+board = "nebius"
+
+[[company]]
+name = "Nemak"
+type = "successfactors"
+url = "https://careers.nemak.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Neo4j"
+type = "greenhouse"
+board = "neo4j"
+
+[[company]]
+name = "Nestlé"
+type = "successfactors"
+url = "https://jobdetails.nestle.com"
+
+[[company]]
+name = "NETGEAR"
+type = "ashby"
+board = "netgear"
+
+[[company]]
+name = "Netskope"
+type = "greenhouse"
+board = "netskope"
+
+[[company]]
+name = "Neural Concept"
+type = "ashby"
+board = "neuralconcept"
+
+[[company]]
+name = "New Relic"
+type = "greenhouse"
+board = "newrelic"
+
+[[company]]
+name = "Nexla"
+type = "greenhouse"
+board = "nexla"
+
+[[company]]
+name = "Nexthink"
+type = "smartrecruiters"
+company = "Nexthink"
+country = "in"
+
+[[company]]
+name = "NiCE"
+type = "greenhouse"
+board = "nice"
+
+[[company]]
+name = "NielsenIQ"
+type = "smartrecruiters"
+company = "nielseniq"
+country = "in"
+
+[[company]]
+name = "Nike"
+type = "workday"
+url = "https://nike.wd1.myworkdayjobs.com/nke"
+
+[[company]]
+name = "NinjaOne"
+type = "greenhouse"
+board = "ninjaone"
+
+[[company]]
+name = "Nium"
+type = "lever"
+site = "nium"
+
+[[company]]
+name = "Niural"
+type = "ashby"
+board = "niural"
+
+[[company]]
+name = "NKT"
+type = "successfactors"
+url = "https://jobs.nkt.com"
+check_every_minutes = "240"
+
+[[company]]
+name = "NLG - Next Level Globalization (a Welocalize company)"
+type = "lever"
+site = "weloglobal"
+
+[[company]]
+name = "Nokia"
+type = "oracle"
+url = "https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Nordex"
+type = "successfactors"
+url = "https://jobs.nordex-online.com"
+
+[[company]]
+name = "Notion"
+type = "ashby"
+board = "notion"
+
+[[company]]
+name = "Novartis"
+type = "workday"
+url = "https://novartis.wd3.myworkdayjobs.com/Novartis_Careers"
+
+[[company]]
+name = "Novaspace"
+type = "lever"
+site = "novaspace"
+check_every_minutes = 60
+
+[[company]]
+name = "Novo Nordisk"
+type = "successfactors"
+url = "https://careers.novonordisk.com"
+
+[[company]]
+name = "NTT Global Data Centers"
+type = "workday"
+url = "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External"
+
+[[company]]
+name = "NVIDIA"
+type = "workday"
+url = "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
+
+[[company]]
+name = "Ocasa"
+type = "join"
+company = "ocasa"
+company_id = 161807
+
+[[company]]
+name = "Odoo"
+type = "html"
+url = "https://www.odoo.com/jobs"
+link_pattern = "/jobs/[a-z0-9%-]+-\\d+$"
+
+[[company]]
+name = "OHB"
+type = "cornerstone"
+url = "https://career-ohb.csod.com/ux/ats/careersite/4"
+
+[[company]]
+name = "Okta"
+type = "greenhouse"
+board = "okta"
+
+[[company]]
+name = "OneSpan"
+type = "greenhouse"
+board = "onespan"
+
+[[company]]
+name = "OneTrust"
+type = "greenhouse"
+board = "onetrust"
+
+[[company]]
+name = "OpenAI"
+type = "ashby"
+board = "openai"
+
+[[company]]
+name = "Openfx"
+type = "greenhouse"
+board = "openfx"
+
+[[company]]
+name = "OpenText"
+type = "phenom"
+url = "https://careers.opentext.com/us/en"
+
+[[company]]
+name = "OPmobility"
+type = "successfactors"
+url = "https://careers.opmobility.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "opswat"
+type = "greenhouse"
+board = "opswat"
+
+[[company]]
+name = "Oracle"
+type = "oracle"
+url = "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/jobs"
+site_number = "CX_45001"
+check_every_minutes = 30
+
+[[company]]
+name = "Palo Alto Networks DACH"
+type = "workday"
+url = "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers"
+
+[[company]]
+name = "Parallel Wireless"
+type = "lever"
+site = "parallelwireless"
+
+[[company]]
+name = "Pebl"
+type = "ashby"
+board = "pebl"
+
+[[company]]
+name = "PERI 3D Construction"
+type = "successfactors"
+url = "https://jobs.peri.com"
+
+[[company]]
+name = "Pharmanovia"
+type = "rss"
+url = "https://pharmanovia.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Philips"
+type = "phenom"
+url = "https://www.careers.philips.com/global/en"
+
+[[company]]
+name = "Pico"
+type = "greenhouse"
+board = "picoquantitativetrading"
+
+[[company]]
+name = "Ping Identity"
+type = "greenhouse"
+board = "pingidentity"
+
+[[company]]
+name = "Plansee Group"
+type = "workday"
+url = "https://myhr.wd3.myworkdayjobs.com/PlanseeGroup_Career"
+
+[[company]]
+name = "Point72"
+type = "greenhouse"
+board = "point72"
+
+[[company]]
+name = "Porsche"
+type = "beesite"
+url = "https://porsche-beesite-production-gjb.app.beesite.de/search/"
+codes = ["5", "4", "6"]
+careers_url = "https://jobs.porsche.com"
+
+[[company]]
+name = "PPG"
+type = "phenom"
+url = "https://careers.ppg.com/nl/nl"
+
+[[company]]
+name = "Precisionmedicinegroup"
+type = "greenhouse"
+board = "precisionmedicinegroup"
+
+[[company]]
+name = "Primark"
+type = "smartrecruiters"
+company = "Primark"
+country = "in"
+
+[[company]]
+name = "Primetals Technologies"
+type = "phenom"
+url = "https://careers.primetals.com/global/en"
+
+[[company]]
+name = "pro-micron GmbH"
+type = "workday"
+url = "https://sandvik.wd3.myworkdayjobs.com/de-DE/sandvik-jobs"
+
+[[company]]
+name = "ProCom Automation"
+type = "personio"
+account = "procom-automation"
+check_every_minutes = 90
+
+[[company]]
+name = "project44"
+type = "greenhouse"
+board = "project44"
+
+[[company]]
+name = "Protolabs"
+type = "lever"
+site = "protolabs"
+
+[[company]]
+name = "PTC"
+type = "workday"
+url = "https://ptc.wd1.myworkdayjobs.com/PTC"
+
+[[company]]
+name = "PVH"
+type = "phenom"
+url = "https://careers.pvh.com/de/de"
+
+[[company]]
+name = "Qiagen"
+type = "workday"
+url = "https://qiagen.wd502.myworkdayjobs.com/QIAGEN"
+
+[[company]]
+name = "QIMA"
+type = "smartrecruiters"
+company = "QIMA"
+country = "in"
+
+[[company]]
+name = "qlub"
+type = "ashby"
+board = "qlub"
+
+[[company]]
+name = "Quaker Houghton"
+type = "join"
+company = "quakerhoughton"
+company_id = 11660
+
+[[company]]
+name = "Qualtrics"
+type = "greenhouse"
+board = "qualtrics"
+
+[[company]]
+name = "Quantcast"
+type = "ashby"
+board = "quantcast"
+
+[[company]]
+name = "Quariq"
+type = "rss"
+url = "https://quariq.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Qube Research & Technologies"
+type = "greenhouse"
+board = "quberesearchandtechnologies"
+
+[[company]]
+name = "Quince"
+type = "greenhouse"
+board = "quince"
+
+[[company]]
+name = "Radiant"
+type = "ashby"
+board = "radiant"
+
+[[company]]
+name = "Radisson Hotel Group"
+type = "smartrecruiters"
+company = "RHG"
+country = "in"
+
+[[company]]
+name = "Ramboll"
+type = "smartrecruiters"
+company = "ramboll3"
+country = "in"
+
+[[company]]
+name = "Recorded Future"
+type = "greenhouse"
+board = "recordedfuture"
+
+[[company]]
+name = "Red Bull"
+type = "smartrecruiters"
+company = "RedBull"
+country = "in"
+
+[[company]]
+name = "Redis"
+type = "ashby"
+board = "redis"
+
+[[company]]
+name = "Redwoodsoftware"
+type = "greenhouse"
+board = "redwoodsoftware"
+
+[[company]]
+name = "Reltio"
+type = "greenhouse"
+board = "reltio"
+
+[[company]]
+name = "Remote OK"
+type = "remoteboard"
+site = "remoteok"
+careers_url = "https://remoteok.com"
+many_employers = true
+check_every_minutes = 120
+
+[[company]]
+name = "RemotePass"
+type = "rss"
+url = "https://remotepass.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Renesas Electronics"
+type = "smartrecruiters"
+company = "renesaselectronics"
+country = "in"
+
+[[company]]
+name = "REXEL"
+type = "smartrecruiters"
+company = "rexel1"
+country = "in"
+
+[[company]]
+name = "riskmethods"
+type = "workday"
+url = "https://sphera.wd1.myworkdayjobs.com/careers"
+
+[[company]]
+name = "Robert Bosch"
+type = "smartrecruiters"
+company = "RobertBosch"
+country = "in"
+
+[[company]]
+name = "Roblox"
+type = "greenhouse"
+board = "roblox"
+
+[[company]]
+name = "Roboyo"
+type = "greenhouse"
+board = "roboyo"
+
+[[company]]
+name = "Roche"
+type = "phenom"
+url = "https://careers.roche.com/global/en"
+
+[[company]]
+name = "Roku"
+type = "greenhouse"
+board = "roku"
+
+[[company]]
+name = "RTB House"
+type = "greenhouse"
+board = "rtbhouse"
+
+[[company]]
+name = "Rubrik"
+type = "greenhouse"
+board = "rubrik"
+
+[[company]]
+name = "RWS"
+type = "lever"
+site = "rws"
+
+[[company]]
+name = "Salesforce"
+type = "workday"
+url = "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site"
+
+[[company]]
+name = "SambaNova"
+type = "greenhouse"
+board = "sambanovasystems"
+
+[[company]]
+name = "Samsara"
+type = "greenhouse"
+board = "samsara"
+
+[[company]]
+name = "Sandtechholdingslimited"
+type = "greenhouse"
+board = "sandtechholdingslimited"
+
+[[company]]
+name = "Sanofi"
+type = "html"
+url = "https://jobs.sanofi.com/sitemap.xml"
+link_pattern = "/en/job/[^/]+/(?P<title>[^/]+)/2649/\\d+"
+page_details = true
+check_every_minutes = 60
+
+[[company]]
+name = "SAP"
+type = "embedded"
+url = "https://jobs.sap.com/en/jobs/"
+page_param = "page"
+max_pages = "8"
+
+[[company]]
+name = "SAP Fioneer"
+type = "workable"
+account = "fioneer"
+
+[[company]]
+name = "SAP IT Business Systeme"
+type = "smartrecruiters"
+company = "SAPITBusinessSysteme"
+country = "in"
+
+[[company]]
+name = "Sardine"
+type = "ashby"
+board = "sardine"
+
+[[company]]
+name = "Sartorius"
+type = "workday"
+url = "https://sartorius.wd3.myworkdayjobs.com/sartoriuscareers"
+
+[[company]]
+name = "Saviynt"
+type = "lever"
+site = "saviynt"
+
+[[company]]
+name = "Scale AI"
+type = "greenhouse"
+board = "scaleai"
+
+[[company]]
+name = "Schaeffler"
+type = "successfactors"
+url = "https://jobs.schaeffler.com"
+
+[[company]]
+name = "Schindler"
+type = "html"
+format = "schindler"
+url = "https://job.schindler.com/search/?q={search}&sortColumn=referencedate&sortDirection=desc"
+link_pattern = "/job/[^/]+/\\d+"
+check_every_minutes = 60
+
+[[company]]
+name = "Schott"
+type = "successfactors"
+url = "https://join.schott.com"
+
+[[company]]
+name = "Scopely"
+type = "greenhouse"
+board = "scopely"
+
+[[company]]
+name = "Secfix"
+type = "ashby"
+board = "secfix"
+
+[[company]]
+name = "Secretariat"
+type = "greenhouse"
+board = "secretariatadvisorsllc"
+
+[[company]]
+name = "Sensor Tower"
+type = "ashby"
+board = "sensor-tower"
+
+[[company]]
+name = "Sentinellabs"
+type = "greenhouse"
+board = "sentinellabs"
+
+[[company]]
+name = "ServiceNow"
+type = "html"
+format = "vacancy_sitemap"
+url = "https://careers.servicenow.com/sitemap.xml"
+careers_url = "https://careers.servicenow.com/jobs/"
+link_pattern = "^https://careers\\.servicenow\\.com/jobs/(?P<id>jbr\\d+)/(?P<title>[^/?#]+)/?$"
+page_details = true
+check_every_minutes = 60
+
+[[company]]
+name = "Sezzle"
+type = "greenhouse"
+board = "sezzle"
+
+[[company]]
+name = "SGS"
+type = "smartrecruiters"
+company = "sgs"
+country = "in"
+
+[[company]]
+name = "Shell"
+type = "workday"
+url = "https://shell.wd3.myworkdayjobs.com/ShellCareers"
+
+[[company]]
+name = "Shield"
+type = "ashby"
+board = "shield"
+
+[[company]]
+name = "Shipbobinc"
+type = "greenhouse"
+board = "shipbobinc"
+
+[[company]]
+name = "Sia"
+type = "smartrecruiters"
+company = "Sia"
+country = "in"
+
+[[company]]
+name = "Sidekick Network Gmbh Co Kg"
+type = "join"
+company = "sidekick-network"
+company_id = 10184
+
+[[company]]
+name = "Siemens"
+type = "html"
+url = "https://jobs.siemens.com/en_US/externaljobs/SearchJobs/{search}"
+link_pattern = "/externaljobs/JobDetail/\\d+$"
+page_param = "folderOffset"
+max_pages = 10
+check_every_minutes = 120
+
+[[company]]
+name = "Siemens Healthineers"
+type = "phenom"
+url = "https://careers.siemens-healthineers.com/global/en"
+
+[[company]]
+name = "Signode"
+type = "recruitee"
+account = "signode"
+
+[[company]]
+name = "Sika AG"
+type = "smartrecruiters"
+company = "SikaAG"
+country = "in"
+
+[[company]]
+name = "SimpliSafe"
+type = "greenhouse"
+board = "simplisafe"
+
+[[company]]
+name = "SingleStore"
+type = "greenhouse"
+board = "singlestore"
+
+[[company]]
+name = "Sitecore"
+type = "ashby"
+board = "sitecore"
+
+[[company]]
+name = "Siteminder"
+type = "ashby"
+board = "siteminder"
+
+[[company]]
+name = "Sitetracker"
+type = "lever"
+site = "sitetracker"
+
+[[company]]
+name = "SiTime Corporation"
+type = "greenhouse"
+board = "sitimecorporation"
+
+[[company]]
+name = "Sixt"
+type = "smartrecruiters"
+company = "Sixt"
+country = "in"
+
+[[company]]
+name = "Skild AI"
+type = "greenhouse"
+board = "skildai-careers"
+
+[[company]]
+name = "Skydio"
+type = "ashby"
+board = "skydio"
+
+[[company]]
+name = "SMA Solar Technology"
+type = "successfactors"
+url = "https://sma.jobs"
+check_every_minutes = "60"
+
+[[company]]
+name = "Smartly.io"
+type = "greenhouse"
+board = "smartlyio"
+
+[[company]]
+name = "smartsheet"
+type = "greenhouse"
+board = "smartsheet"
+
+[[company]]
+name = "Smiths Group"
+type = "smartrecruiters"
+company = "smithsgroup2"
+country = "in"
+
+[[company]]
+name = "SMS group"
+type = "dvinci"
+url = "https://sms-group.dvinci-hr.com"
+
+[[company]]
+name = "Socomec"
+type = "oracle"
+url = "https://iahxgs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Sonicwall"
+type = "greenhouse"
+board = "sonicwall"
+
+[[company]]
+name = "sonymusicentertainment"
+type = "greenhouse"
+board = "sonymusicentertainment"
+
+[[company]]
+name = "Sophos"
+type = "ashby"
+board = "sophos"
+
+[[company]]
+name = "Sopra Steria"
+type = "smartrecruiters"
+company = "SopraSteria1"
+country = "in"
+
+[[company]]
+name = "SpaceX"
+type = "greenhouse"
+board = "spacex"
+
+[[company]]
+name = "Standard Chartered"
+type = "successfactors"
+url = "https://jobs.standardchartered.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Starburst"
+type = "greenhouse"
+board = "starburst"
+
+[[company]]
+name = "STERIS"
+type = "phenom"
+url = "https://careers.steris.com/us/en"
+
+[[company]]
+name = "Stillfront"
+type = "rss"
+url = "https://stillfrontgroup.teamtailor.com/jobs.rss"
+check_every_minutes = "60"
+
+[[company]]
+name = "StockX"
+type = "greenhouse"
+board = "stockx"
+
+[[company]]
+name = "Stripe"
+type = "greenhouse"
+board = "stripe"
+
+[[company]]
+name = "Stryker"
+type = "workday"
+url = "https://stryker.wd1.myworkdayjobs.com/StrykerCareers"
+
+[[company]]
+name = "Stäubli"
+type = "smartrecruiters"
+company = "staubligroup"
+country = "in"
+
+[[company]]
+name = "Sumo Logic"
+type = "greenhouse"
+board = "sumologic"
+
+[[company]]
+name = "SurTec Group"
+type = "workday"
+url = "https://freudenberg.wd3.myworkdayjobs.com/freudenberg-group"
+
+[[company]]
+name = "SUSE"
+type = "workday"
+url = "https://suse.wd3.myworkdayjobs.com/Jobsatsuse"
+
+[[company]]
+name = "Syngenta Group"
+type = "smartrecruiters"
+company = "SyngentaGroup"
+country = "in"
+
+[[company]]
+name = "Synpulse"
+type = "hibob"
+url = "https://synpulse.careers.hibob.com"
+
+[[company]]
+name = "SYNTEGON"
+type = "smartrecruiters"
+company = "SYNTEGON"
+country = "in"
+
+[[company]]
+name = "Sysdig"
+type = "lever"
+site = "sysdig"
+
+[[company]]
+name = "SYSTEMIQ Deutschland GmbH"
+type = "greenhouse"
+board = "systemiq"
+
+[[company]]
+name = "TAPI"
+type = "smartrecruiters"
+company = "TAPI"
+country = "in"
+
+[[company]]
+name = "TeamViewer"
+type = "rss"
+url = "https://teamviewer.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "TechBiz Global GmbH"
+type = "recruitee"
+account = "techbizglobal"
+
+[[company]]
+name = "Telefónica Tech"
+type = "smartrecruiters"
+company = "TelefonicaTech"
+country = "in"
+
+[[company]]
+name = "Telnyx54"
+type = "greenhouse"
+board = "telnyx54"
+
+[[company]]
+name = "TELUS Digital"
+type = "ashby"
+board = "telus-digital"
+
+[[company]]
+name = "Tenstorrent"
+type = "greenhouse"
+board = "tenstorrent"
+
+[[company]]
+name = "Tether Operations Limited"
+type = "recruitee"
+account = "tether"
+
+[[company]]
+name = "Texas Instruments"
+type = "oracle"
+url = "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Thales"
+type = "phenom"
+url = "https://careers.thalesgroup.com/global/en"
+
+[[company]]
+name = "The Flex"
+type = "ashby"
+board = "the-flex"
+
+[[company]]
+name = "The Trade Desk"
+type = "greenhouse"
+board = "thetradedesk"
+
+[[company]]
+name = "Thermofisher Scientific"
+type = "phenom"
+url = "https://jobs.thermofisher.com/global/en"
+
+[[company]]
+name = "THG Ingenuity"
+type = "greenhouse"
+board = "thgingenuity"
+
+[[company]]
+name = "Thoughtworks"
+type = "ashby"
+board = "thoughtworks"
+
+[[company]]
+name = "tide"
+type = "greenhouse"
+board = "tide"
+
+[[company]]
+name = "Tieto"
+type = "smartrecruiters"
+company = "Tieto2"
+country = "in"
+
+[[company]]
+name = "Toast"
+type = "greenhouse"
+board = "toast"
+
+[[company]]
+name = "Together AI"
+type = "greenhouse"
+board = "togetherai"
+
+[[company]]
+name = "Tomra"
+type = "smartrecruiters"
+company = "tomra"
+country = "in"
+
+[[company]]
+name = "TomTom"
+type = "lever"
+site = "tomtom"
+region = "eu"
+
+[[company]]
+name = "TransPerfect"
+type = "recruitee"
+account = "transperfect"
+
+[[company]]
+name = "TripActions"
+type = "greenhouse"
+board = "tripactions"
+
+[[company]]
+name = "Truecaller"
+type = "greenhouse"
+board = "truecaller"
+
+[[company]]
+name = "Turing"
+type = "greenhouse"
+board = "turing"
+
+[[company]]
+name = "Turner & Townsend"
+type = "smartrecruiters"
+company = "turnertownsend"
+country = "in"
+
+[[company]]
+name = "twilio"
+type = "greenhouse"
+board = "twilio"
+
+[[company]]
+name = "TÜV SÜD Group"
+type = "successfactors"
+url = "https://jobs.tuvsud.com"
+
+[[company]]
+name = "Ubisoft Blue Byte"
+type = "smartrecruiters"
+company = "Ubisoft2"
+country = "in"
+
+[[company]]
+name = "UCB"
+type = "phenom"
+url = "https://careers.ucb.com/global/en"
+
+[[company]]
+name = "uipath"
+type = "ashby"
+board = "uipath"
+
+[[company]]
+name = "Umdasch Group"
+type = "smartrecruiters"
+company = "umdaschgroup"
+country = "in"
+
+[[company]]
+name = "UNDP"
+type = "oracle"
+url = "https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+check_every_minutes = 30
+
+[[company]]
+name = "Unify"
+type = "workday"
+url = "https://mitel.wd3.myworkdayjobs.com/mitelcareers"
+
+[[company]]
+name = "Unilever"
+type = "workday"
+url = "https://unilever.wd3.myworkdayjobs.com/Unilever_Experienced_Professionals"
+
+[[company]]
+name = "Unlimit"
+type = "lever"
+site = "unlimit"
+
+[[company]]
+name = "Valeo"
+type = "workday"
+url = "https://valeo.wd3.myworkdayjobs.com/en-EN/valeo_jobs"
+
+[[company]]
+name = "Valtech"
+type = "greenhouse"
+board = "valtech"
+
+[[company]]
+name = "Variosystems"
+type = "smartrecruiters"
+company = "VariosystemsAG"
+country = "in"
+
+[[company]]
+name = "Vector Informatik"
+type = "successfactors"
+url = "https://join.vector.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Veeam Software"
+type = "greenhouse"
+board = "veeamsoftware"
+
+[[company]]
+name = "Verifone"
+type = "greenhouse"
+board = "verifone"
+
+[[company]]
+name = "Version 1"
+type = "smartrecruiters"
+company = "Version1"
+country = "in"
+
+[[company]]
+name = "Vestas"
+type = "successfactors"
+url = "https://careers.vestas.com"
+
+[[company]]
+name = "Villeroy & Boch"
+type = "workday"
+url = "https://villeroyboch.wd3.myworkdayjobs.com/careers"
+
+[[company]]
+name = "Viseven"
+type = "lever"
+site = "viseven"
+
+[[company]]
+name = "Vitesco Technologies"
+type = "successfactors"
+url = "https://jobs.vitesco-technologies.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Vmlenterprisesolutions"
+type = "greenhouse"
+board = "vmlenterprisesolutions"
+
+[[company]]
+name = "Vodafone Germany"
+type = "eightfold"
+url = "https://jobs.vodafone.com"
+domain = "vodafone.com"
+location = "India"
+search = [""]
+
+[[company]]
+name = "Volkswagen Group"
+type = "successfactors"
+url = "https://jobs.volkswagen-group.com"
+
+[[company]]
+name = "Voltaira group"
+type = "recruitee"
+account = "onemobility"
+
+[[company]]
+name = "Vonage"
+type = "greenhouse"
+board = "vonage"
+
+[[company]]
+name = "Wabtec"
+type = "smartrecruiters"
+company = "wabtec"
+country = "in"
+
+[[company]]
+name = "Wacker Chemie"
+type = "successfactors"
+url = "https://jobs.wacker.com"
+
+[[company]]
+name = "Walter de Gruyter GmbH"
+type = "onlyfy"
+url = "https://de-gruyter.onlyfy.jobs"
+
+[[company]]
+name = "Warner Bros. Discovery Germany"
+type = "phenom"
+url = "https://careers.wbd.com/global/en"
+
+[[company]]
+name = "Waymo"
+type = "greenhouse"
+board = "waymo"
+
+[[company]]
+name = "Webasto"
+type = "successfactors"
+url = "https://jobs.webasto.com"
+
+[[company]]
+name = "West Pharmaceutical Services"
+type = "successfactors"
+url = "https://careers.westpharma.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "Wing Assistant"
+type = "lever"
+site = "getwingapp"
+
+[[company]]
+name = "Wise"
+type = "smartrecruiters"
+company = "Wise"
+country = "in"
+
+[[company]]
+name = "Wiz"
+type = "greenhouse"
+board = "wizinc"
+
+[[company]]
+name = "Wonderful"
+type = "ashby"
+board = "wonderful"
+
+[[company]]
+name = "Woolpert"
+type = "greenhouse"
+board = "woolpert"
+
+[[company]]
+name = "Working Nomads"
+type = "remoteboard"
+site = "workingnomads"
+careers_url = "https://www.workingnomads.com/jobs"
+many_employers = true
+check_every_minutes = 360
+
+[[company]]
+name = "Worldline"
+type = "successfactors"
+url = "https://jobs.worldline.com"
+
+[[company]]
+name = "WorldQuant"
+type = "greenhouse"
+board = "worldquant"
+
+[[company]]
+name = "WPP"
+type = "greenhouse"
+board = "wpp"
+
+[[company]]
+name = "WPP Media"
+type = "greenhouse"
+board = "wppmedia"
+
+[[company]]
+name = "WPP Production"
+type = "greenhouse"
+board = "wppproduction"
+
+[[company]]
+name = "Wrike"
+type = "greenhouse"
+board = "wrike"
+
+[[company]]
+name = "WTW"
+type = "oracle"
+url = "https://eedu.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1003/jobs"
+
+[[company]]
+name = "Wundermanthompson"
+type = "greenhouse"
+board = "wundermanthompson"
+
+[[company]]
+name = "Würth IT"
+type = "successfactors"
+url = "https://career.witglobal.net"
+check_every_minutes = "60"
+
+[[company]]
+name = "Xsolla"
+type = "lever"
+site = "xsolla"
+
+[[company]]
+name = "Xylem Water Solutions Deutschland GmbH"
+type = "workday"
+url = "https://xylem.wd5.myworkdayjobs.com/de-DE/xylem-careers"
+
+[[company]]
+name = "Yext"
+type = "greenhouse"
+board = "yext"
+
+[[company]]
+name = "Zanders"
+type = "rss"
+url = "https://zanders.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Zapier"
+type = "ashby"
+board = "zapier"
+
+[[company]]
+name = "Zebra Enterprise Solutions GmbH"
+type = "workday"
+url = "https://zebra.wd501.myworkdayjobs.com/en-US/Zebra_careers"
+
+[[company]]
+name = "ZETA GmbH"
+type = "onlyfy"
+url = "https://zeta.onlyfy.jobs"
+check_every_minutes = "240"
+
+[[company]]
+name = "zetaglobal"
+type = "greenhouse"
+board = "zetaglobal"
+
+[[company]]
+name = "ZF"
+type = "successfactors"
+url = "https://jobs.zf.com"
+
+[[company]]
+name = "Zimmer Biomet"
+type = "phenom"
+url = "https://careers.zimmerbiomet.com/us/en"
+
+[[company]]
+name = "zimperium"
+type = "lever"
+site = "zimperium"
+
+[[company]]
+name = "zoominfo"
+type = "greenhouse"
+board = "zoominfo"
+
+[[company]]
+name = "zscaler"
+type = "greenhouse"
+board = "zscaler"
+
+[[company]]
+name = "Zurich Insurance"
+type = "successfactors"
+url = "https://www.careers.zurich.com"
+check_every_minutes = "60"
+
+[[company]]
+name = "ZURU"
+type = "ashby"
+board = "zuru"
