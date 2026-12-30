@@ -1,0 +1,51 @@
+# Indian employers and job portals, checked on 30 December 2026
+
+Research only: **none of these is in `config.toml` yet.** "Fit" counts open jobs that pass place, level and field by their titles; the years of experience in the ads were not applied.
+
+## Readable, with a reader we have
+
+| Employer | System | Address or board | Jobs listed | Fit |
+|---|---|---|---:|---:|
+| Wipro | SuccessFactors | careers.wipro.com | 6,207 | 419 |
+| Birlasoft | SuccessFactors | jobs.birlasoft.com | 583 | 92 |
+| Cognizant | xmljobs | careers.cognizant.com/india-en/jobs/xml/?rss=true (10 MB, once every few hours at most) | 1,843 | 63 |
+| Zensar | Oracle | detected from www.zensar.com/careers/ | newest 100 | 57 |
+| Mahindra & Mahindra | SuccessFactors | jobs.mahindracareers.com | 511 | 22 |
+| Royal Enfield | Phenom | careers.royalenfield.com/us/en | 82 | 11 (all India) |
+| Maruti Suzuki | Phenom | careers.marutisuzuki.com/in/en | 216 | 4 |
+| Bajaj Auto | SuccessFactors | careers.bajajauto.com | 438 | 4 |
+| UPL | SuccessFactors | careers.upl-ltd.com | 29 | 4 |
+| Hexaware | Oracle | fa-etqo-saasfaprod1.fa.ocs.oraclecloud.com, CX_1 | newest 100 | 3 |
+| Sun Pharma | SuccessFactors | careers.sunpharma.com | 313 | 3 |
+| Paytm | Lever | paytm | 187 | 3 |
+| Mastek | SuccessFactors | careers.mastek.com | 37 | 2 |
+| Sigmoid, HighRadius | Greenhouse | sigmoid, highradius | 46, 58 | 2, 2 |
+| CRED, Meesho | Lever | cred, meesho | 12, 61 | 1, 1 |
+| Groww, Zenoti | Greenhouse | groww, zenoti | 9, 57 | 1, 1 |
+| Swiggy | SmartRecruiters | Swiggy | 119 | 1 |
+| Sarvam AI | Ashby | detected from www.sarvam.ai/careers | 48 | 1 |
+| EXL | Oracle | detected from www.exlservice.com/careers | newest 100 | 1 |
+| Tata AutoComp, Biocon, Tata International, Kalpataru | SuccessFactors | careers.tataautocomp.com, careers.biocon.com, careers.tatainternational.com, careers.kalpataruprojects.com | 25, 291, 8, 1 | 1 each |
+| Hero MotoCorp, Tata Electronics, Tata Power, Tata Projects, Tata Consumer, Lupin, Cipla, Air India, Razorpay, Glance, Zeta, Druva, SpotDraft, UnitedLex, Observe.AI | as detected | | | 0 now |
+
+## Readable with a small new reader
+
+- **Infosys:** public list with place, years and degree for each job: 1,145 jobs, 609 fit, 13 of them ask for at most 1 year.
+- **Zoho** (and other firms on Zoho Recruit): the jobs stand in the careers page itself.
+- **Law:** LiveLaw's job feed (4 newest, several a day), Bar and Bench's legal-jobs page (23 vacancies), King Stubb & Kasiva, Economic Laws Practice (6 vacancies). Titles name no field words, so these sources count as law as a whole.
+- **HCLTech:** 13,245 jobs, but the list names no places; each job's own page would have to be opened.
+
+## On Workday, not visited (it asked us to slow down that day)
+
+Genpact, Postman, BrowserStack, Concentrix.
+
+## Not readable: refuse or forbid automated visits
+
+- **Darwinbox** (Thermax, Sonata Software, K&S Partners) answers 403. **Keka** and **TurboHire** (Flipkart, JSW) and Workline (Blue Star) forbid it in robots.txt.
+- HDFC Bank, NTPC, Motherson, JSA, Ather Energy, Happiest Minds, NPCI, Integreon.
+- Portals: **Naukri** (its terms forbid it), **Foundit, Shine, Unstop** (403), **Lawctopus** (robots.txt). Apna, Hirist, Instahyre, Internshala, Cutshort: no public feed found.
+- Freshersworld's feed names no job titles; FreshersNow's is mostly police, bank and exam news.
+
+## Loads its jobs by script, not solved
+
+TCS, Tech Mahindra, LTIMindtree (now LTM), Coforge, Capgemini, Tata Elxsi, KPIT, Virtusa, L&T and Aditya Birla (PeopleStrong), Tata Steel, Mphasis and Axis Bank (RippleHire), Tata Motors, Adani, Reliance, Jio, PhonePe, Ola Electric, Cyril Amarchand Mangaldas, Khaitan, Trilegal.
