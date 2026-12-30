@@ -63,6 +63,17 @@ def test_years(text, years):
     assert years_asked(text) == years
 
 
+@pytest.mark.parametrize("title,place,ok", [
+    ("Software Engineer", "Bangalore, KA, IN", True), ("Software Engineer", "Navi Mumbai, Maharashtra, India", True), ("Software Engineer", "Coimbatore", True), ("Software Engineer", "Ahmedabad, Gujarat, India", True),
+    ("Software Engineer", "Noida, India", False), ("Software Engineer", "Gurugram, HR, India", False), ("Software Engineer", "Kolkata; Pune", True), ("Software Engineer", "Gandhinagar, Gujarat, India", False),
+    ("Software Engineer", "India", True), ("Software Engineer", "Karnataka, India", True), ("Software Engineer", "Kochi, Kerala, India", False),
+    ("Software Engineer", "Remote - India", True), ("Software Engineer", "Jaipur, India, Remote", True), ("Software Engineer (Remote)", "Jaipur, India", True),
+    ("Software Engineer", "Jaipur, India (Hybrid)", False), ("Software Engineer", "Remote - USA", False), ("Software Engineer", "Remote", False),
+])
+def test_only_the_wanted_towns_or_remote(cfg, title, place, ok):
+    assert (cfg.filters.why_not(Job("1", title, "u", place)) == "") is ok
+
+
 def test_degrees():
     assert degrees_named("B.E/B.Tech in Computer Science or MCA/BCA") == ["cs", "bca"]
     assert degrees_named("BA LLB from a recognised university") == ["law"]
@@ -112,7 +123,7 @@ def test_alert_text_says_the_experience():
 
 
 JOBS = [Job("1", "Software Engineer", "https://x.test/1", "Pune, India"), Job("2", "Legal Counsel", "https://x.test/2", "Mumbai, India"),
-        Job("3", "Software Engineer", "https://x.test/3", "Austin, TX"), Job("4", "Data Engineer", "https://x.test/4", ""), Job("5", "Paralegal", "https://x.test/5", "Delhi, India")]
+        Job("3", "Software Engineer", "https://x.test/3", "Austin, TX"), Job("4", "Data Engineer", "https://x.test/4", ""), Job("5", "Paralegal", "https://x.test/5", "Chennai, India"), Job("6", "Software Engineer", "https://x.test/6", "Noida, India")]
 TEXT = {"1": "0-1 years of experience", "2": "6+ years of experience", "5": "LLB. Great team."}
 
 

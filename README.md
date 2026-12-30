@@ -15,7 +15,7 @@ A job can be in two fields: most software jobs are open to B.Tech and to BCA gra
 
 ## What gets in
 
-- **Place:** only jobs that name a place in India.
+- **Place:** Bengaluru, Hyderabad, Pune, Chennai, Mumbai, Ahmedabad and Coimbatore with their suburbs, and fully remote jobs from anywhere in India. A job that says only "India" stays in, because its town may be one of these.
 - **Level:** no senior, lead or manager titles and no internships. An ad that asks for more than 1 year of experience is taken out as soon as its text was read. An ad that doesn't say how many years it wants stays in and says "not stated".
 - **Field:** by the words in the title; for titles like "Graduate Engineer Trainee" by the degrees the ad names.
 

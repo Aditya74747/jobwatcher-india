@@ -13,12 +13,13 @@ Two goals rank above everything else: **never get blocked by a site**, and **nev
 - **Phone alerts are off.** Jobs are only collected and saved until the owner says otherwise. Don't set `enabled = true` under `[notify.ntfy]` on your own.
 - Each field has its own ntfy topic, kept only as a GitHub secret. Never write a topic into a file, log or commit: the repository is public.
 - Every 20 minutes.
+- Towns (30 December 2026): only Bengaluru, Hyderabad, Pune, Chennai, Mumbai, Ahmedabad and Coimbatore, plus fully remote jobs from anywhere in India (`filters.cities`). Hybrid is not remote.
 - For now only employers from jobwatcher's list that have jobs in India. Employers from India itself follow when the owner says so.
 - Nothing runs in the background on the owner's PC.
 
 ## How a job is judged
 
-1. **Place** (`filters.locations`, `Filters._in_india`): must name a place in India. ", IN" alone is Indiana, "TN, IN" is Tamil Nadu. A job without a place is looked up on its own page and dropped if that names none either.
+1. **Place** (`filters.locations`, `Filters._in_india`): must name a place in India. ", IN" alone is Indiana, "TN, IN" is Tamil Nadu. A job without a place is looked up on its own page and dropped if that names none either. Then the town must be one of `filters.cities`, or the job fully remote, or the place names no town ("India").
 2. **Title:** `filters.exclude` (internships, part time), then `filters.level` (senior words, and years in the title).
 3. **Field** (`[topics.*]`, `fields.topics_of`): `words` minus `avoid`. One job may be in two fields. For `settings.open_titles` ("Graduate Engineer Trainee") the degrees named in the ad decide.
 4. **Experience** (`[experience] max_years`, `fields.years_asked`): the ad's whole text is read once (`job_text.py`, by the same public interface as the list where there is one). "2-5 years" counts as 2; several demands count as the highest. "Not stated" stays in. Titles that say graduate or trainee stay in whatever the text says.

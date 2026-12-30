@@ -154,6 +154,10 @@ locations = ["india", "bharat", "ind",
              "lucknow", "kanpur", "uttar pradesh", "varanasi", "agra", "meerut", "prayagraj", "chandigarh", "mohali", "panchkula", "zirakpur", "ludhiana", "amritsar", "punjab", "himachal pradesh", "baddi", "shimla", "solan",
              "dehradun", "uttarakhand", "haridwar", "pantnagar", "rudrapur", "jammu", "srinagar", "bhubaneswar", "odisha", "orissa", "cuttack", "rourkela", "jharsuguda", "patna", "bihar", "ranchi", "jharkhand", "jamshedpur", "dhanbad",
              "raipur", "chhattisgarh", "bhilai", "guwahati", "assam", "goa", "panaji", "verna", "puducherry", "pondicherry", "silvassa", "daman"]
+# Of these places only the wanted towns, with their other names and suburbs. A fully remote job counts wherever in India it is.
+# Empty list = all of India. A place that says only "India" is kept, because the town may still be one of these.
+cities = ["bengaluru", "bangalore", "blr", "hyderabad", "secunderabad", "hyd", "pune", "pimpri", "chinchwad", "hinjewadi", "hinjawadi", "chakan", "talegaon",
+          "chennai", "madras", "sriperumbudur", "oragadam", "pallavaram", "ambattur", "guindy", "siruseri", "ranjangaon", "whitefield", "electronic city", "hitec city", "gachibowli", "mumbai", "bombay", "thane", "airoli", "powai", "ahmedabad", "sanand", "coimbatore"]
 # Places with the same names elsewhere.
 outside = ["pakistan", "bangladesh", "nepal", "sri lanka", "usa", "united states", "indiana"]
 remote = ["remote", "work from home", "wfh", "anywhere in india", "home based"]

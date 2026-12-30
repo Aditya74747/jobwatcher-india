@@ -179,7 +179,7 @@ INCOMPLETE_SHOWN = 30
 WENT_SHOWN = 25
 # The names of the filters (Filters.dropped_by) in words; the other counts say it themselves.
 WENT = {"include": "not a wanted kind of job", "exclude": "unwanted word", "level": "senior", "avoid": "unwanted field",
-        "field": "none of the four fields", "outside": "not in India", "abroad": "abroad, not remote"}
+        "field": "none of the four fields", "outside": "not in India", "abroad": "in another town of India"}
 
 
 def _said(counts: Counter) -> str:

@@ -154,6 +154,9 @@ def countries_of(text: str) -> list[str]:
 
 
 _INDIAN_STATE = re.compile(r"\b(?:AP|AS|BR|CG|CH|CT|DL|GA|GJ|HP|HR|JH|JK|KA|KL|MH|MP|OD|OR|PB|PY|RJ|TG|TN|TS|UK|UP|UT|WB),\s*IN\b")
+# A place in India without its town. The states are those of the wanted towns.
+_NO_TOWN = re.compile(r"(?:\s*(?:india|bharat|ind|in|karnataka|telangana|maharashtra|tamil nadu|gujarat|ka|tg|ts|mh|tn|gj|\d+ locations|multiple locations|multiple cities|various locations"
+                      r"|pan india|all locations|any location|flexible|hybrid|office)\s*[,()/-]*)+")
 _UK_POSTCODE = re.compile(r"\b[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}\b")   # "Winnersh, Berkshire, RG41 5TP"
 
 
@@ -292,6 +295,8 @@ class Filters:
     # them, its place must be one of `locations` (nothing unknown is kept), and an ad that asks for more than
     # `max_years` years of experience is dropped (watcher.check_experience, from the job's own text).
     topics: dict[str, Topic] = field(default_factory=dict)
+    # Of the places in India, only these towns count; a fully remote job counts wherever in India it is.
+    cities: list[str] = field(default_factory=list)
     open_titles: list[str] = field(default_factory=list)
     max_years: int = 1
     # Wanted fields: technology, software, AI and data words.
@@ -315,6 +320,7 @@ class Filters:
         self._level = keyword_regex(self.level)
         self._abroad_titles = keyword_regex(self.abroad_titles)
         self._open_titles = keyword_regex(self.open_titles)
+        self._cities = keyword_regex(self.cities)
         self._areas = {name: keyword_regex(words) for name, words in self.areas.items()}
 
     def topics_of(self, job: Job, degrees: str | None = None) -> list[str]:
@@ -437,6 +443,8 @@ class Filters:
         place says nothing ("Tout", "In-Office", empty), a town in the title counts ("Stage Data - Annecy")."""
         if self.remote_only and not self.fully_remote(job):
             return False
+        if self._cities:
+            return not job.location or self.fully_remote(job) or self._in_city(job)
         if not self._abroad:
             return True
         place, title = place_text(job.location), fold(job.title)
@@ -457,6 +465,13 @@ class Filters:
         if _HYBRID.search(place) or _HYBRID.search(title):
             return False
         return bool(self._remote and any(says_remote(self._remote, x) for x in (place, title)))
+
+    def _in_city(self, job: Job) -> bool:
+        """One of `cities`, or a place that names no town at all ("India", "Karnataka, India", "2 Locations, India")."""
+        location = self.town_in(job.title) or job.location if job.location == job.title else job.location
+        if self._cities.search(fold(location)):
+            return True
+        return any(_NO_TOWN.fullmatch(fold(place).strip()) for place in re.split(r"[;|]", location))
 
     def fully_remote(self, job: Job) -> bool:
         """True if the place or the title calls the job remote, not hybrid and not only for some days."""
@@ -511,6 +526,8 @@ class Filters:
             return "outside", f'its place "{job.location}" is not in India (filters.locations)'
         if self.remote_only and self.live_in(job) == ["Elsewhere"]:
             return "abroad", "it is only for people living in other countries (fulltime.toml, remote_only.countries)"
+        if self._cities and not self.abroad_ok(job):
+            return "abroad", f'its place "{job.location}" is none of the wanted towns, and the job is not fully remote (filters.cities)'
         if not self.abroad_ok(job):
             return "abroad", f'its place "{job.location}" is not in Germany, and the job isn\'t remote (filters.abroad)'
         return "", ""
@@ -635,6 +652,7 @@ def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
         abroad_titles=_str_list(table["abroad_titles"], f"{where}.abroad_titles") if "abroad_titles" in table else fallback.abroad_titles,
         own_name=str(table.get("name") or ""),
         level=_str_list(table["level"], f"{where}.level") if "level" in table else fallback.level,
+        cities=_str_list(table["cities"], f"{where}.cities") if "cities" in table else fallback.cities,
         topics=fallback.topics, open_titles=fallback.open_titles, max_years=fallback.max_years,
     )
 
