@@ -1,6 +1,6 @@
 # Indian employers and job portals, checked on 30 December 2026
 
-Research only: **none of these is in `config.toml` yet.** The search for 132 start-up names on public job systems was at name 84 when this was written. "Fit" counts open jobs that pass place, level and field by their titles; the years of experience in the ads were not applied.
+Research only: **none of these is in `config.toml` yet.** 129 start-up names were also tried on Greenhouse, Lever, Ashby, SmartRecruiters and Recruitee: 23 boards found. "Fit" counts open jobs that pass place, level and field by their titles; the years of experience in the ads were not applied.
 
 ## Readable, with a reader we have
 
@@ -27,6 +27,10 @@ Research only: **none of these is in `config.toml` yet.** The search for 132 sta
 | EXL | Oracle | detected from www.exlservice.com/careers | newest 100 | 1 |
 | Tata AutoComp, Biocon, Tata International, Kalpataru | SuccessFactors | careers.tataautocomp.com, careers.biocon.com, careers.tatainternational.com, careers.kalpataruprojects.com | 25, 291, 8, 1 | 1 each |
 | Hero MotoCorp, Tata Electronics, Tata Power, Tata Projects, Tata Consumer, Lupin, Cipla, Air India, Razorpay, Glance, Zeta, Druva, SpotDraft, UnitedLex, Observe.AI | as detected | | | 0 now |
+
+Small boards from the start-up search, their jobs not looked at one by one: ixigo (`Ixigo`), Cars24, Lendingkart, Unacademy, Upstox, Whatfix (all SmartRecruiters), Scaler (Ashby `scaler`).
+
+Left out: Slice (Greenhouse `slice` lists jobs in the UK and Skopje, another company), River (Ashby `river`, owner not confirmed), Composio (Ashby, no job with a place in India passed the check).
 
 ## Readable with a small new reader
 
