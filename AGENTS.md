@@ -14,7 +14,7 @@ Two goals rank above everything else: **never get blocked by a site**, and **nev
 - Each field has its own ntfy topic, kept only as a GitHub secret. Never write a topic into a file, log or commit: the repository is public.
 - Every 20 minutes.
 - Towns (30 December 2026): only Bengaluru, Hyderabad, Pune, Chennai, Mumbai, Ahmedabad and Coimbatore, plus fully remote jobs from anywhere in India (`filters.cities`). Hybrid is not remote.
-- For now only employers from jobwatcher's list that have jobs in India. Employers from India itself follow when the owner says so.
+- Employers from India itself were added on 30 December 2026, by the owner's order: those of [docs/indian-employers.md](docs/indian-employers.md) and more found in a published dataset (see Sources).
 - Nothing runs in the background on the owner's PC.
 
 ## How a job is judged
@@ -32,13 +32,17 @@ In the code the one search is still called "student" (tables, function arguments
 
 - One 403 or 429 and that site is left alone for the run. Never work around a refusal, a bot check or robots.txt: no browser imitation, no proxies, no other addresses.
 - Never contact Workable with guessed names, JOIN's bulk list or Remotive's feed; Glassdoor and Naukri pages not by program.
-- Pauses between requests are in `http.py` (lanes per system) and `config.toml` (`request_gap_seconds`, `check_every_minutes`). Workday refuses quickly; keep it at 120 minutes.
+- Pauses between requests are in `http.py` (lanes per system) and `config.toml` (`request_gap_seconds`, `check_every_minutes`). Workday refuses quickly; keep it at 180 minutes.
 - An answer without its list is an error, not "0 jobs". Compare with the site's own count before and after adding a company.
 
 ## Sources
 
 - SmartRecruiters is asked with `country = "in"`, Eightfold with `location = "India"`, Phenom and Siemens with the search word "India". All others give their whole or newest list, and the filter picks India.
 - Oracle and Workday give the newest 100 jobs of the whole world.
+- **Indian sites** (`indian_sites.py`): `infosys` (one public list; jobs asking for more than `max_years` are left out by the reader), `zoho` (Zoho Recruit: `https://NAME.zohorecruit.in/jobs/Careers`, the jobs stand in the page as JSON; a page is about 2 MB, so every 6 hours, all of them in one lane), `law_jobs` with `format` = `barandbench`, `livelaw`, `kingstubb` or `elp`.
+- `topic = "law"` at a company: everything it lists counts as law, whatever the title says. Only for sources with nothing but law jobs.
+- **How the employers of 30 December 2026 were found:** the daily job files of [Stapply](https://storage.stapply.ai/jobs/v1/manifest.json) name employer, place and address of 9 million jobs. Reading only a few columns (`country_iso`, `title`, `location`, `url`) of each system's Parquet file takes seconds; every employer with a fitting job of the last two months was then read once with our own reader before it was added. The Workday ones were taken from the dataset without a visit of their own: look at the first reports.
+- The same files hold Darwinbox (446 employers) and Keka (1,167), which can't be visited (403, robots.txt). Not used: the owner hasn't decided.
 - SuccessFactors lists only a title with the town in front ("Pune Software Developer MH"); `Filters.town_in` reads it.
 
 ## Files
@@ -50,7 +54,7 @@ In the code the one search is still called "student" (tables, function arguments
 | `src/jobwatcher/job_text.py` | The whole text of one job |
 | `src/jobwatcher/config.py` | Loads the config; `Filters` |
 | `src/jobwatcher/watcher.py` | One round: read lists, save, judge, alert |
-| `src/jobwatcher/sources.py` | One reader per hiring system |
+| `src/jobwatcher/sources.py`, `indian_sites.py` | One reader per hiring system |
 | `src/jobwatcher/notify.py`, `alert_text.py` | Alerts, one ntfy channel per field |
 | `src/jobwatcher/open_page.py` | The pages `OPEN-CS.md`, `OPEN-BCA.md`, `OPEN-LAW.md`, `OPEN-MECHANICAL.md` and `open-jobs.json` |
 | `.github/workflows/watch.yml` | The run; keeps the database on the `state` branch |

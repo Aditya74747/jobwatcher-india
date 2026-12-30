@@ -28,7 +28,7 @@ FULLTIME_CONFIG = "fulltime.toml"
 FULLTIME_SUFFIX = " [full-time]"
 SOURCE_TYPES = ("careerkit", "level_index", "ats_index", "public_jobs", "nrw", "greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
                 "personio", "recruitee", "breezy", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "germany_index", "tech_index", "join",
-                "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel",
+                "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel", "infosys", "zoho", "law_jobs",
                 "successfactors", "bite", "hibob", "cornerstone", "concludis", "umantis", "oracle", "dynatrace", "bsh", "deutschebahn", "markdown", "xmljobs", "hn_hiring", "pagewatch", "remoteboard")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
 # SmartRecruiters is left out on purpose: one paged download of the whole board (100 jobs per
@@ -299,6 +299,8 @@ class Filters:
     cities: list[str] = field(default_factory=list)
     open_titles: list[str] = field(default_factory=list)
     max_years: int = 1
+    # A source with jobs of one field only (`topic = "law"` at a company): its titles need no field word.
+    only_topic: str = ""
     # Wanted fields: technology, software, AI and data words.
     field: list[str] = field(default_factory=list)
     # When true, a job must mention a `field` word (used for job boards of all employers).
@@ -325,6 +327,8 @@ class Filters:
 
     def topics_of(self, job: Job, degrees: str | None = None) -> list[str]:
         """The fields (cs, bca, law, mechanical) this job belongs to; the company's own name says nothing."""
+        if self.only_topic:
+            return [self.only_topic]
         title = fold(job.title)
         if self.own_name:
             title = re.sub(rf"(?<!\w){re.escape(fold(self.own_name))}(?!\w)", " ", title)
@@ -653,7 +657,7 @@ def _filters(table: dict[str, Any], fallback: Filters, where: str) -> Filters:
         own_name=str(table.get("name") or ""),
         level=_str_list(table["level"], f"{where}.level") if "level" in table else fallback.level,
         cities=_str_list(table["cities"], f"{where}.cities") if "cities" in table else fallback.cities,
-        topics=fallback.topics, open_titles=fallback.open_titles, max_years=fallback.max_years,
+        only_topic=str(table.get("topic") or ""), topics=fallback.topics, open_titles=fallback.open_titles, max_years=fallback.max_years,
     )
 
 
@@ -839,6 +843,8 @@ def load(path: Path) -> Config:
         if name.lower() in seen_names:
             raise ConfigError(f'Two companies are named "{name}"; names must be unique')
         seen_names.add(name.lower())
+        if raw.get("topic") and raw["topic"] not in global_filters.topics:
+            raise ConfigError(f'Company "{name}": topic "{raw["topic"]}" is none of [topics]')
         kind = str(raw.get("type") or "").lower()
         if kind not in SOURCE_TYPES:
             raise ConfigError(

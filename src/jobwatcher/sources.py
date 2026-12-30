@@ -24,6 +24,7 @@ from . import indexes
 from .breezy import breezy
 from .config import US_STATES, Company, ConfigError, fold
 from .http import FetchError, final_url, get_json, get_text, post_json, request
+from .indian_sites import infosys, law_jobs, zoho
 from .models import Job
 from .public_jobs import public_jobs
 
@@ -2341,7 +2342,7 @@ def xmljobs(c: Company) -> list[Job]:
     """A plain XML job export: <jobs><job><title/><url/><location/>... (Helmholtz's feed for
     hochschul-job.de: all Helmholtz centres in one file, `<institute>` the employer, `<position>`
     the kind of job, e.g. "Diplom & Master" for theses). Element names can be set with `fields`; an element with
-    parts is read part by part (Google's <location><city/><country/>). `link` ("https://x/{jobid}") replaces the
+    parts is read part by part (Google's <location><city/><country/>); a list of names is joined (Cognizant's <city/><state/><country/>). `link` ("https://x/{jobid}") replaces the
     address, and the field `id` names the job's number."""
     names = {"item": "job", "title": "title", "url": "url", "location": "location", "id": "", "posted": "", "remote": "",
              "employer": "institute", "category": "position", **dict(c.options.get("fields") or {})}
@@ -2350,7 +2351,10 @@ def xmljobs(c: Company) -> list[Job]:
     jobs: dict[str, Job] = {}
     for item in root.iter(names["item"]):
         def text(key: str, item: ElementTree.Element = item) -> str:
-            found = item.iterfind(names[key]) if names[key] else ()
+            paths = names[key] if isinstance(names[key], list) else [names[key]]   # ["city", "state"]: one place in several elements
+            if len(paths) > 1:
+                return html_lib.unescape(_join(*(item.findtext(p) for p in paths)))
+            found = item.iterfind(paths[0]) if paths[0] else ()
             values = [", ".join(p for x in (list(e) or [e]) if (p := (x.text or "").strip())) for e in found]
             return html_lib.unescape("; ".join(dict.fromkeys(v for v in values if v)))
         title = text("title")
@@ -2776,6 +2780,9 @@ READERS = {
     "onlyfy": onlyfy,
     "beesite": beesite,
     "html": html,
+    "infosys": infosys,
+    "zoho": zoho,
+    "law_jobs": law_jobs,
     "jibe": jibe,
     "eures": eures,
     "deel": deel,

@@ -378,11 +378,11 @@ def careers_link(company: Company) -> str:
     if t == "join":
         return f"https://join.com/companies/{o['company']}"
     if t == "arbeitnow":
-        return "https://www.arbeitnow.com/?search=werkstudent"
+        return "https://www.arbeitnow.com/?search=india"
     if t == "arbeitsagentur":
-        return "https://www.arbeitsagentur.de/jobsuche/suche?angebotsart=1&was=Werkstudent%20Informatik"
+        return "https://www.arbeitsagentur.de/jobsuche/suche?angebotsart=1&was=India"
     if t == "phenom":
-        return f"{str(o['url']).rstrip('/')}/search-results?keywords=Werkstudent"
+        return f"{str(o['url']).rstrip('/')}/search-results?keywords=India"
     if t == "eures":
         return "https://europa.eu/eures/portal/jv-se/search?lang=en&keywordsEverywhere=internship"
     url = str(o.get("url", ""))
@@ -393,10 +393,10 @@ def careers_link(company: Company) -> str:
     if t == "cornerstone":
         return f"{url.rstrip('/')}/home?c={_host(url).split('.')[0]}"
     if t == "successfactors":
-        return url.rstrip("/") + str(o.get("path") or "/") + "search/?q=Werkstudent"
+        return url.rstrip("/") + str(o.get("path") or "/") + "search/?q=India"
     if t == "rss" and "/services/rss/" in url:   # the feed's own search page
-        return url.split("/services/rss/")[0] + "/search/?q=Werkstudent"
-    return url.replace("{search}", "Werkstudent")
+        return url.split("/services/rss/")[0] + "/search/?q=India"
+    return url.replace("{search}", "India")
 
 
 def companies_markdown(companies: list[Company], verified: dict[str, Verified] | None = None,

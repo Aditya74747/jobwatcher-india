@@ -1096,7 +1096,7 @@ def test_companies_markdown_links():
           Company("Beta", "html", {"url": "https://b.com/search/?q={search}"}, Filters()),
           Company("Gamma", "personio", {"account": "gamma", "domain": "jobs.personio.com"}, Filters()),
           Company("Delta", "lever", {"site": "d", "region": "eu"}, Filters(), enabled=False)]
-    assert careers_link(cs[1]) == "https://b.com/search/?q=Werkstudent"
+    assert careers_link(cs[1]) == "https://b.com/search/?q=India"
     assert careers_link(cs[2]) == "https://gamma.jobs.personio.com"
     assert careers_link(cs[3]) == "https://jobs.eu.lever.co/d"
     md = companies_markdown(cs, {"Acme": Verified("Acme", jobs=5, in_germany=3, matching=1),
@@ -1258,7 +1258,7 @@ def test_rss_feed(monkeypatch):
                                                      ("Praktikum Audit", "Wien, Austria")]
     from jobwatcher.report import careers_link
     c = company("rss", url="https://jobs.k.de/services/rss/job/?keywords=({search})")
-    assert careers_link(c) == "https://jobs.k.de/search/?q=Werkstudent"
+    assert careers_link(c) == "https://jobs.k.de/search/?q=India"
 
 
 def test_rss_german_state_codes():

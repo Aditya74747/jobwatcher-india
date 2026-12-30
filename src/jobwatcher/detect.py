@@ -131,6 +131,8 @@ def _detect_platform_page(url: str, page: str) -> Detected | None:
         return Detected("oracle", "url", origin + board.group() + "/jobs", (("site_number", site[1]),))
     if re.search(r"pcw-(?:font)?cdn\.softgarden\.de", page):   # a career site built with softgarden
         return Detected("softgarden", "url", origin)
+    if re.search(r"var jobs = JSON\.parse|<input\b[^>]*\bid=\"jobs\"", page) and "zohorecruit" in page:
+        return Detected("zoho", "url", url.split("?")[0].rstrip("/"))
     if "rmkcdn.successfactors.com" in page or re.search(r"\bj2w\.\w", page):   # SAP SuccessFactors
         return Detected("successfactors", "url", origin)
     if m := _BITE.search(page):

@@ -11,7 +11,8 @@ from urllib.parse import parse_qs, quote, urljoin, urlparse
 
 from .config import Company
 from .models import Job
-from .sources import _PRIVACY, _job_page, get_json
+from .indian_sites import listed_text, zoho_text
+from .sources import _PRIVACY, _job_page, get_json, get_text
 
 MOST = 20_000
 _BLOCKS = re.compile(r"<(script|style|nav|header|footer|form|select|noscript|svg)\b.*?</\1>", re.S | re.I)
@@ -63,6 +64,10 @@ def job_text(c: Company, job: Job) -> str:
     """The job's text, "" if its page gives none. Raises what http.py raises when the site can't be read."""
     if c.type in _READERS:
         return _PRIVACY.sub(" ", plain(_READERS[c.type](c, job)))
+    if said := listed_text(c, job) if c.type in ("infosys", "zoho", "law_jobs") else "":
+        return plain(said)
+    if c.type == "zoho":
+        return plain(zoho_text(get_text(job.url)))
     if len(job.category) > 1500:          # the list gave the whole text already
         return plain(job.category)
     page, item = _job_page(job.url)

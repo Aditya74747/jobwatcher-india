@@ -323,6 +323,9 @@ def set_min_gap(seconds: float) -> None:
 SHARED_LANES = {
     "storage.stapply.ai": ("storage.stapply.ai", 3.0),
     ".oraclecloud.com": ("oracle", None),
+    ".zohorecruit.in": ("zohorecruit", 4.0),
+    ".zohorecruit.com": ("zohorecruit", 4.0),
+    ".zohorecruit.eu": ("zohorecruit", 4.0),
     ".myworkdayjobs.com": ("workday", 15.0),   # Cloudflare refused 12 a minute (2026-12-17)
     ".jobs.personio.de": ("personio", None),
     ".jobs.personio.com": ("personio", None),

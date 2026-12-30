@@ -1,6 +1,6 @@
 # Indian employers and job portals, checked on 30 December 2026
 
-Research only: **none of these is in `config.toml` yet.** 129 start-up names were also tried on Greenhouse, Lever, Ashby, SmartRecruiters and Recruitee: 23 boards found. "Fit" counts open jobs that pass place, level and field by their titles; the years of experience in the ads were not applied.
+The employers of the first table and the readers of the second part (Infosys, Zoho, the four law sources) are in `config.toml` since the same day. What is still out stands below. 792 employers from a published dataset (AGENTS.md, Sources) and the first table were read once the same day: 734 worked and were added (SixSense and PAMP forbid it in robots.txt and stay out), with 4,861 fitting jobs before the experience check; 97 on Workday were added without a visit. 129 start-up names were also tried on Greenhouse, Lever, Ashby, SmartRecruiters and Recruitee: 23 boards found. "Fit" counts open jobs that pass place, level and field by their titles; the years of experience in the ads were not applied.
 
 ## Readable, with a reader we have
 
@@ -32,16 +32,16 @@ Small boards from the start-up search, their jobs not looked at one by one: ixig
 
 Left out: Slice (Greenhouse `slice` lists jobs in the UK and Skopje, another company), River (Ashby `river`, owner not confirmed), Composio (Ashby, no job with a place in India passed the check).
 
-## Readable with a small new reader
+## Read with new readers (`indian_sites.py`)
 
 - **Infosys:** public list with place, years and degree for each job: 1,145 jobs, 609 fit, 13 of them ask for at most 1 year.
 - **Zoho** (and other firms on Zoho Recruit): the jobs stand in the careers page itself.
 - **Law:** LiveLaw's job feed (only the 4 newest), Bar and Bench's legal-jobs page (23 vacancies), King Stubb & Kasiva, Economic Laws Practice (6 vacancies). Titles name no field words, so these sources count as law as a whole.
-- **HCLTech:** 13,245 jobs, but the list names no places; each job's own page would have to be opened.
+- **Not built, HCLTech:** 13,245 jobs, but the list names no places; each job's own page would have to be opened.
 
-## On Workday, not visited (it asked us to slow down that day)
+## On Workday
 
-Genpact, Postman, BrowserStack, Concentrix.
+Genpact is in the list. Postman, BrowserStack and Concentrix are not yet: their Workday address is still to be found.
 
 ## Refuse or forbid automated visits, and other portals
 

@@ -1,6 +1,6 @@
 # jobwatcher India
 
-Looks at the career pages of about 600 employers every 20 minutes and collects **full-time jobs in India for graduates and juniors**, sorted into four fields:
+Looks at the career pages of about 1,400 employers every 20 minutes and collects **full-time jobs in India for graduates and juniors**, sorted into four fields:
 
 | Field | Page of open jobs (on the `state` branch) | Secret with its ntfy topic |
 |---|---|---|

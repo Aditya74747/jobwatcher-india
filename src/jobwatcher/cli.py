@@ -96,7 +96,8 @@ _SETTING_FOR_TYPE = {"careerkit": "careers_url", "level_index": "careers_url", "
                      "oracle": "url", "dynatrace": "url", "bsh": "url", "deutschebahn": "search", "successfactors": "url", "bite": "url", "hibob": "url", "cornerstone": "url", "concludis": "url", "umantis": "url", "markdown": "url", "tech_index": "careers_url", "germany_index": "careers_url", "xmljobs": "url", "hn_hiring": "max_pages", "pagewatch": "url", "remoteboard": "site",
                      "workable": "account", "workday": "url", "personio": "account", "recruitee": "account", "breezy": "url",
                      "eightfold": "url", "phenom": "url", "rss": "url", "embedded": "url", "arbeitsagentur": "search", "arbeitnow": "max_pages", "join": "company",
-                     "softgarden": "url", "dvinci": "url", "onlyfy": "url", "beesite": "url", "html": "url", "jibe": "url", "eures": "search", "deel": "url"}
+                     "softgarden": "url", "dvinci": "url", "onlyfy": "url", "beesite": "url", "html": "url", "jibe": "url", "eures": "search", "deel": "url",
+                     "infosys": "careers_url", "zoho": "url", "law_jobs": "url"}
 
 
 def _resolve(url: str, forced_type: str | None = None) -> tuple[str, dict[str, str], Detected | None]:
