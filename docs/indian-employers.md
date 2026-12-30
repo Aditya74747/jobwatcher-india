@@ -1,6 +1,6 @@
 # Indian employers and job portals, checked on 30 December 2026
 
-Research only: **none of these is in `config.toml` yet.** "Fit" counts open jobs that pass place, level and field by their titles; the years of experience in the ads were not applied.
+Research only: **none of these is in `config.toml` yet.** The search for 132 start-up names on public job systems was at name 84 when this was written. "Fit" counts open jobs that pass place, level and field by their titles; the years of experience in the ads were not applied.
 
 ## Readable, with a reader we have
 
@@ -32,20 +32,21 @@ Research only: **none of these is in `config.toml` yet.** "Fit" counts open jobs
 
 - **Infosys:** public list with place, years and degree for each job: 1,145 jobs, 609 fit, 13 of them ask for at most 1 year.
 - **Zoho** (and other firms on Zoho Recruit): the jobs stand in the careers page itself.
-- **Law:** LiveLaw's job feed (4 newest, several a day), Bar and Bench's legal-jobs page (23 vacancies), King Stubb & Kasiva, Economic Laws Practice (6 vacancies). Titles name no field words, so these sources count as law as a whole.
+- **Law:** LiveLaw's job feed (only the 4 newest), Bar and Bench's legal-jobs page (23 vacancies), King Stubb & Kasiva, Economic Laws Practice (6 vacancies). Titles name no field words, so these sources count as law as a whole.
 - **HCLTech:** 13,245 jobs, but the list names no places; each job's own page would have to be opened.
 
 ## On Workday, not visited (it asked us to slow down that day)
 
 Genpact, Postman, BrowserStack, Concentrix.
 
-## Not readable: refuse or forbid automated visits
+## Refuse or forbid automated visits, and other portals
 
 - **Darwinbox** (Thermax, Sonata Software, K&S Partners) answers 403. **Keka** and **TurboHire** (Flipkart, JSW) and Workline (Blue Star) forbid it in robots.txt.
 - HDFC Bank, NTPC, Motherson, JSA, Ather Energy, Happiest Minds, NPCI, Integreon.
-- Portals: **Naukri** (its terms forbid it), **Foundit, Shine, Unstop** (403), **Lawctopus** (robots.txt). Apna, Hirist, Instahyre, Internshala, Cutshort: no public feed found.
+- Portals: **Naukri** (its terms forbid it), **Foundit, Shine, Unstop** (403), **Lawctopus** (robots.txt).
+- **Not decided:** Internshala, Apna, Cutshort, Wellfound, Hirist, Instahyre, TimesJobs and NCS (government) opened and robots.txt allows the page tried, but their terms of use were not read. Read them before building anything.
 - Freshersworld's feed names no job titles; FreshersNow's is mostly police, bank and exam news.
 
-## Loads its jobs by script, not solved
+## No readable job list found yet (own system, sign-in, or loaded by script)
 
-TCS, Tech Mahindra, LTIMindtree (now LTM), Coforge, Capgemini, Tata Elxsi, KPIT, Virtusa, L&T and Aditya Birla (PeopleStrong), Tata Steel, Mphasis and Axis Bank (RippleHire), Tata Motors, Adani, Reliance, Jio, PhonePe, Ola Electric, Cyril Amarchand Mangaldas, Khaitan, Trilegal.
+TCS, Tech Mahindra, LTIMindtree (now LTM), Coforge, Capgemini, Tata Elxsi and KPIT (job links on their own pages, a small reader may do), Virtusa, L&T and Aditya Birla (PeopleStrong), Tata Steel, Mphasis and Axis Bank (RippleHire), Tata Motors, Adani, Reliance, Jio, PhonePe, Ola Electric, Cyril Amarchand Mangaldas, Khaitan, Trilegal.
