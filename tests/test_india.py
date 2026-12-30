@@ -38,7 +38,7 @@ def test_fields(cfg, title, fields):
 @pytest.mark.parametrize("title,why", [
     ("Senior Software Engineer", "level"), ("Software Engineer II", "level"), ("SDE 2", "level"), ("Legal Manager", "level"), ("Lead Mechanical Engineer", "level"),
     ("Java Developer (3-5 yrs)", "level"), ("Software Engineering SMTS", "level"), ("Software Engineer Intern", "exclude"), ("Accountant", "field"), ("Sales Engineer", "field"),
-    ("Customer Service Delivery Advocate", "field"), ("Technical Recruiter", "field"), ("Consultant TAX GCR Global Compliance & Reporting", "field"),
+    ("Customer Service Delivery Advocate", "field"), ("Technical Recruiter", "field"), ("Admission Counsellor", "field"), ("Counselor | Associate", "field"), ("Consultant TAX GCR Global Compliance & Reporting", "field"),
 ])
 def test_dropped(cfg, title, why):
     assert cfg.filters.dropped_by(Job("1", title, "u", "Pune, India")) == why

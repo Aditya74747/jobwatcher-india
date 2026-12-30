@@ -1,6 +1,7 @@
 """Exercise the production filter path with synthetic snapshots only."""
 import hashlib
 import io
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
 import pyarrow as pa
@@ -143,4 +144,42 @@ def test_baseline_copy_on_another_index_and_distinct_cities(tmp_path):
             for city in ("Berlin", "Hamburg")]
     store.mark_index_copies("Second", jobs, [])
     assert jobs[0].earlier_listing == today and not jobs[1].earlier_listing
+    store.close()
+
+
+def indian(platform, rows, monkeypatch, tmp_path=None):
+    now = datetime.now(timezone.utc)
+    base = dict(title="Java Developer", company="Acme", location="Pune, MH, India", country_iso="IN", is_remote=None, posted_at=(now - timedelta(days=1, hours=6)).isoformat(),
+                fetched_at=now.isoformat(), application_deadline=None, is_stale=False, ats_type=platform, experience="1", employment_type="FULL_TIME", description="B.Tech or BCA")
+    monkeypatch.setattr(http, "get_json", lambda *a, **k: dict(generated_at=now.isoformat(), by_ats={platform: {"rows": len(rows)}}, stale_sources={}))
+    monkeypatch.setattr(indexes, "_ats_rows", lambda *a: iter([{**base, **r} for r in rows]))
+    return config.Company("Keka file", "ats_index", {"platform": platform}, config.load(Path(__file__).parent.parent / "config.toml").filters)
+
+
+def keka(n, **more):
+    return dict(global_id=f"keka:acme.keka.com:default:{n}", url=f"https://acme.keka.com/careers/jobdetails/{n}", **more)
+
+
+def test_indian_files_keep_what_a_graduate_can_apply_for(monkeypatch):
+    old = (datetime.now(timezone.utc) - timedelta(days=100)).isoformat()
+    c = indian("keka", [keka(1), keka(2, experience="4"), keka(3, experience="0", description="At least 5 years of experience"), keka(4, experience="0", description="Great team"),
+                        keka(5, country_iso="US"), keka(6, employment_type="INTERN"), keka(7, is_stale=True), keka(8, posted_at=old), keka(9, is_remote=True, location="Jaipur, India"),
+                        dict(keka(10), url="https://evil.example/careers/jobdetails/10"), keka(11, experience="3", title="Trainee Engineer")], monkeypatch)
+    jobs = sources.fetch_jobs(c)
+    assert [(j.id.rsplit(":", 1)[-1], j.years) for j in jobs] == [("1", 1), ("4", None), ("9", 1), ("11", 3)] and jobs.gaps
+    assert jobs[0].degrees == "cs bca" and jobs[0].employer == "Acme" and jobs[2].location == "Jaipur, India (Remote)"
+    assert not watcher.is_old_posting(c, jobs[0])      # 30 hours: the file comes once a day
+
+
+def test_darwinbox_days_and_pages_never_opened(monkeypatch, tmp_path):
+    day = datetime.now(timezone.utc).replace(hour=18, minute=30, second=0, microsecond=0) - timedelta(days=2)
+    c = indian("darwinbox", [dict(global_id="darwinbox:a1b2c3", url="https://acme.darwinbox.in/ms/candidate/careers/a1b2c3", posted_at=day.isoformat(), experience=0, description="Freshers are welcome")], monkeypatch)
+    [job] = sources.fetch_jobs(c)
+    assert job.posted == (day + timedelta(days=1)).date().isoformat() and job.years == 0
+    monkeypatch.setattr(watcher, "job_text", lambda *a: pytest.fail("a link of the file was opened"))
+    store = Store(tmp_path / "x.db")
+    store.record(c.name, [job])
+    watcher.note_open(store, c, [job], first_run=True)
+    assert store.asked()[c.name, job.id] == (0, "")
+    assert watcher.read_asks(store, [c], None) == 0
     store.close()

@@ -8,7 +8,9 @@ from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 from . import http
+from .alert_text import is_junior
 from .config import Company
+from .fields import degrees_named, years_asked
 from .http import FetchError
 from .models import Job
 
@@ -16,6 +18,8 @@ DACH = "https://raw.githubusercontent.com/heynish/werkstudent-praktikum-jobs/mai
 LEVEL = "https://raw.githubusercontent.com/finalburner/ai-jobs-list/main/README.md"
 STAPPLY = "https://storage.stapply.ai/jobs/v1/"
 PLATFORMS = {"amazon", "rexx", "coveto", "onapply", "breezy", "bite"}
+INDIAN_PLATFORMS = {"darwinbox", "keka"}   # hiring systems of Indian employers that can't be visited: only their rows in this dataset are read
+INDIAN_DAYS = 90   # an ad older than this is hardly still open
 MAX_FILE = 25_000_000
 
 
@@ -210,7 +214,7 @@ def _vacancy(platform: str, key: str, url: str) -> bool:
             and parts.path == f"/details/{key}.html")
 
 
-def _ats_rows(platform: str, info: dict):
+def _ats_rows(platform: str, info: dict, columns: list[str] = _COLUMNS):
     # Read a local byte buffer only. Parquet must never resolve links, external files or a remote filesystem.
     import pyarrow.parquet as pq
 
@@ -223,15 +227,15 @@ def _ats_rows(platform: str, info: dict):
         raise FetchError("ATS file size or checksum mismatch")
     with pq.ParquetFile(io.BytesIO(buf)) as table:
         count = table.metadata.num_rows
-        if not 0 < count <= 100_000 or count != info.get("rows") or not set(_COLUMNS) <= set(table.schema.names):
+        if not 0 < count <= 100_000 or count != info.get("rows") or not set(columns) <= set(table.schema.names):
             raise FetchError("ATS schema or count mismatch")
-        for batch in table.iter_batches(columns=_COLUMNS, batch_size=2048, use_threads=False):
+        for batch in table.iter_batches(columns=columns, batch_size=2048, use_threads=False):
             yield from batch.to_pylist()
 
 
 def ats(company: Company, previous: str) -> Snapshot:
     platform = company.require("platform")
-    if platform not in PLATFORMS:
+    if platform not in PLATFORMS | INDIAN_PLATFORMS:
         raise FetchError("Unsupported ATS file")
     manifest = http.get_json(STAPPLY + "manifest.json", max_bytes=2_000_000)
     if (not isinstance(manifest, dict) or not isinstance(manifest.get("by_ats"), dict)
@@ -244,6 +248,8 @@ def ats(company: Company, previous: str) -> Snapshot:
     snap = Snapshot(_time(manifest.get("generated_at")), previous, 36)
     if previous == snap.version:
         return snap
+    if platform in INDIAN_PLATFORMS:
+        return _indian(company, platform, info, snap)
     seen = set()
     vacancies: dict[str, dict] = {}
     for row in _ats_rows(platform, info):
@@ -303,6 +309,67 @@ def ats(company: Company, previous: str) -> Snapshot:
         key = ident.removeprefix("bite:") if platform == "bite" else ident
         snap.add(key, row["url"], row, row["posted_at"], posting=True)
     if snap.invalid and not (snap.jobs or snap.history):
+        raise FetchError("No readable ATS vacancies")
+    return snap
+
+
+_INDIAN_LINKS = {
+    "darwinbox": r"https://[\w-]+\.darwinbox\.(?:in|com)/ms/candidate(?:v\d)?/(?:[\w-]+/)*{id}",
+    "keka": r"https://{host}/careers/(?:[\w-]+/)?jobdetails/{id}",
+}
+
+
+def _years(row: dict) -> int | None:
+    """The years an ad asks for: its field `experience` or its text, whichever wants more. A bare 0 in the field is
+    often just not filled in, so it counts only when the text says nothing else, and then as "not stated"."""
+    said = years_asked(str(row["description"] or ""))
+    try:
+        named = int(float(row["experience"]))
+    except (TypeError, ValueError):
+        named = 0
+    return max(named, said or 0) if named else said
+
+
+def _indian(company: Company, platform: str, info: dict, snap: Snapshot) -> Snapshot:
+    """Every open job in India of the last INDIAN_DAYS days, with the years and degrees its own text asks for: no page
+    is opened later, so jobs that ask for more than [experience] max_years stay out here already."""
+    seen, columns = set(), [*_COLUMNS, "experience", "employment_type", "description"]
+    for row in _ats_rows(platform, info, columns):
+        ident = _text(row["global_id"])
+        if row["ats_type"] != platform or not ident.startswith(platform + ":") or ident in seen:
+            raise FetchError("Wrong platform or repeated ATS identifier")
+        seen.add(ident)
+        if row["country_iso"] != "IN" or str(row["is_stale"]).lower() != "false" or row["employment_type"] in ("INTERN", "PART_TIME"):
+            continue
+        if not row["posted_at"] or not row["fetched_at"] or snap.now - _time(str(row["fetched_at"])) > timedelta(hours=48):
+            continue
+        host, _, number = ident.removeprefix(platform + ":").rpartition(":")
+        form = _INDIAN_LINKS[platform].replace("{id}", re.escape(number)).replace("{host}", re.escape(host.split(":")[0]))
+        link, title, employer = _text(row["url"]), _text(row["title"]), _text(row["company"])
+        try:
+            stamp = _time(str(row["posted_at"]))
+        except FetchError:
+            snap.invalid += 1
+            continue
+        if not title or not employer or not re.fullmatch(form, link) or stamp > snap.now:
+            snap.invalid += 1
+            continue
+        if snap.now - stamp > timedelta(days=INDIAN_DAYS):
+            continue
+        years = _years(row)
+        if years is not None and years > company.filters.max_years and not is_junior(title):
+            continue
+        place = _text(row["location"]) or "India"
+        if str(row["is_remote"]).lower() == "true" and "remote" not in place.lower():
+            place += " (Remote)"
+        # Darwinbox writes a day as midnight in India, 18:30 UTC of the day before: it says nothing about the hour.
+        when = (stamp + timedelta(hours=5, minutes=30)).date().isoformat() if (stamp.hour, stamp.minute) == (18, 30) else stamp.isoformat()
+        text = _text(row["description"])
+        snap.jobs.append(Job(ident, title, link, place, posted=when, board_posted=when, employer=employer, category=text[:1500],
+                             years=years, degrees=" ".join(degrees_named(text))))
+    if len(seen) != info.get("rows"):
+        raise FetchError("ATS row count mismatch")
+    if not snap.jobs:
         raise FetchError("No readable ATS vacancies")
     return snap
 

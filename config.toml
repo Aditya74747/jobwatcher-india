@@ -108,7 +108,7 @@ words = ["legal*", "law", "lawyer*", "counsel*", "attorney*", "advocate", "paral
          "contract drafting", "contract lifecycle", "clm", "company secretar*", "corporate secretar*", "secretarial", "corporate governance",
          "compliance", "regulatory counsel", "regulatory compliance", "intellectual property", "patent*", "trademark*", "copyright", "ip associate*", "ip analyst*",
          "data protection", "privacy analyst*", "privacy associate*", "privacy specialist*", "e discovery", "ediscovery", "document review*", "dispute*", "arbitration"]
-avoid = ["controller", "people operations", "liquidity", "forensic*", "global compliance", "tax", "compliance testing", "finance crime", "analytics", "customer*", "client advocate*", "developer advocate*", "patient*", "engineer*", "developer*", "software", "it compliance", "sap", "security compliance", "technology compliance",
+avoid = ["counselor*", "counsellor*", "counseling", "counselling", "controller", "people operations", "liquidity", "forensic*", "global compliance", "tax", "compliance testing", "finance crime", "analytics", "customer*", "client advocate*", "developer advocate*", "patient*", "engineer*", "developer*", "software", "it compliance", "sap", "security compliance", "technology compliance",
          "tax compliance", "trade compliance", "payroll", "accounting", "gst", "quality", "environment*", "ehs", "hse", "sales", "marketing", "recruit*",
          "pharmacovigilance", "clinical", "drug", "manufactur*", "business system*", "billing dispute*", "payment dispute*", "chargeback*", "card dispute*", "in law"]
 
@@ -7608,3 +7608,17 @@ url = "https://curtisswright.wd1.myworkdayjobs.com/cw_external_career_site"
 name = "The Magnum Ice Cream Company"
 type = "workday"
 url = "https://tmicc.wd502.myworkdayjobs.com/Magnum_External_Career_Site"
+
+[[company]]
+name = "Employers on Darwinbox (Stapply dataset)"
+type = "ats_index"
+platform = "darwinbox"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 120
+
+[[company]]
+name = "Employers on Keka (Stapply dataset)"
+type = "ats_index"
+platform = "keka"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 120
