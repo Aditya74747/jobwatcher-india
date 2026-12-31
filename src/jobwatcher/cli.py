@@ -827,7 +827,7 @@ def cmd_test_notify(args: argparse.Namespace) -> int:
         field = getattr(n, "topic_of", "")
         label = cfg.filters.topics[field].label if field in cfg.filters.topics else "jobwatcher"
         page = f"https://github.com/Aditya74747/jobwatcher-india/blob/state/OPEN{'-' + field.upper() if field else ''}.md"
-        sample = Job(id="test", title=f"Test alert: {label} works", url=page, location="India")
+        sample = Job(id="test", title=f"Test alert: {label} works", url=page, location="India", topics=field, years=0)
         try:
             n.send("jobwatcher India", [sample])
             print(f"  {n.name}: sent")

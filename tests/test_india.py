@@ -271,5 +271,6 @@ def test_the_test_alert_reaches_every_field_and_names_it(monkeypatch, capsys):
     assert cli.cmd_test_notify(args) == 0
     assert [t for t, _ in sent] == [f"made-up-{f}" for f in fields]
     assert "Business Administration" in sent[4][1] and "OPEN-BBA.md" in sent[4][1]
+    assert not any("Student job" in text for _, text in sent)
     monkeypatch.delenv("JOBWATCHER_NTFY_LAW")
     assert cli.cmd_test_notify(args) == 1 and "made-up" not in capsys.readouterr().out
