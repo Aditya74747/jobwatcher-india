@@ -90,9 +90,9 @@ def test_the_ads_degrees_decide_for_an_open_title(cfg):
     assert cfg.filters.topics_of(Job("1", "Machine Learning Engineer", "u", "Pune", degrees="cs bca")) == ["cs", "bca"]
 
 
-def test_config_is_quiet_and_complete(cfg):
+def test_config_is_complete_and_silent_without_secrets(cfg):
     raw = tomllib.loads((ROOT / "config.toml").read_text(encoding="utf-8"))
-    assert raw["notify"]["ntfy"]["enabled"] is False and notify.build(cfg.notify) == []
+    assert raw["notify"]["ntfy"]["enabled"] is True and notify.build(cfg.notify) == []
     assert all(v.startswith("env:") for v in raw["notify"]["ntfy"]["topics"].values())
     assert list(cfg.filters.topics) == ["cs", "bca", "law", "mechanical", "bba"] == list(raw["notify"]["ntfy"]["topics"])
     assert cfg.interval_minutes == 40 and cfg.notify_existing_on_first_run is False

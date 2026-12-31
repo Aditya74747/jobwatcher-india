@@ -44,12 +44,12 @@ oracle = 120       # one refusal rests all 125 of them for an hour (31 December 
 max_years = 1
 
 # ---------------------------------------------------------------------------------------------------------------
-# Phone alerts (ntfy). OFF: jobs are only collected and saved. To switch them on:
+# Phone alerts (ntfy). ON since 31 December 2026 (the owner's order). What they need:
 # 1. choose one secret topic name per field and save them on GitHub (Settings > Secrets and variables > Actions)
-#    under the five names below; 2. set enabled = true. A field without its secret stays silent.
+#    under the five names below; 2. enabled = true. A field without its secret stays silent.
 # Never write a topic name into this file: the repository is public.
 [notify.ntfy]
-enabled = false
+enabled = true
 server = "https://ntfy.sh"
 priority = 4
 

@@ -10,7 +10,7 @@ Two goals rank above everything else: **never get blocked by a site**, and **nev
 
 ## Decisions of the owner
 
-- **Phone alerts are off.** The owner agreed on 31 December 2026 to switch them on (`enabled = true` under `[notify.ntfy]`) once the five secrets are saved and the rounds have run without gaps for several hours, with the GitHub lists read twice. The report says which fields have a topic.
+- **Phone alerts are on** since 31 December 2026, by the owner's order. The report says which fields have a topic; a field without its secret stays silent. If a round floods the phone, find the cause before the next one.
 - Each field has its own ntfy topic, kept only as a GitHub secret. Never write a topic into a file, log or commit: the repository is public.
 - Every 40 minutes (until 31 December 2026: every 20).
 - Towns (30 December 2026): only Bengaluru, Hyderabad, Pune, Chennai, Mumbai, Ahmedabad and Coimbatore, plus fully remote jobs from anywhere in India (`filters.cities`). Hybrid is not remote.

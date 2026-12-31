@@ -12,7 +12,7 @@ Looks at the career pages of about 1,900 employers every 40 minutes and 20 job l
 
 A job can be in two fields: most software jobs are open to B.Tech and to BCA graduates.
 
-**Phone alerts are off for now.** Jobs are only collected and saved.
+**Phone alerts are on.** Each field needs its secret (see below); a field without one stays silent.
 
 ## What gets in
 
@@ -30,11 +30,11 @@ All words are in [config.toml](config.toml) and can be changed there.
 
 More punctual runs with cron-job.org: [CRON-SETUP.md](CRON-SETUP.md).
 
-## Switch the alerts on later
+## Phone alerts
 
 1. In the ntfy app, subscribe to one long, random topic name per field.
 2. On GitHub: **Settings → Secrets and variables → Actions → New repository secret**, one per field, with the names in the table above.
-3. In `config.toml` under `[notify.ntfy]` set `enabled = true`.
+3. In `config.toml` under `[notify.ntfy]` `enabled = true` switches them on, `false` off.
 
 Only jobs that appear after that are alerted. A field without its secret stays silent. Never write a topic name into a file: whoever knows it can read along.
 
