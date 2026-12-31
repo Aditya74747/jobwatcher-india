@@ -256,3 +256,20 @@ def test_report_names_the_fields_with_a_topic_but_never_the_topic(monkeypatch):
     cfg["ntfy"]["enabled"] = True
     assert [(c.topic_of, c.topic) for c in notify.build(cfg)] == [("cs", "made-up-name")]
     assert notify.topics_line({}) == ""
+
+
+def test_the_test_alert_reaches_every_field_and_names_it(monkeypatch, capsys):
+    from argparse import Namespace
+
+    from jobwatcher import cli
+    sent = []
+    monkeypatch.setattr(notify, "post_json", lambda server, payload, headers=None: sent.append((payload["topic"], str(payload))))
+    fields = ["CS", "BCA", "LAW", "MECHANICAL", "BBA"]
+    for f in fields:
+        monkeypatch.setenv(f"JOBWATCHER_NTFY_{f}", f"made-up-{f}")
+    args = Namespace(config=str(ROOT / "config.toml"))
+    assert cli.cmd_test_notify(args) == 0
+    assert [t for t, _ in sent] == [f"made-up-{f}" for f in fields]
+    assert "Business Administration" in sent[4][1] and "OPEN-BBA.md" in sent[4][1]
+    monkeypatch.delenv("JOBWATCHER_NTFY_LAW")
+    assert cli.cmd_test_notify(args) == 1 and "made-up" not in capsys.readouterr().out

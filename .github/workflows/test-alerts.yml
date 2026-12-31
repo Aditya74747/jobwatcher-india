@@ -1,0 +1,30 @@
+# Sends one test alert to each field's ntfy topic. Red when a secret is missing or an alert could not be sent.
+# Start it by hand: Actions > test alerts > Run workflow. It also runs when this file changes.
+name: test alerts
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/test-alerts.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e   # v6.8.0
+      - name: One test alert per field
+        env:
+          JOBWATCHER_NTFY_CS: ${{ secrets.JOBWATCHER_NTFY_CS }}
+          JOBWATCHER_NTFY_BCA: ${{ secrets.JOBWATCHER_NTFY_BCA }}
+          JOBWATCHER_NTFY_LAW: ${{ secrets.JOBWATCHER_NTFY_LAW }}
+          JOBWATCHER_NTFY_MECHANICAL: ${{ secrets.JOBWATCHER_NTFY_MECHANICAL }}
+          JOBWATCHER_NTFY_BBA: ${{ secrets.JOBWATCHER_NTFY_BBA }}
+        run: uv run --frozen jobwatcher test-notify

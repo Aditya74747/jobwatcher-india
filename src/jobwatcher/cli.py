@@ -820,12 +820,16 @@ def cmd_test_notify(args: argparse.Namespace) -> int:
     if not notifiers:
         print("No alert channel is enabled in the config.")
         return 1
-    sample = Job(id="test", title="Test alert from jobwatcher", url="https://example.com/jobs/test",
-                 location="Anywhere")
-    ok = True
+    line = notify.topics_line(cfg.notify)
+    print(line)
+    ok = "missing" not in line       # a field without its secret: the test must not look fine
     for n in notifiers:
+        field = getattr(n, "topic_of", "")
+        label = cfg.filters.topics[field].label if field in cfg.filters.topics else "jobwatcher"
+        page = f"https://github.com/Aditya74747/jobwatcher-india/blob/state/OPEN{'-' + field.upper() if field else ''}.md"
+        sample = Job(id="test", title=f"Test alert: {label} works", url=page, location="India")
         try:
-            n.send("jobwatcher", [sample])
+            n.send("jobwatcher India", [sample])
             print(f"  {n.name}: sent")
         except Exception as e:  # noqa: BLE001
             ok = False
