@@ -108,6 +108,33 @@ def test_law_sources_need_no_law_word_in_the_title(monkeypatch, filters):
         sources.fetch_jobs(law(filters, "other"))
 
 
+def post(title, teaser, *groups):
+    return (f"<item><title>{title}</title><link>https://law.test/{len(title)}-{len(teaser)}/</link><pubDate>Wed, 30 Dec 2026 06:55:56 +0000</pubDate>"
+            + "".join(f"<category><![CDATA[{g}]]></category>" for g in groups) + f"<description><![CDATA[<p>{teaser}</p>]]></description></item>")
+
+
+def test_law_blogs_name_town_and_years_in_the_teaser(monkeypatch, filters):
+    feed = "<rss xmlns:a='x' xmlns:a='x'>" + "".join([      # Lexibal's feed really repeats an attribute, which no XML reader takes
+        post("Legal Executive at Rentokil PCI [PQE 1-3 Yrs; Recovery]: Apply Now!", "Rentokil PCI seeks a Legal Executive for its Goregaon West office in Mumbai. About Rentokil PCI It has offices in Pune.", "Legal Jobs"),
+        post("Associate / Senior Associate at Talwar &#038; Co [PIE]: Apply Now!", "A role in Hyderabad and Bangalore for lawyers with 0-2 years of experience.", "Legal Jobs"),
+        post("Associate at Hidden Town LLP: Apply Now!", "For law graduates.", "Legal Jobs"),
+        post("Online Internship Opportunity at Aerie Law [Jan-April 2027]: Apply Now!", "In Mumbai.", "Legal Jobs"),
+        post("Assistant Professor at Amity University Mumbai: Apply Now!", "In Mumbai.", "Legal Jobs", "Jobs in Colleges"),
+        post("Refund at a Shop? Know Your Rights", "In Mumbai.", "Subject-wise Law Notes")]) + "</rss>"
+    monkeypatch.setattr(indian_sites, "get_text", lambda url: feed)
+    c = law(filters, "lawbhoomi")
+    jobs = sources.fetch_jobs(c)
+    assert [(j.title, j.employer, j.location) for j in jobs] == [
+        ("Legal Executive", "Rentokil PCI", "Mumbai, India"), ("Associate", "Talwar & Co", "Hyderabad, Bangalore, India"), ("Associate", "Hidden Town LLP", "")]
+    assert jobs[0].posted.startswith("2026-12-30") and [years_asked(job_text.job_text(c, j)) for j in jobs[:2]] == [1, 0]
+    feed = "<rss>" + post("Legal Job: Junior Advocate at Justora Legal, Pune [Freshers; Hybrid]: Apply by January 7!", "Drafting.", "Opportunities") + post("6 Legal Associate Jobs in India at JSA and More", "Many.", "Opportunities") + "</rss>"
+    [job] = sources.fetch_jobs(law(filters, "lexibal"))
+    assert (job.title, job.employer, job.location) == ("Junior Advocate", "Justora Legal, Pune", "Pune, India")
+    feed = "<rss></rss>"
+    with pytest.raises(FetchError):
+        sources.fetch_jobs(c)
+
+
 def test_king_stubb_and_elp(monkeypatch, filters):
     block = ('<div id="_toggle-61-30-1" class="oxy-toggle "><h3><span>{}</span></h3><a href="mailto:x">APPLY</a><h3>PQE (Years of Experience) -&nbsp;<span>{}</span></h3>'
              '<span><ul><li>Drafting</li></ul></span><div><span>{}</span></div></div>')
@@ -125,6 +152,36 @@ def test_a_place_in_several_xml_elements(monkeypatch, filters):
     monkeypatch.setattr(sources, "request", lambda url: b"<source><job><title>QA Engineer</title><url>https://x.test/1</url><city>Pune</city><state></state><country>India</country><nr>7</nr></job></source>")
     [job] = sources.fetch_jobs(Company("C", "xmljobs", {"url": "u", "fields": {"location": ["city", "state", "country"], "id": "nr"}}, filters))
     assert (job.id, job.location) == ("7", "Pune, India")
+
+
+CARDS = """<a href="/careers">Careers</a>
+<a href="/careers/qa-engineer-irc12/"><span>Pune</span><span>India</span><h4>QA Engineer</h4></a>
+<a href="/careers/java-developer/">Apply Now</a><h3>Site Engineer</h3><p>Details</p><a href="/careers/77/">Apply here</a>
+<a href="/careers/qa-engineer-irc12/">Read more</a>"""
+
+
+def test_own_page_names_jobs_by_card_address_or_heading(monkeypatch, filters):
+    monkeypatch.setattr(indian_sites, "get_text", lambda url: CARDS)
+    options = {"url": "https://firm.test/careers", "link_pattern": r"/careers/[\w-]+/$", "title_part": -1, "location": "Chennai, India"}
+    jobs = sources.fetch_jobs(Company("F", "own_page", options, filters))
+    assert [(j.title, j.location) for j in jobs] == [("QA Engineer", "Pune, India"), ("Java Developer", "Chennai, India"), ("Site Engineer", "Chennai, India")]
+    assert jobs[0].url == "https://firm.test/careers/qa-engineer-irc12/"
+    monkeypatch.setattr(indian_sites, "get_text", lambda url: "<p>We are moving</p>")
+    with pytest.raises(FetchError):
+        sources.fetch_jobs(Company("F", "own_page", options, filters))
+
+
+def test_own_page_reads_every_page_of_a_list(monkeypatch, filters):
+    asked = []
+
+    def page(url):
+        asked.append(url)
+        number = min(len(asked), 3)       # after its last page the site shows that page again
+        return f'<a href="/job/{number}-developer/">Developer {number}</a>'
+    monkeypatch.setattr(indian_sites, "get_text", page)
+    jobs = sources.fetch_jobs(Company("F", "own_page", {"url": "https://firm.test/p/{page}/", "link_pattern": "/job/"}, filters))
+    assert [j.title for j in jobs] == ["Developer 1", "Developer 2", "Developer 3"]
+    assert asked == [f"https://firm.test/p/{n}/" for n in (1, 2, 3, 4)]
 
 
 def test_only_known_fields_can_be_a_companys_topic(tmp_path):

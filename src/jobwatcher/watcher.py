@@ -251,9 +251,9 @@ def read_titles(store: Store, company: Company, new: list[Job], pages_left: list
     return named, unread
 
 
-ASK_PAGES_PER_RUN = 80     # pages read for the years of experience of jobs that were open before (about 5,700 a day)
-ASK_PAGES_PER_SITE = 6     # on one site in one round
-ASK_SECONDS = 150
+ASK_PAGES_PER_RUN = 160    # pages read for the years of experience of jobs that were open before (about 5,700 a day)
+ASK_PAGES_PER_SITE = 12    # on one site in one round
+ASK_SECONDS = 300
 ASK_TRIES = 3
 
 

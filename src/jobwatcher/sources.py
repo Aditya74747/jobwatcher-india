@@ -24,7 +24,7 @@ from . import indexes
 from .breezy import breezy
 from .config import US_STATES, Company, ConfigError, fold
 from .http import FetchError, final_url, get_json, get_text, post_json, request
-from .indian_sites import infosys, law_jobs, zoho
+from .indian_sites import infosys, law_jobs, own_page, zoho
 from .models import Job
 from .public_jobs import public_jobs
 
@@ -2783,6 +2783,7 @@ READERS = {
     "infosys": infosys,
     "zoho": zoho,
     "law_jobs": law_jobs,
+    "own_page": own_page,
     "jibe": jibe,
     "eures": eures,
     "deel": deel,

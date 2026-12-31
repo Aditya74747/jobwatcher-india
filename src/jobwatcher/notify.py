@@ -43,7 +43,7 @@ class NotSent(Exception):
 
 class Notifier:
     name = "notifier"
-    topic_of = ""      # the field this channel is for (cs, bca, law, mechanical); "" takes every job
+    topic_of = ""      # the field this channel is for (cs, bca, law, mechanical, bba); "" takes every job
 
     def send(self, company: str, jobs: list[Job]) -> None:
         raise NotImplementedError

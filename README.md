@@ -1,6 +1,6 @@
 # jobwatcher India
 
-Looks at the career pages of about 1,400 employers every 20 minutes and collects **full-time jobs in India for graduates and juniors**, sorted into four fields:
+Looks at the career pages of about 1,900 employers every 40 minutes and collects **full-time jobs in India for graduates and juniors**, sorted into five fields:
 
 | Field | Page of open jobs (on the `state` branch) | Secret with its ntfy topic |
 |---|---|---|
@@ -8,6 +8,7 @@ Looks at the career pages of about 1,400 employers every 20 minutes and collects
 | BCA | `OPEN-BCA.md` | `JOBWATCHER_NTFY_BCA` |
 | Law (LLB, BA LLB) | `OPEN-LAW.md` | `JOBWATCHER_NTFY_LAW` |
 | Mechanical Engineering | `OPEN-MECHANICAL.md` | `JOBWATCHER_NTFY_MECHANICAL` |
+| Business Administration (BBA) | `OPEN-BBA.md` | `JOBWATCHER_NTFY_BBA` |
 
 A job can be in two fields: most software jobs are open to B.Tech and to BCA graduates.
 

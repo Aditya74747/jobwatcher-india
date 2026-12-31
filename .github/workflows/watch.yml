@@ -1,4 +1,4 @@
-# Checks every career page in config.toml about every 20 minutes on GitHub's servers and saves the open
+# Checks every career page in config.toml about every 40 minutes on GitHub's servers and saves the open
 # jobs for graduates in India, one page per field, on the "state" branch. Phone alerts are off (config.toml).
 #
 # The list of jobs already seen is kept in jobwatcher.db on the "state" branch.
@@ -7,8 +7,9 @@ name: jobwatcher India
 
 on:
   schedule:
-    # Every 20 minutes, at odd minutes: GitHub delays or drops runs set for busy times like :00 and :20.
-    - cron: "14,34,54 * * * *"
+    # Every 40 minutes (the owner's wish, 31 December 2026), at odd minutes: GitHub delays or drops runs set for busy times.
+    - cron: "14,54 */2 * * *"      # 0:14, 0:54, 2:14 ...
+    - cron: "34 1-23/2 * * *"      # 1:34, 3:34 ...
   workflow_dispatch:          # started by hand (Actions tab), by the previous run, or by an outside cron service
 
 permissions:
@@ -22,7 +23,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 60   # check (max 25) + daily health check (max 20) + waiting for the next run (max 20)
+    timeout-minutes: 85   # check (max 40) + daily health check (max 20) + waiting until 40 minutes after the start
     steps:
       - name: Note the start time
         run: echo "RUN_STARTED=$(date +%s)" >> "$GITHUB_ENV"
@@ -81,13 +82,14 @@ jobs:
 
       - name: Check career pages
         if: env.PAUSED != '1' && env.STATE_OK == '1'
-        timeout-minutes: 25   # a round takes ~5-10 min; this cap makes sure the steps below always run
+        timeout-minutes: 40   # no new check starts after 28 min; this cap makes sure the steps below always run
         env:
           # One secret topic per field. Alerts stay off until config.toml says enabled = true under [notify.ntfy].
           JOBWATCHER_NTFY_CS: ${{ secrets.JOBWATCHER_NTFY_CS }}
           JOBWATCHER_NTFY_BCA: ${{ secrets.JOBWATCHER_NTFY_BCA }}
           JOBWATCHER_NTFY_LAW: ${{ secrets.JOBWATCHER_NTFY_LAW }}
           JOBWATCHER_NTFY_MECHANICAL: ${{ secrets.JOBWATCHER_NTFY_MECHANICAL }}
+          JOBWATCHER_NTFY_BBA: ${{ secrets.JOBWATCHER_NTFY_BBA }}
         # Workday is read from each site's sitemap, with OpenSSL's standard cipher list (http.WIDE_CIPHER_HOSTS).
         run: |
           uv run --frozen jobwatcher check --summary last-run.md
@@ -143,10 +145,10 @@ jobs:
         run: gh api --method PUT "repos/${{ github.repository }}/actions/workflows/watch.yml/enable" || true
 
       # Fallback while GitHub's own schedule does not fire (it can take hours or days to start on a
-      # new repository): each run starts the next one 20 minutes after it began. It steps aside as
+      # new repository): each run starts the next one 40 minutes after it began. It steps aside as
       # soon as scheduled runs appear, and never queues a second run, so the load on career sites
-      # stays at one round per 20 minutes. To stop everything: Actions > jobwatcher India > Disable workflow.
-      # Skipped when an outside service (e.g. cron-job.org) starts a run every 20 minutes:
+      # stays at one round per 40 minutes. To stop everything: Actions > jobwatcher India > Disable workflow.
+      # Skipped when an outside service (e.g. cron-job.org) starts a run every 40 minutes:
       # set the repository variable USE_EXTERNAL_CRON = true (Settings > Secrets and variables >
       # Actions > Variables). Runs then end right after their check instead of waiting here.
       - name: Start the next run (fallback while the schedule is not firing)
@@ -157,13 +159,13 @@ jobs:
         run: |
           last=$(gh run list --repo "$REPO" --workflow watch.yml --event schedule --limit 1 \
                    --json createdAt --jq '.[0].createdAt // ""')
-          if [ -n "$last" ] && [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt 2700 ]; then
+          if [ -n "$last" ] && [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt 4500 ]; then
             echo "GitHub's schedule is running (last scheduled run: $last), so no extra run is needed."
             exit 0
           fi
-          wait=$(( 1200 - ($(date +%s) - RUN_STARTED) ))
+          wait=$(( 2400 - ($(date +%s) - RUN_STARTED) ))
           if [ "$wait" -gt 0 ]; then
-            echo "Waiting ${wait}s so runs stay 20 minutes apart."
+            echo "Waiting ${wait}s so runs stay 40 minutes apart."
             sleep "$wait"
           fi
           queued=$(gh run list --repo "$REPO" --workflow watch.yml --status queued --json databaseId --jq 'length')

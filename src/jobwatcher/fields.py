@@ -1,4 +1,4 @@
-"""The four fields (computer science, BCA, law, mechanical) and what a job asks for: which field a job belongs
+"""The five fields (computer science, BCA, law, mechanical, business administration) and what a job asks for: which field a job belongs
 to, how many years of experience it wants, and which degrees it names. The word lists are in config.toml ([topics]).
 
 One job may belong to two fields: most software jobs are open to B.Tech and to BCA graduates."""
@@ -8,15 +8,19 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+_ANY_DEGREE = (r"|any (?:graduate|graduation|degree|discipline|stream)|graduates? (?:in|from|of) any (?:discipline|stream|field)")
+
 # How ads write each degree. Read only in a job's own text, never in a title.
 DEGREES = {
     "cs": r"b\.? ?tech|b\.? ?e\.?(?= ?[/,(]| in | or | degree)|m\.? ?tech|computer science|computer engineering|information technology degree"
           r"|computers? and information",
     "bca": r"b\.? ?c\.? ?a|m\.? ?c\.? ?a|bachelor'?s?(?: degree)? (?:of|in) computer applications?|b\.? ?sc\.? ?(?:in )?\(?(?:cs|it|computers?|computer science)"
-           r"|any (?:graduate|graduation|degree|discipline|stream)|graduates? (?:in|from|of) any (?:discipline|stream|field)",
+           + _ANY_DEGREE,
     "law": r"ll\.? ?b|ll\.m|law degree|degree in law|bachelor'?s?(?: degree)? (?:of|in) laws?|law graduates?|qualified lawyer|bar council",
     "mechanical": r"mechanical engineering|mechanical engineer|(?:b\.? ?tech|b\.? ?e\.?|degree|diploma|bachelor'?s?)[^.;]{0,40}\bmechanical"
                   r"|production engineering|automobile engineering|automotive engineering|industrial engineering|mechatronics",
+    "bba": r"b\.? ?b\.? ?a|m\.? ?b\.? ?a|b\.? ?b\.? ?m|b\.? ?m\.? ?s|pgdm|b\.? ?com|bachelor'?s?(?: degree)? (?:of|in) (?:business|commerce|management)[\w ]*"
+           r"|(?:degree|graduates?|graduation) in (?:business|commerce|management|marketing|finance)" + _ANY_DEGREE,
 }
 _DEGREES = {name: re.compile(rf"(?<![\w.])(?:{words})(?!\w)", re.I) for name, words in DEGREES.items()}
 
@@ -73,7 +77,7 @@ def degrees_named(text: str) -> list[str]:
 class Topic:
     """One field, with its own words, its own page of open jobs and its own alert channel."""
 
-    name: str                # cs, bca, law, mechanical
+    name: str                # cs, bca, law, mechanical, bba
     label: str
     words: list[str]
     avoid: list[str] = field(default_factory=list)
@@ -93,7 +97,7 @@ def topics_of(title: str, topics: dict[str, Topic], open_title: re.Pattern[str] 
     found = [name for name, t in topics.items() if t.fits(title)]
     named = (degrees or "").split()
     if named and open_title and open_title.search(title) and not (set(found) & {"law"}):
-        agreed = [n for n in topics if n in named and (n in found or not found or n == "bca")]
+        agreed = [n for n in topics if n in named and (n in found or not found or n in ("bca", "bba"))]
         return agreed or found
     if "cs" in found and "bca" in named and "bca" in topics and "bca" not in found:
         found.append("bca")

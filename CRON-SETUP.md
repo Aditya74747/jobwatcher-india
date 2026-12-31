@@ -1,6 +1,6 @@
 # Start runs from cron-job.org (optional)
 
-By default, each GitHub run waits until 20 minutes after it started and then starts the next run. Its check takes about 10 minutes; the rest is waiting, which costs nothing. If you'd rather have runs end as soon as their check is done, let the free service [cron-job.org](https://cron-job.org) start a run every 20 minutes instead.
+By default, each GitHub run waits until 40 minutes after it started and then starts the next run. Its check takes about 10 minutes; the rest is waiting, which costs nothing. If you'd rather have runs end as soon as their check is done, let the free service [cron-job.org](https://cron-job.org) start a run every 40 minutes instead.
 
 Setup takes about 10 minutes and has three parts: a GitHub token, a cron job, and a switch in the repository.
 
@@ -20,7 +20,7 @@ Setup takes about 10 minutes and has three parts: a GitHub token, a cron job, an
 2. **Common** tab:
    - **Title:** `jobwatcher india`
    - **URL:** `https://api.github.com/repos/Aditya74747/jobwatcher-india/actions/workflows/watch.yml/dispatches`
-   - **Execution schedule:** every **20 minutes**
+   - **Execution schedule:** every **40 minutes**
 3. **Advanced** tab:
    - **Request method:** `POST`
    - **Headers** (add four):
@@ -43,7 +43,7 @@ On GitHub, go to the repository → **Settings** → **Secrets and variables** �
 - **Name:** `USE_EXTERNAL_CRON`
 - **Value:** `true`
 
-From the next run on, runs end right after their check (about 10 minutes), and cron-job.org starts the next one every 20 minutes.
+From the next run on, runs end right after their check (about 10 minutes), and cron-job.org starts the next one every 40 minutes.
 
 ## Good to know
 

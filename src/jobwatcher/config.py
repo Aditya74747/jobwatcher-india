@@ -28,7 +28,7 @@ FULLTIME_CONFIG = "fulltime.toml"
 FULLTIME_SUFFIX = " [full-time]"
 SOURCE_TYPES = ("careerkit", "level_index", "ats_index", "public_jobs", "nrw", "greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
                 "personio", "recruitee", "breezy", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "germany_index", "tech_index", "join",
-                "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel", "infosys", "zoho", "law_jobs",
+                "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel", "infosys", "zoho", "law_jobs", "own_page",
                 "successfactors", "bite", "hibob", "cornerstone", "concludis", "umantis", "oracle", "dynatrace", "bsh", "deutschebahn", "markdown", "xmljobs", "hn_hiring", "pagewatch", "remoteboard")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
 # SmartRecruiters is left out on purpose: one paged download of the whole board (100 jobs per
@@ -326,9 +326,11 @@ class Filters:
         self._areas = {name: keyword_regex(words) for name, words in self.areas.items()}
 
     def topics_of(self, job: Job, degrees: str | None = None) -> list[str]:
-        """The fields (cs, bca, law, mechanical) this job belongs to; the company's own name says nothing."""
+        """The fields (cs, bca, law, mechanical, bba) this job belongs to; the company's own name says nothing."""
         if self.only_topic:
             return [self.only_topic]
+        if job.topics:                 # settled by the company's own setting (cli._open_fields)
+            return job.topics.split()
         title = fold(job.title)
         if self.own_name:
             title = re.sub(rf"(?<!\w){re.escape(fold(self.own_name))}(?!\w)", " ", title)

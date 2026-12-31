@@ -29,11 +29,12 @@ jobs:
           BCA: ${{ secrets.JOBWATCHER_NTFY_BCA }}
           LAW: ${{ secrets.JOBWATCHER_NTFY_LAW }}
           MECHANICAL: ${{ secrets.JOBWATCHER_NTFY_MECHANICAL }}
+          BBA: ${{ secrets.JOBWATCHER_NTFY_BBA }}
         run: |
           if git ls-files | grep -E '\.(db|db\.gz|log|env|pem|key)$|(^|/)current-student-jobs\.csv$'; then
             echo "::error::These files must not be in the repository."; exit 1
           fi
-          for secret in "$CS" "$BCA" "$LAW" "$MECHANICAL"; do
+          for secret in "$CS" "$BCA" "$LAW" "$MECHANICAL" "$BBA"; do
             if [ -n "$secret" ] && git grep -q -F -e "$secret"; then echo "::error::An alert topic is in a file."; exit 1; fi
           done
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e   # v6.8.0

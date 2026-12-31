@@ -18,9 +18,11 @@ DACH = "https://raw.githubusercontent.com/heynish/werkstudent-praktikum-jobs/mai
 LEVEL = "https://raw.githubusercontent.com/finalburner/ai-jobs-list/main/README.md"
 STAPPLY = "https://storage.stapply.ai/jobs/v1/"
 PLATFORMS = {"amazon", "rexx", "coveto", "onapply", "breezy", "bite"}
-INDIAN_PLATFORMS = {"darwinbox", "keka"}   # hiring systems of Indian employers that can't be visited: only their rows in this dataset are read
+# Hiring systems we can't visit (Darwinbox, Keka, Workable) or have no reader for: only their Indian rows in this dataset are read.
+INDIAN_PLATFORMS = {"darwinbox", "keka", "avature", "bamboohr", "career_site", "cornerstone", "jazzhr", "rippling", "talentbrew", "taleo_enterprise", "workable"}
 INDIAN_DAYS = 90   # an ad older than this is hardly still open
 MAX_FILE = 25_000_000
+MAX_WORLD_FILE = 200_000_000   # the files of the systems above hold jobs of the whole world (Workable: 111 MB)
 
 
 def _time(value: str) -> datetime:
@@ -214,22 +216,26 @@ def _vacancy(platform: str, key: str, url: str) -> bool:
             and parts.path == f"/details/{key}.html")
 
 
-def _ats_rows(platform: str, info: dict, columns: list[str] = _COLUMNS):
+def _ats_rows(platform: str, info: dict, columns: list[str] = _COLUMNS, country: str = ""):
+    """All rows of a file, or only those of one country, picked out before anything is unpacked."""
     # Read a local byte buffer only. Parquet must never resolve links, external files or a remote filesystem.
+    import pyarrow.compute as pc
     import pyarrow.parquet as pq
 
     url = f"{STAPPLY}{platform}/jobs.parquet"
     size = info.get("parquet_size_bytes")
-    if info.get("parquet") != url or not isinstance(size, int) or not 0 < size <= MAX_FILE:
+    if info.get("parquet") != url or not isinstance(size, int) or not 0 < size <= (MAX_WORLD_FILE if country else MAX_FILE):
         raise FetchError("Unexpected ATS file address or size")
-    buf = http.request(url, max_bytes=size, timeout=35)
+    buf = http.request(url, max_bytes=size, timeout=120 if country else 35)
     if len(buf) != size or hashlib.sha256(buf).hexdigest() != info.get("parquet_sha256"):
         raise FetchError("ATS file size or checksum mismatch")
     with pq.ParquetFile(io.BytesIO(buf)) as table:
         count = table.metadata.num_rows
-        if not 0 < count <= 100_000 or count != info.get("rows") or not set(columns) <= set(table.schema.names):
+        if not 0 < count <= (1_000_000 if country else 100_000) or count != info.get("rows") or not set(columns) <= set(table.schema.names):
             raise FetchError("ATS schema or count mismatch")
         for batch in table.iter_batches(columns=columns, batch_size=2048, use_threads=False):
+            if country:
+                batch = batch.filter(pc.equal(batch["country_iso"], country))
             yield from batch.to_pylist()
 
 
@@ -313,10 +319,22 @@ def ats(company: Company, previous: str) -> Snapshot:
     return snap
 
 
-_INDIAN_LINKS = {
+_INDIAN_LINKS = {   # what a job's address must look like; {host} and {id} come from its identifier in the file
+    "avature": r"https://{host}/(?:[^?#\s]+/)?(?:{id}(?:\?[^#\s]*)?|JobDetail\?jobId={id})",
+    "bamboohr": r"https://{host}/careers/{id}",
+    "career_site": r"https://{host}{id}",
+    "cornerstone": r"https://{host}/ux/ats/careersite/\d+/home/requisition/{id}\?c=[\w-]+",
     "darwinbox": r"https://[\w-]+\.darwinbox\.(?:in|com)/ms/candidate(?:v\d)?/(?:[\w-]+/)*{id}",
+    "jazzhr": r"https://[\w-]+\.applytojob\.com/apply/jobs/details/{id}",
     "keka": r"https://{host}/careers/(?:[\w-]+/)?jobdetails/{id}",
+    "rippling": r"https://ats\.rippling\.com/(?:[\w.-]+/)+jobs/{id}",
+    "talentbrew": r"https://{host}/(?:[^?#\s]+/)?{id}",
+    "taleo_enterprise": r"https://{host}\.taleo\.net/careersection/[\w-]+/jobdetail\.ftl\?job={id}(?:&lang=[\w-]+)?",
+    "workable": r"https://apply\.workable\.com/j/{id}",
 }
+
+
+_SILENT = {"IBM"}   # 3,265 ads whose text in the file never says how many years they ask for: only titles for beginners count
 
 
 def _years(row: dict) -> int | None:
@@ -334,7 +352,7 @@ def _indian(company: Company, platform: str, info: dict, snap: Snapshot) -> Snap
     """Every open job in India of the last INDIAN_DAYS days, with the years and degrees its own text asks for: no page
     is opened later, so jobs that ask for more than [experience] max_years stay out here already."""
     seen, columns = set(), [*_COLUMNS, "experience", "employment_type", "description"]
-    for row in _ats_rows(platform, info, columns):
+    for row in _ats_rows(platform, info, columns, "IN"):
         ident = _text(row["global_id"])
         if row["ats_type"] != platform or not ident.startswith(platform + ":") or ident in seen:
             raise FetchError("Wrong platform or repeated ATS identifier")
@@ -347,7 +365,8 @@ def _indian(company: Company, platform: str, info: dict, snap: Snapshot) -> Snap
         form = _INDIAN_LINKS[platform].replace("{id}", re.escape(number)).replace("{host}", re.escape(host.split(":")[0]))
         link, title, employer = _text(row["url"]), _text(row["title"]), _text(row["company"])
         try:
-            stamp = _time(str(row["posted_at"]))
+            said = str(row["posted_at"])
+            stamp = _time(said + "+00:00" if re.fullmatch(r"[\d-]{10}[T ]00:00:00", said) else said)   # a bare day
         except FetchError:
             snap.invalid += 1
             continue
@@ -357,18 +376,17 @@ def _indian(company: Company, platform: str, info: dict, snap: Snapshot) -> Snap
         if snap.now - stamp > timedelta(days=INDIAN_DAYS):
             continue
         years = _years(row)
-        if years is not None and years > company.filters.max_years and not is_junior(title):
+        if (employer in _SILENT if years is None else years > company.filters.max_years) and not is_junior(title):
             continue
         place = _text(row["location"]) or "India"
         if str(row["is_remote"]).lower() == "true" and "remote" not in place.lower():
             place += " (Remote)"
-        # Darwinbox writes a day as midnight in India, 18:30 UTC of the day before: it says nothing about the hour.
-        when = (stamp + timedelta(hours=5, minutes=30)).date().isoformat() if (stamp.hour, stamp.minute) == (18, 30) else stamp.isoformat()
+        # Midnight stands for a day and says nothing about the hour. Darwinbox writes midnight in India, 18:30 UTC of the day before.
+        clock = (stamp.hour, stamp.minute, stamp.second)
+        when = (stamp + timedelta(hours=5, minutes=30)).date().isoformat() if clock[:2] == (18, 30) else stamp.date().isoformat() if clock == (0, 0, 0) else stamp.isoformat()
         text = _text(row["description"])
         snap.jobs.append(Job(ident, title, link, place, posted=when, board_posted=when, employer=employer, category=text[:1500],
                              years=years, degrees=" ".join(degrees_named(text))))
-    if len(seen) != info.get("rows"):
-        raise FetchError("ATS row count mismatch")
     if not snap.jobs:
         raise FetchError("No readable ATS vacancies")
     return snap

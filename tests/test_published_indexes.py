@@ -171,6 +171,43 @@ def test_indian_files_keep_what_a_graduate_can_apply_for(monkeypatch):
     assert not watcher.is_old_posting(c, jobs[0])      # 30 hours: the file comes once a day
 
 
+@pytest.mark.parametrize("platform, ident, url", [
+    ("avature", "careers.ibm.com:142106", "https://careers.ibm.com/en_US/careers/JobDetail?jobId=142106"),
+    ("avature", "synopsys.avature.net:19196", "https://synopsys.avature.net/careers/JobDetail/Staff-Engineer-19196/19196?businessTitle=Analyst"),
+    ("bamboohr", "3dgsinc.bamboohr.com:99", "https://3dgsinc.bamboohr.com/careers/99"),
+    ("career_site", "careers.epam.com:/en/vacancy/python-engineer-blt_en", "https://careers.epam.com/en/vacancy/python-engineer-blt_en"),
+    ("cornerstone", "apollotyres.csod.com:2506", "https://apollotyres.csod.com/ux/ats/careersite/1/home/requisition/2506?c=apollotyres"),
+    ("jazzhr", "K2r7", "https://crossboundary.applytojob.com/apply/jobs/details/K2r7"),
+    ("rippling", "99f2-ac54", "https://ats.rippling.com/voiantcareers/jobs/99f2-ac54"),
+    ("talentbrew", "careers.arm.com:1007", "https://careers.arm.com/job/bengaluru/modelling/33099/1007"),
+    ("taleo_enterprise", "ieee:260429", "https://ieee.taleo.net/careersection/2/jobdetail.ftl?job=260429&lang=en"),
+    ("workable", "F44E", "https://apply.workable.com/j/F44E"),
+])
+def test_files_of_the_other_hiring_systems(platform, ident, url, monkeypatch):
+    day = (datetime.now(timezone.utc) - timedelta(days=1)).date().isoformat()
+    row = dict(global_id=f"{platform}:{ident}", url=url, posted_at=day + "T00:00:00", experience=None)
+    wrong = dict(row, global_id=f"{platform}:{ident}0")
+    c = indian(platform, [row, wrong], monkeypatch)
+    [job] = sources.fetch_jobs(c)
+    assert job.url == url and job.posted == day and not watcher.is_old_posting(c, job)     # a bare day, without an hour
+
+
+def test_ibm_ads_hide_the_experience_so_only_beginners_titles_count(monkeypatch):
+    def ibm(n, title):
+        return dict(global_id=f"avature:careers.ibm.com:{n}", url=f"https://careers.ibm.com/en_US/careers/JobDetail?jobId={n}", title=title, company="IBM", experience=None)
+    c = indian("avature", [ibm(1, "Application Developer-SAP ABAP HANA"), ibm(2, "Graduate Trainee Developer")], monkeypatch)
+    assert [j.title for j in sources.fetch_jobs(c)] == ["Graduate Trainee Developer"]
+
+
+def test_only_the_rows_of_one_country_are_unpacked(monkeypatch):
+    out = io.BytesIO()
+    pq.write_table(pa.table({"global_id": ["a", "b", "c"], "country_iso": ["IN", None, "US"]}), out)
+    data = out.getvalue()
+    monkeypatch.setattr(http, "request", lambda *a, **k: data)
+    info = dict(parquet=indexes.STAPPLY + "x/jobs.parquet", parquet_size_bytes=len(data), parquet_sha256=hashlib.sha256(data).hexdigest(), rows=3)
+    assert [r["global_id"] for r in indexes._ats_rows("x", info, ["global_id", "country_iso"], "IN")] == ["a"]
+
+
 def test_darwinbox_days_and_pages_never_opened(monkeypatch, tmp_path):
     day = datetime.now(timezone.utc).replace(hour=18, minute=30, second=0, microsecond=0) - timedelta(days=2)
     c = indian("darwinbox", [dict(global_id="darwinbox:a1b2c3", url="https://acme.darwinbox.in/ms/candidate/careers/a1b2c3", posted_at=day.isoformat(), experience=0, description="Freshers are welcome")], monkeypatch)

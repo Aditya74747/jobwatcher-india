@@ -97,7 +97,7 @@ _SETTING_FOR_TYPE = {"careerkit": "careers_url", "level_index": "careers_url", "
                      "workable": "account", "workday": "url", "personio": "account", "recruitee": "account", "breezy": "url",
                      "eightfold": "url", "phenom": "url", "rss": "url", "embedded": "url", "arbeitsagentur": "search", "arbeitnow": "max_pages", "join": "company",
                      "softgarden": "url", "dvinci": "url", "onlyfy": "url", "beesite": "url", "html": "url", "jibe": "url", "eures": "search", "deel": "url",
-                     "infosys": "careers_url", "zoho": "url", "law_jobs": "url"}
+                     "infosys": "careers_url", "zoho": "url", "law_jobs": "url", "own_page": "url"}
 
 
 def _resolve(url: str, forced_type: str | None = None) -> tuple[str, dict[str, str], Detected | None]:
@@ -687,11 +687,13 @@ FULLTIME_PAGES = 8   # files of about 2,200 jobs; 14,000 jobs passed the full-ti
 def _open_fields(cfg, store: Store, args: argparse.Namespace, tidy) -> None:
     """jobwatcher India: one page per field (OPEN-CS.md, OPEN-LAW.md...), an index of them (OPEN.md) and one list for programs."""
     from .open_page import data, pages
-    asked, rows = store.asked(), []
+    asked, rows, fixed = store.asked(), [], {c.name: c.filters.only_topic for c in cfg.companies if c.filters.only_topic}
     for seen, company, j in store.open_jobs():
         years, degrees = asked.get((company, j.id), (None, ""))
         j = tidy(company, j)
-        rows.append((seen, company, replace(j, years=years, degrees=degrees, location=j.location or cfg.filters.town_in(j.title))))
+        j = replace(j, years=years, degrees=degrees, location=j.location or cfg.filters.town_in(j.title), topics=fixed.get(company, ""))
+        if not cfg.filters.dropped_by(j):    # the words may have changed since the job was saved
+            rows.append((seen, company, j))
     index = ["# Open jobs in India for graduates and juniors", "", "| Field | Open jobs |", "|---|---:|"]
     for name, topic in cfg.filters.topics.items():
         texts = pages(rows, cfg.filters, "india", most=STUDENT_PAGES, topic=name, read=asked.keys())

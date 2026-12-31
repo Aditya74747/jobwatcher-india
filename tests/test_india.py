@@ -1,4 +1,4 @@
-"""What makes this project different from its model: only India, only juniors, four fields, silent alerts."""
+"""What makes this project different from its model: only India, only juniors, five fields, silent alerts."""
 
 import json
 import tomllib
@@ -28,6 +28,8 @@ def cfg():
     ("Associate Legal Counsel", "law"), ("Paralegal", "law"), ("Contract Analyst", "law"), ("Company Secretary Trainee", "law"), ("Compliance Analyst", "law"),
     ("Mechanical Engineer", "mechanical"), ("CAD Design Engineer", "mechanical"), ("Production Engineer", "mechanical"), ("Diploma Engineer Trainee", "cs mechanical"),
     ("Graduate Engineer Trainee", "cs mechanical"), ("HVAC Engineer", "mechanical"),
+    ("Accounts Executive", "bba"), ("HR Executive - Fresher", "bba"), ("Digital Marketing Executive", "bba"), ("Management Trainee", "bba"), ("Business Development Associate", "bba"),
+    ("Financial Analyst", "bba"), ("Supply Chain Executive", "bba"), ("Operations Analyst", "bba"), ("Customer Success Associate", "bba"), ("Talent Acquisition Specialist", "bba"), ("Customer Service Delivery Advocate", "bba"), ("Cybersecurity Strategy Consultant", "cs"), ("Linux System Administration", "cs bca"),
 ])
 def test_fields(cfg, title, fields):
     job = Job("1", title, "u", "Pune, India")
@@ -37,8 +39,8 @@ def test_fields(cfg, title, fields):
 
 @pytest.mark.parametrize("title,why", [
     ("Senior Software Engineer", "level"), ("Software Engineer II", "level"), ("SDE 2", "level"), ("Legal Manager", "level"), ("Lead Mechanical Engineer", "level"),
-    ("Java Developer (3-5 yrs)", "level"), ("Software Engineering SMTS", "level"), ("Software Engineer Intern", "exclude"), ("Accountant", "field"), ("Sales Engineer", "field"),
-    ("Customer Service Delivery Advocate", "field"), ("Technical Recruiter", "field"), ("Admission Counsellor", "field"), ("Counselor | Associate", "field"), ("Consultant TAX GCR Global Compliance & Reporting", "field"),
+    ("Java Developer (3-5 yrs)", "level"), ("Software Engineering SMTS", "level"), ("Software Engineer Intern", "exclude"), ("Sales Engineer", "field"), ("Sous Chef - Banquet Sales", "field"), ("Assistant General Manager - Sales", "level"),
+    ("Admission Counsellor", "field"), ("Counselor | Associate", "field"), ("Consultant TAX GCR Global Compliance & Reporting", "field"),
 ])
 def test_dropped(cfg, title, why):
     assert cfg.filters.dropped_by(Job("1", title, "u", "Pune, India")) == why
@@ -92,8 +94,8 @@ def test_config_is_quiet_and_complete(cfg):
     raw = tomllib.loads((ROOT / "config.toml").read_text(encoding="utf-8"))
     assert raw["notify"]["ntfy"]["enabled"] is False and notify.build(cfg.notify) == []
     assert all(v.startswith("env:") for v in raw["notify"]["ntfy"]["topics"].values())
-    assert list(cfg.filters.topics) == ["cs", "bca", "law", "mechanical"] == list(raw["notify"]["ntfy"]["topics"])
-    assert cfg.interval_minutes == 20 and cfg.notify_existing_on_first_run is False
+    assert list(cfg.filters.topics) == ["cs", "bca", "law", "mechanical", "bba"] == list(raw["notify"]["ntfy"]["topics"])
+    assert cfg.interval_minutes == 40 and cfg.notify_existing_on_first_run is False
     assert len(cfg.companies) > 500
     workflow = (ROOT / ".github/workflows/watch.yml").read_text(encoding="utf-8")
     for topic in raw["notify"]["ntfy"]["topics"].values():
@@ -207,6 +209,29 @@ def test_pages_per_field(cfg, tmp_path, monkeypatch):
     assert "| [BCA](OPEN-BCA.md) | 1 |" in (tmp_path / "OPEN.md").read_text(encoding="utf-8")
     listed = json.loads((tmp_path / "open-jobs.json").read_text(encoding="utf-8"))["jobs"]
     assert {(j["title"], *j["topics"]) for j in listed} == {("Software Engineer", "cs", "bca"), ("Paralegal", "law")}
+
+
+def test_a_source_with_only_law_jobs_stands_on_the_law_page(cfg, tmp_path, monkeypatch):
+    c, store, _ = small(cfg, tmp_path, monkeypatch, [Job("1", "Associate - Real Estate", "https://x.test/1", "Mumbai, India")])
+    c.companies[0] = replace(c.companies[0], filters=replace(cfg.filters, only_topic="law"))
+    watcher.check_once(c, store, [], force_all=True)
+    store.close()
+    monkeypatch.setattr(cli, "load", lambda path: c)
+    assert cli.main(["open", "--out", str(tmp_path / "OPEN.md"), "--json", str(tmp_path / "open-jobs.json")]) == 0
+    assert "Real Estate" in (tmp_path / "OPEN-LAW.md").read_text(encoding="utf-8")
+    assert json.loads((tmp_path / "open-jobs.json").read_text(encoding="utf-8"))["jobs"][0]["topics"] == ["law"]
+
+
+def test_a_new_field_finds_the_jobs_already_seen(cfg, tmp_path, monkeypatch):
+    c, store, _ = small(cfg, tmp_path, monkeypatch, [Job("1", "HR Executive", "https://x.test/1", "Pune, India")])
+    before = replace(cfg.filters, topics={k: v for k, v in cfg.filters.topics.items() if k != "bba"})
+    old = replace(c, companies=[replace(c.companies[0], filters=before)])
+    phone = Phone()
+    watcher.check_once(old, store, [phone], force_all=True)
+    assert store.open_jobs() == []
+    watcher.check_once(c, store, [phone], force_all=True)
+    assert [j.title for _, _, j in store.open_jobs()] == ["HR Executive"] and phone.got == []      # listed, but no flood of alerts
+    store.close()
 
 
 def test_text_of_the_big_systems(monkeypatch):

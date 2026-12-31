@@ -1,4 +1,4 @@
-"""Career sites of Indian employers and Indian law job lists: Infosys, Zoho Recruit, and four law sources.
+"""Career sites of Indian employers and Indian law job lists: Infosys, Zoho Recruit, and six law sources.
 
 Where the list itself gives a job's text or its years of experience, `listed_text` hands it to job_text.py, so no page is opened for it."""
 
@@ -9,6 +9,7 @@ import json
 import re
 import threading
 from dataclasses import replace
+from email.utils import parsedate_to_datetime
 from urllib.parse import urljoin, urlparse
 
 from .config import _NO_TOWN, Company, ConfigError, fold
@@ -134,6 +135,49 @@ def livelaw(url: str) -> list[Job]:
     return _headlines(url, r'[^"]*/job-updates/[^"/?]+-\d+', _VACANCY)
 
 
+# "Legal Associate at GnS Legal [PQE 0-1 Yr; General Corporate]: Apply by Jan 5", "Legal Job: Junior Advocate at Justora Legal, Delhi [Freshers]: Apply Now!"
+_POST = re.compile(r"^(?:(?:legal )?job(?: post)?: )?(?P<what>.+?) (?:at|with) (?P<who>.+?)\s*(?:\[(?P<notes>[^\]]*)\])?\s*(?::? ?(?:apply|register)\b.*)?$", re.I)
+_NO_JOB = re.compile(r"internship|\bcourses?\b|competition|webinar|call for|fellowship|\d+ .*\bjobs in\b", re.I)
+
+
+def _posts(url: str, wanted: re.Pattern[str]) -> list[Job]:
+    """A blog's feed of its newest posts, jobs among them (`wanted`: in the categories or the title). The teaser names
+    town and years; what follows "About" there is about the employer, whose offices are not the job's place."""
+    feed = get_text(url)
+    items = re.findall(r"<item>(.*?)</item>", feed, re.S)
+    if not items:
+        raise FetchError(f"No posts in {url}")
+    jobs = []
+    for item in items:
+        def part(tag: str, item: str = item) -> str:
+            m = re.search(rf"<{tag}>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</{tag}>", item, re.S)
+            return _plain(html_lib.unescape(m[1])) if m else ""
+        headline, link = part("title"), part("link")
+        groups = " | ".join(re.findall(r"<category>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</category>", item, re.S))
+        m = _POST.match(headline)
+        if not m or not link or _NO_JOB.search(headline) or not wanted.search(f"{groups} | {headline}"):
+            continue
+        what = m["what"].strip()
+        if re.search(r"(?<!senior )\bassociates?\b", what, re.I):
+            what = _BOTH.sub("", what).strip(" ,/&") or what
+        try:
+            day = parsedate_to_datetime(part("pubDate")).isoformat()
+        except ValueError:
+            day = ""
+        teaser = re.split(r"\bAbout (?=the |[A-Z])", part("description"))[0].strip()
+        jobs.append(Job(id=urlparse(link).path.strip("/").rsplit("/", 1)[-1], title=what, url=link, employer=m["who"].strip(), posted=day,
+                        category=". ".join(x for x in (m["notes"], teaser) if x)))
+    return jobs
+
+
+def lawbhoomi(url: str) -> list[Job]:
+    return [j for j in _posts(url, re.compile(r"\bLegal Jobs\b")) if "professor" not in j.title.lower()]
+
+
+def lexibal(url: str) -> list[Job]:
+    return _posts(url, re.compile(r"\| legal job: ", re.I))
+
+
 def king_stubb(url: str) -> list[Job]:
     """One page with every vacancy: title, years after the degree ("PQE"), what to do, and the town at the end."""
     page = get_text(url)
@@ -160,7 +204,7 @@ def elp(url: str) -> list[Job]:
     return [Job(id=slug, title=slug.replace("-", " ").title(), url=urljoin(url, link)) for link in found if (slug := link.rstrip("/").rsplit("/", 1)[-1])]
 
 
-LAW_SITES = {"barandbench": bar_and_bench, "livelaw": livelaw, "kingstubb": king_stubb, "elp": elp}
+LAW_SITES = {"barandbench": bar_and_bench, "livelaw": livelaw, "kingstubb": king_stubb, "elp": elp, "lawbhoomi": lawbhoomi, "lexibal": lexibal}
 
 
 def law_jobs(c: Company) -> list[Job]:
@@ -172,8 +216,59 @@ def law_jobs(c: Company) -> list[Job]:
     for j in jobs:
         # The employer's name often holds the town ("Legislative Department, New Delhi"). A state alone says too little: then the job's page is read.
         places = [p for p in (c.filters.town_in(j.title), c.filters.town_in(j.employer)) if p and not _NO_TOWN.fullmatch(fold(p).strip())]
+        if form in ("lawbhoomi", "lexibal"):   # the teaser may name several towns
+            places = [", ".join(dict.fromkeys(towns)) + ", India"] if (towns := [p for p in c.filters.places_in(j.category) if not _NO_TOWN.fullmatch(fold(p).strip())]) else places
         out.append(replace(j, location=j.location or (places[0] if places else "")))
     return out
+
+
+# --- Employers that list their jobs on their own page (config: `link_pattern`) ---------------------------------------
+
+_BUTTON = re.compile(r"(?:apply(?: now| here)?|know more|(?:view|learn|read|more|see)(?: more| details?| job| role)?)\W*", re.I)
+_CODE = re.compile(r"[-_](?:[a-z]{2}-?)?\d+/?$", re.I)
+
+
+_MAX_PAGES = 20   # of one employer's own list
+
+
+def own_page(c: Company) -> list[Job]:
+    """Each link that matches `link_pattern` is a job. Its title is the link's text, part `title_part` of it (0 is the
+    first) where the link is a whole card. A link that only says "Apply now" is named by the heading before it if the
+    address holds a mere number, else by its address. `location` is the place of jobs whose card names none. A list on several
+    pages has `{page}` in its address: read until a page shows nothing new (at most `_MAX_PAGES`)."""
+    url, jobs = c.require("url"), {}
+    for number in range(1, _MAX_PAGES + 1):
+        new = {k: v for k, v in _linked_jobs(c, url.replace("{page}", str(number))).items() if k not in jobs}
+        jobs |= new
+        if not new or "{page}" not in url:
+            break
+    if not jobs:
+        raise FetchError(f"No job links on {url}")
+    return list(jobs.values())
+
+
+def _linked_jobs(c: Company, url: str) -> dict[str, Job]:
+    pattern, part, jobs = re.compile(c.require("link_pattern")), int(c.options.get("title_part") or 0), {}
+    page = re.sub(r"<(script|style)\b.*?</\1>", " ", get_text(url), flags=re.S | re.I)
+    for m in re.finditer(r"<a\b[^>]*?\bhref=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", page, re.S | re.I):
+        address = urljoin(url, html_lib.unescape(m[1]).strip())
+        if not pattern.search(address) or address in jobs:
+            continue
+        texts = [x for piece in re.split(r"<[^>]+>", m[2]) if (x := _plain(piece))]
+        name = urlparse(address).path.rstrip("/").rsplit("/", 1)[-1]
+        if texts and not _BUTTON.fullmatch(texts[0]):
+            title = texts[min(part, len(texts) - 1)]
+        elif "=" in address or not re.search(r"[a-z]{3}", name):
+            heads = re.findall(r"<h[1-6]\b[^>]*>(.*?)</h[1-6]>", page[max(0, m.start() - 20_000):m.start()], re.S | re.I)
+            title = _plain(heads[-1]) if heads else ""
+        else:
+            title = _CODE.sub("", name).replace("-", " ").strip().title()
+        if not title:
+            continue
+        towns = [p for p in c.filters.places_in(" , ".join(texts)) if not _NO_TOWN.fullmatch(fold(p).strip())]
+        place = ", ".join(dict.fromkeys(towns)) + ", India" if towns else str(c.options.get("location") or "")
+        jobs[address] = Job(id=re.sub(r"^https?://[^/]+", "", address).strip("/"), title=title, url=address, location=place)
+    return jobs
 
 
 # --- What a list says about a job already ------------------------------------------------------------------------------

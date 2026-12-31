@@ -242,7 +242,7 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
     for name, snapshot in getattr(result, "snapshots", {}).items():
         lines.append(f"- {name} snapshot: {snapshot}")
     if getattr(result, "pause_minutes", 0):
-        lines.append(f"- **No round for {result.pause_minutes / 60:.1f} hours before this one** (they should start every 20 minutes)")
+        lines.append(f"- **No round for {result.pause_minutes / 60:.1f} hours before this one** (they should start every 40 minutes)")
     lines += went_lines(result)
     if interval_note:
         lines.append(f"- {interval_note}")

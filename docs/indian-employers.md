@@ -39,18 +39,23 @@ Left out: Slice (Greenhouse `slice` lists jobs in the UK and Skopje, another com
 - **Law:** LiveLaw's job feed (only the 4 newest), Bar and Bench's legal-jobs page (23 vacancies), King Stubb & Kasiva, Economic Laws Practice (6 vacancies). Titles name no field words, so these sources count as law as a whole.
 - **Not built, HCLTech:** 13,245 jobs, but the list names no places; each job's own page would have to be opened.
 
-## On Workday
-
-Genpact is in the list. Postman, BrowserStack and Concentrix are not yet: their Workday address is still to be found.
-
 ## Refuse or forbid automated visits, and other portals
 
 - **Darwinbox** (Thermax, Sonata Software, K&S Partners) answers 403. **Keka** and **TurboHire** (Flipkart, JSW) and Workline (Blue Star) forbid it in robots.txt.
 - HDFC Bank, NTPC, Motherson, JSA, Ather Energy, Happiest Minds, NPCI, Integreon.
-- Portals: **Naukri** (its terms forbid it), **Foundit, Shine, Unstop** (403), **Lawctopus** (robots.txt).
-- **Not decided:** Internshala, Apna, Cutshort, Wellfound, Hirist, Instahyre, TimesJobs and NCS (government) opened and robots.txt allows the page tried, but their terms of use were not read. Read them before building anything.
+- Job portals (Naukri, Internshala and others): see [job-portals.md](job-portals.md).
 - Freshersworld's feed names no job titles; FreshersNow's is mostly police, bank and exam news.
 
 ## No readable job list found yet (own system, sign-in, or loaded by script)
 
 TCS, Tech Mahindra, LTIMindtree (now LTM), Coforge, Capgemini, Tata Elxsi and KPIT (job links on their own pages, a small reader may do), Virtusa, L&T and Aditya Birla (PeopleStrong), Tata Steel, Mphasis and Axis Bank (RippleHire), Tata Motors, Adani, Reliance, Jio, PhonePe, Ola Electric, Cyril Amarchand Mangaldas, Khaitan, Trilegal.
+
+## Second search, 31 December 2026
+
+By town and field, from lists of employers (Hyderabad and Bengaluru aerospace, Ahmedabad IT, Coimbatore engineering, Chakan and Sriperumbudur car industry, top law firms, legal process outsourcing) and from the published job files.
+
+- **Own vacancy pages, read with `own_page`:** TatvaSoft, Rapidops, Gateway Group (Ahmedabad); Vakilsearch, Ideas2IT (Chennai); Kovai.co, Propel Industries (Coimbatore); Tanla (Hyderabad); Cybage (Pune); Bharat Fritz Werner, Triveni Turbine (Bengaluru); GlobalLogic, Responsive, Lexplosion, Sagacious IP, GeoPITS, MAQ Software, Forbes Marshall.
+- **Law:** the blogs LawBhoomi (about 15 posts a day) and Lexibal. Most law firms take applications by e-mail only and list nothing.
+- **Already covered by the Darwinbox and Keka files:** Uno Minda, Ashok Leyland, Kirloskar Oil Engines, Praj, Pixxel, Data Patterns, LMW, Thermax, Shardul Amarchand, Evalueserve, LatentView, Datamatics, Quick Heal, ELGi, India Law LLP, MTAR, CleverTap.
+- **Refuse or forbid visits:** JSA, Dentons Link Legal, Wheels India, Torrent Power, CDW, Endurance, Ace Micromatic, Euler Motors, Bacancy, Zepto, IndiaNIC; LawSikho's list (its robots.txt closes the address).
+- **No reader possible or not built:** PeopleStrong (Amara Raja, Rane), RippleHire (LTM), Sense (Varroc), Kula (MoEngage), Zwayam (Persistent), iCIMS (QuisLex, Bridgenext), eazework (Lakshmikumaran), Trilegal's portal. Icertis lists no job in India on its public site.
