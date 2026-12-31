@@ -20,6 +20,14 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e   # v6.8.0
+      # Only yes or no, never a value: a topic saved as a "variable" by mistake would not be hidden in the public log.
+      - name: Where the topics are saved
+        run: |
+          echo "::notice::JOBWATCHER_NTFY_CS: secret ${{ secrets.JOBWATCHER_NTFY_CS != '' }}, variable by mistake ${{ vars.JOBWATCHER_NTFY_CS != '' }}"
+          echo "::notice::JOBWATCHER_NTFY_BCA: secret ${{ secrets.JOBWATCHER_NTFY_BCA != '' }}, variable by mistake ${{ vars.JOBWATCHER_NTFY_BCA != '' }}"
+          echo "::notice::JOBWATCHER_NTFY_LAW: secret ${{ secrets.JOBWATCHER_NTFY_LAW != '' }}, variable by mistake ${{ vars.JOBWATCHER_NTFY_LAW != '' }}"
+          echo "::notice::JOBWATCHER_NTFY_MECHANICAL: secret ${{ secrets.JOBWATCHER_NTFY_MECHANICAL != '' }}, variable by mistake ${{ vars.JOBWATCHER_NTFY_MECHANICAL != '' }}"
+          echo "::notice::JOBWATCHER_NTFY_BBA: secret ${{ secrets.JOBWATCHER_NTFY_BBA != '' }}, variable by mistake ${{ vars.JOBWATCHER_NTFY_BBA != '' }}"
       - name: One test alert per field
         env:
           JOBWATCHER_NTFY_CS: ${{ secrets.JOBWATCHER_NTFY_CS }}
