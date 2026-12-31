@@ -541,7 +541,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     total = sum(len(v) for found in (result.alerted, result.fulltime) for v in found.values())
     log.info("Done: %d new matching job(s), %d site error(s).", total, len(result.failed))
     enabled = len([c for c in cfg.companies if c.enabled])
-    summary = run_summary(result, enabled)
+    summary = run_summary(result, enabled, notify.topics_line(cfg.notify))
     targets = [args.summary] if args.summary else []
     if os.environ.get("GITHUB_STEP_SUMMARY"):  # shown on the GitHub Actions run page
         targets.append(os.environ["GITHUB_STEP_SUMMARY"])

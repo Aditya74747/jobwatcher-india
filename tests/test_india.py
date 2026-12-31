@@ -9,7 +9,7 @@ import pytest
 
 from jobwatcher import cli, job_text, notify, watcher
 from jobwatcher.alert_text import describe
-from jobwatcher.config import Company, ConfigError, load
+from jobwatcher.config import Company, load
 from jobwatcher.fields import degrees_named, years_asked
 from jobwatcher.models import Job
 from jobwatcher.store import Store
@@ -114,8 +114,7 @@ def test_each_field_has_its_own_channel(monkeypatch):
     assert notify.send_all(channels, "Acme", jobs) == []
     assert sent == [("a", "Software Engineer"), ("b", "Paralegal")]
     monkeypatch.setenv("T_BCA", "a")
-    with pytest.raises(ConfigError):
-        notify.build(table)
+    assert [c.topic_of for c in notify.build(table)] == ["cs", "law"]     # the same topic twice: one stays silent, no crash
 
 
 def test_alert_text_says_the_experience():
@@ -244,3 +243,16 @@ def test_text_of_the_big_systems(monkeypatch):
                                  ("oracle", {"url": "https://a.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"}, 1)]:
         assert years_asked(job_text.job_text(Company("A", kind, options, None), job)) == years
     assert asked[0].endswith("/boards/b/jobs/99") and "siteNumber=CX_1" in asked[3]
+
+
+def test_report_names_the_fields_with_a_topic_but_never_the_topic(monkeypatch):
+    from jobwatcher import notify
+    monkeypatch.setenv("T_CS", " https://ntfy.sh/made-up-name/ \n")
+    monkeypatch.setenv("T_BCA", "made-up-name")
+    monkeypatch.delenv("T_LAW", raising=False)
+    cfg = {"ntfy": {"enabled": False, "topics": {"cs": "env:T_CS", "bca": "env:T_BCA", "law": "env:T_LAW"}}}
+    line = notify.topics_line(cfg)
+    assert line == "Phone alerts are off. Fields with a topic: cs; secret missing or the same as another field's: bca, law"
+    cfg["ntfy"]["enabled"] = True
+    assert [(c.topic_of, c.topic) for c in notify.build(cfg)] == [("cs", "made-up-name")]
+    assert notify.topics_line({}) == ""

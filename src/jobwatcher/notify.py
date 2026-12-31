@@ -150,7 +150,8 @@ class Ntfy(PushStyle):
     name = "ntfy"
 
     def __init__(self, cfg: dict[str, Any]) -> None:
-        self.topic = str(resolve_secret(cfg.get("topic") or ""))
+        # Pasted as a web link, it still works: only the name after the last / counts.
+        self.topic = str(resolve_secret(cfg.get("topic") or "")).strip().rstrip("/").rsplit("/", 1)[-1]
         if not self.topic:
             raise ConfigError("[notify.ntfy] needs a topic")
         self.server = str(cfg.get("server") or "https://ntfy.sh").rstrip("/")
@@ -263,7 +264,8 @@ _CHANNELS = {"desktop": Desktop, "ntfy": Ntfy, "telegram": Telegram, "email": Em
 
 
 def _one_per_field(cfg: dict[str, Any]) -> list[Notifier]:
-    """One ntfy channel per field. A field whose secret isn't set stays silent; the others work."""
+    """One ntfy channel per field. A field whose secret isn't set, or is another field's topic, stays silent;
+    the others work."""
     found: list[Notifier] = []
     used: set[str] = set()
     for field, topic in cfg["topics"].items():
@@ -273,11 +275,23 @@ def _one_per_field(cfg: dict[str, Any]) -> list[Notifier]:
             log.warning("No alerts for %s: %s", field, e)
             continue
         if channel.topic in used:
-            raise ConfigError(f"Two fields have the same ntfy topic ({field}); each needs its own")
+            log.warning("No alerts for %s: its secret holds the topic of another field", field)
+            continue
         used.add(channel.topic)
         channel.topic_of, channel.name = field, f"ntfy-{field}"
         found.append(channel)
     return found
+
+
+def topics_line(notify_cfg: dict[str, dict[str, Any]]) -> str:
+    """For the report: are alerts on, and which fields have a topic of their own. Never a topic itself."""
+    cfg = notify_cfg.get("ntfy") or {}
+    if not cfg.get("topics"):
+        return ""
+    ready = [c.topic_of for c in _one_per_field(cfg)]
+    missing = [field for field in cfg["topics"] if field not in ready]
+    return (f"Phone alerts are {'on' if cfg.get('enabled') else 'off'}. Fields with a topic: {', '.join(ready) or 'none'}"
+            + (f"; secret missing or the same as another field's: {', '.join(missing)}" if missing else ""))
 
 
 def build(notify_cfg: dict[str, dict[str, Any]]) -> list[Notifier]:
