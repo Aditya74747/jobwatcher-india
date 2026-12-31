@@ -144,34 +144,41 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method PUT "repos/${{ github.repository }}/actions/workflows/watch.yml/enable" || true
 
-      # Fallback while GitHub's own schedule does not fire (it can take hours or days to start on a
-      # new repository): each run starts the next one 40 minutes after it began. It steps aside as
-      # soon as scheduled runs appear, and never queues a second run, so the load on career sites
-      # stays at one round per 40 minutes. To stop everything: Actions > jobwatcher India > Disable workflow.
+      # GitHub's own schedule can start late, drop runs or go quiet for hours, so every run also starts the
+      # next one, 40 minutes after it began. A scheduled run that comes meanwhile waits in the queue (see
+      # "concurrency") and then takes that place, so there is never more than one round per 40 minutes.
+      # To stop everything: Actions > jobwatcher India > Disable workflow, or a file named PAUSED.
       # Skipped when an outside service (e.g. cron-job.org) starts a run every 40 minutes:
       # set the repository variable USE_EXTERNAL_CRON = true (Settings > Secrets and variables >
       # Actions > Variables). Runs then end right after their check instead of waiting here.
-      - name: Start the next run (fallback while the schedule is not firing)
+      - name: Start the next run
         if: always() && env.PAUSED != '1' && vars.USE_EXTERNAL_CRON != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          last=$(gh run list --repo "$REPO" --workflow watch.yml --event schedule --limit 1 \
-                   --json createdAt --jq '.[0].createdAt // ""')
-          if [ -n "$last" ] && [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt 4500 ]; then
-            echo "GitHub's schedule is running (last scheduled run: $last), so no extra run is needed."
-            exit 0
-          fi
           wait=$(( 2400 - ($(date +%s) - RUN_STARTED) ))
           if [ "$wait" -gt 0 ]; then
             echo "Waiting ${wait}s so runs stay 40 minutes apart."
             sleep "$wait"
           fi
-          queued=$(gh run list --repo "$REPO" --workflow watch.yml --status queued --json databaseId --jq 'length')
-          if [ "$queued" != "0" ]; then
-            echo "A run is already queued; not starting another."
-            exit 0
-          fi
-          gh workflow run watch.yml --repo "$REPO" --ref "$GITHUB_REF_NAME"
-          echo "Started the next run."
+          # One failed call to GitHub must not end the chain of runs: ask again for about five minutes.
+          for try in 1 2 3 4 5 6; do
+            waiting=0
+            for status in queued pending; do   # a run held back by "concurrency" is "pending"
+              n=$(gh run list --repo "$REPO" --workflow watch.yml --status "$status" --json databaseId --jq 'length' || echo 0)
+              waiting=$(( waiting + ${n:-0} ))
+            done
+            if [ "$waiting" -gt 0 ]; then
+              echo "A run is already waiting; not starting another."
+              exit 0
+            fi
+            if gh workflow run watch.yml --repo "$REPO" --ref "$GITHUB_REF_NAME"; then
+              echo "Started the next run."
+              exit 0
+            fi
+            echo "GitHub did not take it (try $try)."
+            sleep 60
+          done
+          echo "::error::Could not start the next run; GitHub's schedule has to."
+          exit 1

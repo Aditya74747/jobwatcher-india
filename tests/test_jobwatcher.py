@@ -1454,7 +1454,7 @@ def test_workflow_file_is_strictly_valid():
     data = yaml.load(workflow.read_text(encoding="utf-8"), Loader=Strict)
     steps = data["jobs"]["check"]["steps"]
     names = [s.get("name") for s in steps]
-    assert "Check the pause switch" in names and "Start the next run (fallback while the schedule is not firing)" in names
+    assert "Check the pause switch" in names and "Start the next run" in names
 
 
 # --- alerts: one notification per job, each with its own link ------------------------------
