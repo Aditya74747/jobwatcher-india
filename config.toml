@@ -37,7 +37,7 @@ own_page = 120
 github_list = 180
 hibob = 60
 cornerstone = 120
-oracle = 40
+oracle = 120       # one refusal rests all 125 of them for an hour (31 December 2026), so ask less often
 
 # An ad that asks for more years than this isn't a job for a graduate. "0-2 years" counts as 0, "2-5 years" as 2.
 [experience]

@@ -33,7 +33,7 @@ In the code the one search is still called "student" (tables, function arguments
 
 - One 403 or 429 and that site is left alone for the run. Never work around a refusal, a bot check or robots.txt: no browser imitation, no proxies, no other addresses.
 - Never contact Workable with guessed names, JOIN's bulk list or Remotive's feed; Glassdoor and Naukri pages not by program.
-- Pauses between requests are in `http.py` (lanes per system) and `config.toml` (`request_gap_seconds`, `check_every_minutes`). Workday refuses quickly; keep it at 180 minutes.
+- Pauses between requests are in `http.py` (lanes per system) and `config.toml` (`request_gap_seconds`, `check_every_minutes`). Workday refuses quickly; keep it at 180 minutes. Oracle answered 429 on 31 December 2026: since then 8 seconds between requests and a check every 120 minutes.
 - An answer without its list is an error, not "0 jobs". Compare with the site's own count before and after adding a company.
 
 ## Sources

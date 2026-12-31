@@ -322,7 +322,7 @@ def set_min_gap(seconds: float) -> None:
 # their requests queue in one lane, and Workday (which answers 429 quickly) gets a longer gap.
 SHARED_LANES = {
     "storage.stapply.ai": ("storage.stapply.ai", 3.0),
-    ".oraclecloud.com": ("oracle", None),
+    ".oraclecloud.com": ("oracle", 8.0),   # answered 429 at the ordinary gap (2026-12-31)
     ".zohorecruit.in": ("zohorecruit", 4.0),
     ".zohorecruit.com": ("zohorecruit", 4.0),
     ".zohorecruit.eu": ("zohorecruit", 4.0),
