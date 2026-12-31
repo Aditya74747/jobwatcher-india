@@ -408,6 +408,9 @@ def off_hours(job: Job) -> str:
 
 def is_old_posting(company: Company, job: Job, now: datetime | None = None) -> bool:
     """True if a capped source itself dates this job weeks back. Unknown dates count as new."""
+    if company.type == "github_list":      # built once or twice a day, dated by the day
+        day = _date(job.board_posted)
+        return not day or not 0 <= ((now or datetime.now(timezone.utc)).date() - day.date()).days <= 2
     if company.type in {"careerkit", "level_index", "ats_index"}:
         # A week is useful for browsing. Only dated, recent listings qualify for alerts.
         current = now or datetime.now(timezone.utc)
@@ -611,7 +614,7 @@ _API_HOSTS = {"greenhouse": "boards-api.greenhouse.io", "lever": "api.lever.co",
               "recruitee": "x.recruitee.com", "workable": "apply.workable.com",
               "arbeitsagentur": "rest.arbeitsagentur.de", "arbeitnow": "www.arbeitnow.com",
               "eures": "europa.eu", **dict.fromkeys(SNAPSHOT_TYPES, "raw.githubusercontent.com"),
-              "ats_index": "storage.stapply.ai"}
+              "ats_index": "storage.stapply.ai", "github_list": "raw.githubusercontent.com"}
 
 
 def company_lane(company: Company) -> tuple[str, float]:
@@ -626,6 +629,8 @@ def check_cost(company: Company, listed: int | None = None) -> int:
     t, o = company.type, company.options
     if t == "ats_index":
         return 2
+    if t == "github_list":
+        return 1
     if t == "nrw":
         return int(o.get("max_pages", 40))
     if t == "html" and o.get("format") == "kromberg":

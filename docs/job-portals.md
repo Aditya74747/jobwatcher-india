@@ -22,3 +22,33 @@ None of the big Indian portals offers a public interface for reading its vacanci
 ## Without a program
 
 Naukri, Foundit, Internshala and the others send job alerts by e-mail. A person can set those up in their own account.
+
+## Lists on GitHub that we read (`github_list`)
+
+Found on 31 December 2026: about 400 repositories from 35 searches on GitHub, 258 of them looked into, chosen by what their files hold and how often they change. "Fit" is the number of jobs that passed place, level, field and years that day, before copies were merged (7,598 in all, about 6,300 different ones).
+
+| Repository | What is in it | Updated | Fit |
+|---|---|---|---:|
+| Paulie-Aditya/india-internships-and-fresher-jobs | employers' sites, Internshala, Unstop; all ask for 0 to 1 year | daily | 2,007 |
+| Insideofcub/job-hunter-agent | Naukri (its LinkedIn and Indeed rows name no town and stay out) | twice a day | 1,302 |
+| harsh7raj/jobwatch | employers' sites | daily | 775 |
+| Shantil-K/job-radar | LinkedIn, Indeed, Naukri, employers' sites | daily | 721 |
+| akshat0011/engineering-internship-india | LinkedIn, employers' sites | daily | 631 |
+| TAKIGOKUL/personal-job-finder-radar | LinkedIn, Foundit, Unstop, Shine (its Telegram rows are skipped) | daily | 396 |
+| mrmeghana/job-watch | Internshala, Shine, Cutshort, Apna, Wellfound | several times a day | 382 |
+| Ayush-Kmr/jobradar-india-site | employers' sites | 30 December, keeps no history | 315 |
+| Aiman-Momin/fresher-jobs-india, pavan512002/beep | Adzuna | daily | 154, 140 |
+| Manjunadh86/fresher-jobs-worker | LinkedIn, Internshala | daily | 133 |
+| stuketindia/India-Internships-and-Fresher-Jobs-2027 | employers' sites, all fields | several times a day, very new | 110 |
+| Samyakjain2052/fresher-jobs-india | mixed, half of it not technical | daily | 86 |
+| frontrunner-jobs/india-fresher-jobs | mixed | every 6 hours | 86 |
+| gopi-354/jobhunt | LinkedIn, Internshala, Shine | daily | 81 |
+| lampzi/New-Grad-Jobs-India | employers' sites | daily | 72 |
+| Tivrin (two lists) | employers' sites; one only finance and consulting | daily | 55, 44 |
+| iam-amd/aishu-public-job-listings | finance in Chennai | daily | 54 |
+| betheonebt1one-blip/india-jobs-portal | TCS and other large companies | daily | 54 |
+
+- These lists belong to private people. One may stop, move or change its form any day: it then stands under "Sites that failed" in the report. Remove it if that lasts.
+- Nobody checks these ads. Some recruiters behind them ask for money: a real employer never does.
+- No list for law was found; law jobs are only a few in the others.
+- Not used: government job lists (other jobs), lists last changed weeks ago (BINGUMALLASUDHEESH, KovvaliPrameela: Naukri), and saved links without a company or title (romyaranjan08: Naukri).

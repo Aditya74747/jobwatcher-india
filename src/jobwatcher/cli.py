@@ -97,7 +97,7 @@ _SETTING_FOR_TYPE = {"careerkit": "careers_url", "level_index": "careers_url", "
                      "workable": "account", "workday": "url", "personio": "account", "recruitee": "account", "breezy": "url",
                      "eightfold": "url", "phenom": "url", "rss": "url", "embedded": "url", "arbeitsagentur": "search", "arbeitnow": "max_pages", "join": "company",
                      "softgarden": "url", "dvinci": "url", "onlyfy": "url", "beesite": "url", "html": "url", "jibe": "url", "eures": "search", "deel": "url",
-                     "infosys": "careers_url", "zoho": "url", "law_jobs": "url", "own_page": "url"}
+                     "infosys": "careers_url", "zoho": "url", "law_jobs": "url", "own_page": "url", "github_list": "repo"}
 
 
 def _resolve(url: str, forced_type: str | None = None) -> tuple[str, dict[str, str], Detected | None]:
@@ -693,7 +693,7 @@ def _open_fields(cfg, store: Store, args: argparse.Namespace, tidy) -> None:
         j = tidy(company, j)
         j = replace(j, years=years, degrees=degrees, location=j.location or cfg.filters.town_in(j.title), topics=fixed.get(company, ""))
         if not cfg.filters.dropped_by(j):    # the words may have changed since the job was saved
-            rows.append((seen, company, j))
+            rows.append((seen, company, replace(j, topics=" ".join(cfg.filters.topics_of(j)))))   # judged once, not once per page
     index = ["# Open jobs in India for graduates and juniors", "", "| Field | Open jobs |", "|---|---:|"]
     for name, topic in cfg.filters.topics.items():
         texts = pages(rows, cfg.filters, "india", most=STUDENT_PAGES, topic=name, read=asked.keys())

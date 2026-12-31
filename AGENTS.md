@@ -47,7 +47,8 @@ In the code the one search is still called "student" (tables, function arguments
 - **Darwinbox and Keka** (446 and 1,167 Indian employers) can't be visited (403, robots.txt). By the owner's decision of 31 December 2026 their jobs are read from the same published files, once a day when a new file is out (`ats_index` with `platform = "darwinbox"` or `"keka"`, `indexes._indian`). Their links are never opened by the program. Years and degrees come from the file, so jobs that ask for more than `max_years` never enter the list. The first read gave 250 fitting jobs of 151 employers.
 - **Nine more systems from the same files** (31 December 2026): Workable, Cornerstone, BambooHR, Rippling, TalentBrew, Avature, JazzHR, Taleo and employers' own career sites. Only rows with the country India are unpacked. The first read gave about 150 fitting jobs. IBM's ads there never say how many years they want, so only its beginner titles count (`indexes._SILENT`). Wellfound (terms) and Manatal (recruiters, no dates) stay out.
 - **Employers of 31 December 2026:** every employer in the files with a fitting job in the wanted towns was compared with the list. About 200 were read once and added, 271 on Workday were added without a visit. Employers already read through Phenom or Eightfold were not added a second time through Workday.
-- **Naukri and other job portals:** [docs/job-portals.md](docs/job-portals.md). Read it before building anything for them.
+- **Naukri and other job portals:** never visited. By the owner's order of 31 December 2026 their jobs come from job lists that other people keep in public GitHub repositories (`github_list`, `github_lists.py`): 20 lists, read every 3 hours. The table and how they were chosen: [docs/job-portals.md](docs/job-portals.md). Read it before you add or change one.
+- `github_list` never opens a job's link. Town, day and years come from the list, or from the words of a Naukri link (`...-pune-0-to-1-years-301226...`). A row without a town or a day stays out, jobs older than 30 days too, and a list with nothing newer than 5 days becomes an error in the report.
 - SuccessFactors lists only a title with the town in front ("Pune Software Developer MH"); `Filters.town_in` reads it.
 
 ## Files
@@ -59,7 +60,7 @@ In the code the one search is still called "student" (tables, function arguments
 | `src/jobwatcher/job_text.py` | The whole text of one job |
 | `src/jobwatcher/config.py` | Loads the config; `Filters` |
 | `src/jobwatcher/watcher.py` | One round: read lists, save, judge, alert |
-| `src/jobwatcher/sources.py`, `indian_sites.py` | One reader per hiring system |
+| `src/jobwatcher/sources.py`, `indian_sites.py`, `github_lists.py` | One reader per hiring system |
 | `src/jobwatcher/notify.py`, `alert_text.py` | Alerts, one ntfy channel per field |
 | `src/jobwatcher/open_page.py` | The pages `OPEN-CS.md`, `OPEN-BCA.md`, `OPEN-LAW.md`, `OPEN-MECHANICAL.md`, `OPEN-BBA.md` and `open-jobs.json` |
 | `.github/workflows/watch.yml` | The run; keeps the database on the `state` branch |

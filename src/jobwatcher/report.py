@@ -179,7 +179,7 @@ INCOMPLETE_SHOWN = 30
 WENT_SHOWN = 25
 # The names of the filters (Filters.dropped_by) in words; the other counts say it themselves.
 WENT = {"include": "not a wanted kind of job", "exclude": "unwanted word", "level": "senior", "avoid": "unwanted field",
-        "field": "none of the four fields", "outside": "not in India", "abroad": "in another town of India"}
+        "field": "none of the five fields", "outside": "not in India", "abroad": "in another town of India"}
 
 
 def _said(counts: Counter) -> str:
@@ -327,7 +327,7 @@ def run_summary(result, companies: int, interval_note: str = "") -> str:
         lines += ["", f"Retired, not checked (no matching student job in 60 days; `jobwatcher prune` removes them): "
                       f"{', '.join(result.retired)}"]
     if getattr(result, "deferred", None):
-        lines += ["", f"Waiting for the next round (each site gets at most 9 minutes per round, and no new check starts after 10½ minutes): {len(result.deferred)} companies"]
+        lines += ["", f"Waiting for the next round (each site gets at most 9 minutes per round, and no new check starts after 28 minutes): {len(result.deferred)} companies"]
     if lanes := getattr(result, "deferred_lanes", {}):
         lines += ["", "| Waiting by site | Boards | Longest since success (min) | No recorded success |",
                   "|---|---:|---:|---:|"]

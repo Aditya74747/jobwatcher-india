@@ -1,6 +1,6 @@
 # jobwatcher India
 
-Looks at the career pages of about 1,900 employers every 40 minutes and collects **full-time jobs in India for graduates and juniors**, sorted into five fields:
+Looks at the career pages of about 1,900 employers every 40 minutes and 20 job lists on GitHub (with jobs of Naukri, LinkedIn, Indeed, Foundit, Internshala and others), and collects **full-time jobs in India for graduates and juniors**, sorted into five fields:
 
 | Field | Page of open jobs (on the `state` branch) | Secret with its ntfy topic |
 |---|---|---|

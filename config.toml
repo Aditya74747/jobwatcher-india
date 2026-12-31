@@ -34,6 +34,7 @@ zoho = 360
 infosys = 60
 law_jobs = 120
 own_page = 120
+github_list = 180
 hibob = 60
 cornerstone = 120
 oracle = 40
@@ -10051,6 +10052,7 @@ link_pattern = "/careers/maqsoftware/jobs/[\\w-]+$"
 
 [[company]]
 name = "Forbes Marshall"
+enabled = false   # its certificate chain is broken, GitHub cannot check it (31 December 2026)
 type = "own_page"
 url = "https://www.forbesmarshall.com/career/current-openings/"
 link_pattern = "/careers/[\\w-]+/$"
@@ -10155,3 +10157,159 @@ type = "ats_index"
 platform = "taleo_enterprise"
 careers_url = "https://github.com/kalil0321/ats-scrapers"
 check_every_minutes = 120
+
+# Lists in public GitHub repositories (github_lists.py; docs/job-portals.md). Their job links are never opened by the program.
+
+[[company]]
+name = "Naukri (list of Insideofcub)"
+type = "github_list"
+repo = "Insideofcub/job-hunter-agent"
+path = "jobs_history.db"
+table = "seen_jobs"
+only = 'naukri\.com'
+careers_url = "https://github.com/Insideofcub/job-hunter-agent"
+
+[[company]]
+name = "Employers and Internshala (list of GullyHire)"
+type = "github_list"
+repo = "Paulie-Aditya/india-internships-and-fresher-jobs"
+path = "README.md"
+section = "Fresher jobs"
+most_years = 1
+careers_url = "https://github.com/Paulie-Aditya/india-internships-and-fresher-jobs"
+
+[[company]]
+name = "LinkedIn, Indeed, Naukri (list of Shantil-K)"
+type = "github_list"
+repo = "Shantil-K/job-radar"
+path = "docs/jobs.json"
+only_india = false
+careers_url = "https://github.com/Shantil-K/job-radar"
+
+[[company]]
+name = "LinkedIn, Foundit, Unstop, Shine (list of TAKIGOKUL)"
+type = "github_list"
+repo = "TAKIGOKUL/personal-job-finder-radar"
+path = "docs/data/jobs.json"
+skip = "telegram|verify"
+careers_url = "https://github.com/TAKIGOKUL/personal-job-finder-radar"
+
+[[company]]
+name = "Internshala, Shine, Cutshort, Apna (list of mrmeghana)"
+type = "github_list"
+repo = "mrmeghana/job-watch"
+path = "data/all.json"
+only_india = false
+careers_url = "https://github.com/mrmeghana/job-watch"
+
+[[company]]
+name = "LinkedIn, Internshala, Talentd (list of Manjunadh86)"
+type = "github_list"
+repo = "Manjunadh86/fresher-jobs-worker"
+path = "data/jobs.sqlite3"
+table = "jobs"
+careers_url = "https://github.com/Manjunadh86/fresher-jobs-worker"
+
+[[company]]
+name = "LinkedIn, Internshala, Google Jobs (list of gopi-354)"
+type = "github_list"
+repo = "gopi-354/jobhunt"
+path = "docs/data/jobs.json"
+only_india = false
+careers_url = "https://github.com/gopi-354/jobhunt"
+
+[[company]]
+name = "Adzuna (list of Aiman-Momin)"
+type = "github_list"
+repo = "Aiman-Momin/fresher-jobs-india"
+path = "docs/jobs.json"
+careers_url = "https://github.com/Aiman-Momin/fresher-jobs-india"
+
+[[company]]
+name = "Adzuna (list of pavan512002)"
+type = "github_list"
+repo = "pavan512002/beep"
+path = "export/jobs.csv"
+careers_url = "https://github.com/pavan512002/beep"
+
+[[company]]
+name = "Finance jobs in Chennai (list of iam-amd)"
+type = "github_list"
+repo = "iam-amd/aishu-public-job-listings"
+path = "listings.json"
+careers_url = "https://github.com/iam-amd/aishu-public-job-listings"
+
+[[company]]
+name = "TCS and the largest listed companies (list of india-jobs-portal)"
+type = "github_list"
+repo = "betheonebt1one-blip/india-jobs-portal"
+path = "docs/data/jobs.csv"
+only_india = false
+careers_url = "https://github.com/betheonebt1one-blip/india-jobs-portal"
+
+[[company]]
+name = "Employers (list of JobRadar India)"
+type = "github_list"
+repo = "Ayush-Kmr/jobradar-india-site"
+path = "data/jobs.json"
+careers_url = "https://github.com/Ayush-Kmr/jobradar-india-site"
+
+[[company]]
+name = "Employers (list of harsh7raj)"
+type = "github_list"
+repo = "harsh7raj/jobwatch"
+path = "docs/jobs.json"
+only_india = false
+careers_url = "https://github.com/harsh7raj/jobwatch"
+
+[[company]]
+name = "HireOrbit (list of Samyakjain2052)"
+type = "github_list"
+repo = "Samyakjain2052/fresher-jobs-india"
+path = "README.md"
+careers_url = "https://github.com/Samyakjain2052/fresher-jobs-india"
+
+[[company]]
+name = "Tivrin freshers"
+type = "github_list"
+repo = "Tivrin/india-fresher-off-campus-jobs-2026"
+path = "README.md"
+only_india = false
+careers_url = "https://github.com/Tivrin/india-fresher-off-campus-jobs-2026"
+
+[[company]]
+name = "Tivrin finance and consulting"
+type = "github_list"
+repo = "Tivrin/finance-ca-consulting-jobs-2026"
+path = "README.md"
+only_india = false
+careers_url = "https://github.com/Tivrin/finance-ca-consulting-jobs-2026"
+
+[[company]]
+name = "InternDoor (list of akshat0011)"
+type = "github_list"
+repo = "akshat0011/engineering-internship-india"
+path = "README.md"
+section = "entry-level"
+careers_url = "https://github.com/akshat0011/engineering-internship-india"
+
+[[company]]
+name = "Frontrunner Jobs"
+type = "github_list"
+repo = "frontrunner-jobs/india-fresher-jobs"
+path = "README.md"
+careers_url = "https://github.com/frontrunner-jobs/india-fresher-jobs"
+
+[[company]]
+name = "Stuket"
+type = "github_list"
+repo = "stuketindia/India-Internships-and-Fresher-Jobs-2027"
+path = "README.md"
+careers_url = "https://github.com/stuketindia/India-Internships-and-Fresher-Jobs-2027"
+
+[[company]]
+name = "Lampzi"
+type = "github_list"
+repo = "lampzi/New-Grad-Jobs-India"
+path = "README.md"
+careers_url = "https://github.com/lampzi/New-Grad-Jobs-India"

@@ -28,7 +28,7 @@ FULLTIME_CONFIG = "fulltime.toml"
 FULLTIME_SUFFIX = " [full-time]"
 SOURCE_TYPES = ("careerkit", "level_index", "ats_index", "public_jobs", "nrw", "greenhouse", "lever", "ashby", "workday", "smartrecruiters", "workable",
                 "personio", "recruitee", "breezy", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "arbeitnow", "germany_index", "tech_index", "join",
-                "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel", "infosys", "zoho", "law_jobs", "own_page",
+                "softgarden", "dvinci", "onlyfy", "beesite", "html", "jibe", "eures", "deel", "infosys", "zoho", "law_jobs", "own_page", "github_list",
                 "successfactors", "bite", "hibob", "cornerstone", "concludis", "umantis", "oracle", "dynatrace", "bsh", "deutschebahn", "markdown", "xmljobs", "hn_hiring", "pagewatch", "remoteboard")
 # Platforms that can search on their side; they get [settings].search_terms unless a company sets "search".
 # SmartRecruiters is left out on purpose: one paged download of the whole board (100 jobs per
@@ -36,8 +36,8 @@ SOURCE_TYPES = ("careerkit", "level_index", "ats_index", "public_jobs", "nrw", "
 SEARCHABLE = ("deutschebahn", "html", "eightfold", "phenom", "rss", "embedded", "arbeitsagentur", "eures")
 # Boards listing many employers: the same title there is usually another employer's job.
 SNAPSHOT_TYPES = {"germany_index", "tech_index", "careerkit", "level_index", "ats_index"}
-MANUAL_LINK_TYPES = SNAPSHOT_TYPES | {"markdown"}
-MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow", "eures", "nrw"} | SNAPSHOT_TYPES
+MANUAL_LINK_TYPES = SNAPSHOT_TYPES | {"markdown", "github_list"}
+MANY_EMPLOYERS = {"arbeitsagentur", "arbeitnow", "eures", "nrw", "github_list"} | SNAPSHOT_TYPES
 
 
 class ConfigError(Exception):
