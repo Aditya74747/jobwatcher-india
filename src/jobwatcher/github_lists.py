@@ -161,6 +161,8 @@ def github_list(c: Company) -> list[Job]:
             continue
         if _NOT_A_JOB_HERE.search(f"{_plain(first('kind'))} {row.get('status') or ''}"):
             continue
+        if str(row.get("closed") or "").lower() not in ("", "false", "0", "no"):       # the day it was closed
+            continue
         title, employer, place = _plain(first("title")), _place(first("employer")), _place(first("place"))
         asked = first("years")
         asked = asked.get("min") if isinstance(asked, dict) else asked

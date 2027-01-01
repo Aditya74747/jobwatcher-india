@@ -29,7 +29,7 @@ beesite = 40
 softgarden = 60
 personio = 40
 smartrecruiters = 40
-successfactors = 90
+successfactors = 120
 zoho = 360
 infosys = 60
 law_jobs = 120
@@ -443,9 +443,11 @@ board = "aptura"
 
 [[company]]
 name = "Arcadis"
-type = "oracle"
-url = "https://ebcs.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
-check_every_minutes = 30
+type = "eightfold"
+url = "https://arcadis.eightfold.ai"
+domain = "arcadis.com"
+location = "India"
+search = [""]
 
 [[company]]
 name = "Arcana Analytics"
@@ -881,8 +883,9 @@ board = "convera"
 
 [[company]]
 name = "Corning"
-type = "phenom"
-url = "https://careers.corning.com/fr/fr"
+type = "successfactors"
+url = "https://corningjobs.corning.com"
+check_every_minutes = 240
 
 [[company]]
 name = "Coupa Software, Inc."
@@ -1942,8 +1945,8 @@ url = "https://careers.marsh.com/global/en"
 
 [[company]]
 name = "Mastercard"
-type = "workday"
-url = "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers"
+type = "phenom"
+url = "https://careers.mastercard.com/us/en"
 
 [[company]]
 name = "MAXIMA"
@@ -3975,8 +3978,11 @@ url = "https://eibd.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX
 
 [[company]]
 name = "Fortive"
-type = "oracle"
-url = "https://ejta.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+type = "eightfold"
+url = "https://fortive.eightfold.ai"
+domain = "fortive.com"
+location = "India"
+search = [""]
 
 [[company]]
 name = "Worley"
@@ -4175,8 +4181,11 @@ url = "https://careers.arrow.com/us/en"
 
 [[company]]
 name = "Ralliant"
-type = "oracle"
-url = "https://ibwujb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx_1001/jobs"
+type = "eightfold"
+url = "https://ralliant.eightfold.ai"
+domain = "ralliant.com"
+location = "India"
+search = [""]
 
 [[company]]
 name = "Computacenter AG & Co. oHG"
@@ -7256,8 +7265,11 @@ url = "https://esab.wd5.myworkdayjobs.com/esabcareers"
 
 [[company]]
 name = "Micron"
-type = "workday"
-url = "https://micron.wd1.myworkdayjobs.com/external"
+type = "eightfold"
+url = "https://micron.eightfold.ai"
+domain = "micron.com"
+location = "India"
+search = [""]
 
 [[company]]
 name = "Magna"
@@ -8784,8 +8796,11 @@ url = "https://mmc.wd1.myworkdayjobs.com/mmc"
 
 [[company]]
 name = "Bristol Myers Squibb"
-type = "workday"
-url = "https://bristolmyerssquibb.wd5.myworkdayjobs.com/bms"
+type = "eightfold"
+url = "https://bms.eightfold.ai"
+domain = "bms.com"
+location = "India"
+search = [""]
 
 [[company]]
 name = "The Toro Company"
@@ -9684,8 +9699,8 @@ url = "https://epiqsystems.wd503.myworkdayjobs.com/epiq_careers"
 
 [[company]]
 name = "Alight"
-type = "workday"
-url = "https://alight.wd504.myworkdayjobs.com/careers"
+type = "phenom"
+url = "https://careers.alight.com/us/en"
 
 [[company]]
 name = "Magnitude Software"
@@ -10313,3 +10328,2560 @@ type = "github_list"
 repo = "lampzi/New-Grad-Jobs-India"
 path = "README.md"
 careers_url = "https://github.com/lampzi/New-Grad-Jobs-India"
+
+[[company]]
+name = "1920 VFX"
+type = "rss"
+url = "https://careers.1920vfx.com/jobs.rss"
+
+[[company]]
+name = "A&O IT Group"
+type = "rss"
+url = "https://careers.aoitgroup.com/jobs.rss"
+
+[[company]]
+name = "ABBYY"
+type = "greenhouse"
+board = "abbyy"
+check_every_minutes = 120
+
+[[company]]
+name = "Abnormal.ai"
+type = "ashby"
+board = "Abnormal.ai"
+
+[[company]]
+name = "Abundant"
+type = "ashby"
+board = "abundant"
+
+[[company]]
+name = "Acceldata"
+type = "lever"
+site = "acceldata"
+
+[[company]]
+name = "Accor (head office)"
+type = "smartrecruiters"
+company = "AccorCorpo"
+country = "in"
+
+[[company]]
+name = "ACG Associated Capsules Pvt Ltd"
+type = "successfactors"
+url = "https://careers.acg-world.com"
+
+[[company]]
+name = "Achievers"
+type = "lever"
+site = "achievers"
+
+[[company]]
+name = "Acron Aviation"
+type = "lever"
+site = "acronaviation"
+
+[[company]]
+name = "Actual Talent"
+type = "rss"
+url = "https://winid.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Advanced Energy"
+type = "successfactors"
+url = "https://jobs.advanced-energy.com"
+check_every_minutes = 240
+
+[[company]]
+name = "ADVANZ PHARMA SERVICES (INDIA)"
+type = "successfactors"
+url = "https://careers.advanzpharma.com"
+
+[[company]]
+name = "AGCO"
+type = "successfactors"
+url = "https://careers.agcocorp.com"
+check_every_minutes = 240
+
+[[company]]
+name = "AH Infotech"
+type = "smartrecruiters"
+company = "AHInfotech"
+country = "in"
+
+[[company]]
+name = "AHL - Saaf AI"
+type = "ashby"
+board = "AHL-SaafAI"
+
+[[company]]
+name = "AI Digital"
+type = "recruitee"
+account = "aidigital"
+
+[[company]]
+name = "Airwallex"
+type = "ashby"
+board = "airwallex"
+
+[[company]]
+name = "Aleph"
+type = "lever"
+site = "aleph"
+
+[[company]]
+name = "alfanar"
+type = "successfactors"
+url = "https://jobs.alfanar.com"
+
+[[company]]
+name = "Allocator One Group"
+type = "join"
+company = "allocator"
+
+[[company]]
+name = "Almabase"
+type = "ashby"
+board = "Almabase"
+
+[[company]]
+name = "AlphaGrep Securities"
+type = "greenhouse"
+board = "alphagrepsecurities"
+check_every_minutes = 120
+
+[[company]]
+name = "Alphanumeric Systems"
+type = "breezy"
+url = "https://alphanumeric-systems.breezy.hr"
+
+[[company]]
+name = "Alstom"
+type = "successfactors"
+url = "https://jobsearch.alstom.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Altir"
+type = "breezy"
+url = "https://altir.breezy.hr"
+
+[[company]]
+name = "Altisource"
+type = "smartrecruiters"
+company = "altisource"
+country = "in"
+
+[[company]]
+name = "AmbaFlex"
+type = "recruitee"
+url = "https://careers.ambaflex.com"
+
+[[company]]
+name = "Amdocs"
+type = "eightfold"
+url = "https://amdocs.eightfold.ai"
+domain = "amdocs.com"
+location = "India"
+
+[[company]]
+name = "American Bureau of Shipping"
+type = "oracle"
+url = "https://hbbq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Ampd Energy"
+type = "lever"
+site = "ampd-energy"
+
+[[company]]
+name = "Amperos"
+type = "ashby"
+board = "amperos"
+
+[[company]]
+name = "dsm-firmenich Animal Nutrition & Health"
+type = "smartrecruiters"
+company = "AnimalNutritionHealthNederlandBV"
+country = "in"
+
+[[company]]
+name = "Anyscale"
+type = "ashby"
+board = "anyscale"
+
+[[company]]
+name = "ApexIT"
+type = "greenhouse"
+board = "apexit"
+check_every_minutes = 120
+
+[[company]]
+name = "APL Logistics"
+type = "oracle"
+url = "https://hcut.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Apotex Inc."
+type = "successfactors"
+url = "https://careers.apotex.com"
+
+[[company]]
+name = "Applause"
+type = "ashby"
+board = "applausejobs"
+
+[[company]]
+name = "Applied Computing"
+type = "rss"
+url = "https://appliedcomputing.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "AQR India"
+type = "greenhouse"
+board = "india"
+check_every_minutes = 120
+
+[[company]]
+name = "Arcfront"
+type = "ashby"
+board = "Arcfront"
+
+[[company]]
+name = "Argus Media"
+type = "rss"
+url = "https://careers.argusmedia.com/jobs.rss"
+
+[[company]]
+name = "ArmorCode Inc."
+type = "greenhouse"
+board = "armorcode"
+check_every_minutes = 120
+
+[[company]]
+name = "Atomic HR"
+type = "rss"
+url = "https://jobs.hireatomic.com/jobs.rss"
+
+[[company]]
+name = "Attain"
+type = "smartrecruiters"
+company = "Attain1"
+country = "in"
+
+[[company]]
+name = "August Energy"
+type = "breezy"
+url = "https://august-energy-apac-pte-ltd.breezy.hr"
+
+[[company]]
+name = "Autoliv Group"
+type = "rss"
+url = "https://career.autoliv.com/jobs.rss"
+
+[[company]]
+name = "Averna"
+type = "smartrecruiters"
+company = "Averna1"
+country = "in"
+
+[[company]]
+name = "Avyka"
+type = "breezy"
+url = "https://inorg-global.breezy.hr"
+
+[[company]]
+name = "Axelera AI"
+type = "ashby"
+board = "axelera"
+
+[[company]]
+name = "BackOffice Associates, LLC"
+type = "successfactors"
+url = "https://careers.syniti.com"
+
+[[company]]
+name = "Barco NV"
+type = "successfactors"
+url = "https://jobs.barco.com"
+
+[[company]]
+name = "Bark"
+type = "rss"
+url = "https://careers.bark.com/jobs.rss"
+
+[[company]]
+name = "Barry Callebaut"
+type = "successfactors"
+url = "https://jobs.barry-callebaut.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Baya Systems"
+type = "greenhouse"
+board = "bayasystems"
+check_every_minutes = 120
+
+[[company]]
+name = "Bazaarvoice"
+type = "lever"
+site = "bazaarvoice"
+
+[[company]]
+name = "BeingUser"
+type = "recruitee"
+url = "https://jobs.beinguser.com"
+
+[[company]]
+name = "Berger Paints"
+type = "oracle"
+url = "https://iabiiz.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Bernhard Schulte Shipmanagement"
+type = "rss"
+url = "https://bsm.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Bernhard Schulte Shipmanagement (cruise)"
+type = "rss"
+url = "https://bsm-bsm-cruise.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Bernhard Schulte Shipmanagement (catering)"
+type = "rss"
+url = "https://bsm-bsm-catering-services.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Best & Less Travel Pty LTd."
+type = "smartrecruiters"
+company = "BestLessTravelPtyLTd"
+country = "in"
+
+[[company]]
+name = "BIOMERIEUX SA"
+type = "successfactors"
+url = "https://site-3ws21a.biomerieux.com"
+
+[[company]]
+name = "Biorasi, LLC"
+type = "greenhouse"
+board = "biorasillc"
+check_every_minutes = 120
+
+[[company]]
+name = "Blackpoint Cyber"
+type = "ashby"
+board = "Blackpoint Cyber"
+
+[[company]]
+name = "Board Match-Up"
+type = "rss"
+url = "https://opportunities.boardmatch-up.com/jobs.rss"
+
+[[company]]
+name = "Bosch Home Comfort"
+type = "smartrecruiters"
+company = "bosch-homecomfort"
+country = "in"
+
+[[company]]
+name = "BPM LLP"
+type = "lever"
+site = "bpmcpa"
+
+[[company]]
+name = "Brainsquare"
+type = "recruitee"
+account = "brainsquare"
+
+[[company]]
+name = "Brembo"
+type = "oracle"
+url = "https://fa-eonj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs"
+
+[[company]]
+name = "Brightstar Lottery"
+type = "successfactors"
+url = "https://careers.brightstarlottery.com"
+
+[[company]]
+name = "British Council"
+type = "successfactors"
+url = "https://britishcouncil.jobs2web.com"
+
+[[company]]
+name = "Build AI"
+type = "ashby"
+board = "build-ai"
+
+[[company]]
+name = "Bunge"
+type = "successfactors"
+url = "https://jobs.bunge.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Burjline Builders"
+type = "rss"
+url = "https://jobs.burjlinebuilders.com/jobs.rss"
+
+[[company]]
+name = "Cadila Pharmaceuticals"
+type = "phenom"
+url = "https://careers.cadilapharma.com/in/en"
+
+[[company]]
+name = "Calderys"
+type = "oracle"
+url = "https://egmk.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs"
+
+[[company]]
+name = "Caldic B.V."
+type = "successfactors"
+url = "https://careers.caldic.com"
+
+[[company]]
+name = "Cambly"
+type = "ashby"
+board = "Cambly"
+
+[[company]]
+name = "Cantor Fitzgerald/BGC"
+type = "oracle"
+url = "https://hdow.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Cardboard, Inc"
+type = "ashby"
+board = "cardboard"
+
+[[company]]
+name = "cargo-partner"
+type = "lever"
+site = "cargo-partner"
+
+[[company]]
+name = "Celigo"
+type = "greenhouse"
+board = "celigo"
+check_every_minutes = 120
+
+[[company]]
+name = "CellMark"
+type = "rss"
+url = "https://career.cellmark.com/jobs.rss"
+
+[[company]]
+name = "Chainalysis"
+type = "ashby"
+board = "chainalysis-careers"
+
+[[company]]
+name = "Chapman Freeborn"
+type = "rss"
+url = "https://chapmanfreeborn.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Charles River Laboratories"
+type = "successfactors"
+url = "https://careers.criver.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Chart Industries"
+type = "successfactors"
+url = "https://jobs.chartindustries.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Cielo"
+type = "smartrecruiters"
+company = "cielo2"
+country = "in"
+
+[[company]]
+name = "Cin7"
+type = "lever"
+site = "cin7"
+
+[[company]]
+name = "Circle Internet"
+type = "phenom"
+url = "https://careers.circle.com/us/en"
+
+[[company]]
+name = "ClanX"
+type = "recruitee"
+url = "https://jobs.clanx.ai"
+
+[[company]]
+name = "ClarityPay"
+type = "ashby"
+board = "claritypay"
+
+[[company]]
+name = "Clear Street"
+type = "greenhouse"
+board = "clearstreet"
+check_every_minutes = 120
+
+[[company]]
+name = "Cleartelligence"
+type = "greenhouse"
+board = "cleartelligence"
+check_every_minutes = 120
+
+[[company]]
+name = "Cleo (India)"
+type = "greenhouse"
+board = "cleoindia"
+check_every_minutes = 120
+
+[[company]]
+name = "CloudSEK"
+type = "greenhouse"
+board = "cloudsek"
+check_every_minutes = 120
+
+[[company]]
+name = "Codebase"
+type = "breezy"
+url = "https://codebase.breezy.hr"
+
+[[company]]
+name = "Cognisys"
+type = "rss"
+url = "https://careers.cognisys.co.uk/jobs.rss"
+
+[[company]]
+name = "Colgate-Palmolive"
+type = "successfactors"
+url = "https://jobs.colgate.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Coloplast A/S"
+type = "successfactors"
+url = "https://careers.coloplast.com"
+
+[[company]]
+name = "Colt Technology Services"
+type = "successfactors"
+url = "https://joblistings.colt.net"
+check_every_minutes = 240
+
+[[company]]
+name = "Columbia Shipmanagement"
+type = "lever"
+site = "csmcy"
+region = "eu"
+
+[[company]]
+name = "Columbus"
+type = "rss"
+url = "https://careers-india.columbusglobal.com/jobs.rss"
+
+[[company]]
+name = "CommScope"
+type = "successfactors"
+url = "https://jobs.commscope.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Commusoft"
+type = "rss"
+url = "https://talent.commusoft.com/jobs.rss"
+
+[[company]]
+name = "Computershare"
+type = "oracle"
+url = "https://fa-evdq-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/jobs"
+
+[[company]]
+name = "Construction Specialties"
+type = "oracle"
+url = "https://efhn.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs"
+
+[[company]]
+name = "Coram AI"
+type = "ashby"
+board = "coram-ai"
+
+[[company]]
+name = "Corbion"
+type = "successfactors"
+url = "https://jobs.corbion.com"
+
+[[company]]
+name = "Corporater"
+type = "rss"
+url = "https://corporater.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Corteva"
+type = "eightfold"
+url = "https://corteva.eightfold.ai"
+domain = "corteva.com"
+location = "India"
+search = [""]
+
+[[company]]
+name = "CRH"
+type = "successfactors"
+url = "https://jobs.crh.com"
+check_every_minutes = 240
+
+[[company]]
+name = "CRIF S.p.A."
+type = "successfactors"
+url = "https://careers.crif.com"
+
+[[company]]
+name = "Crimson Education"
+type = "rss"
+url = "https://jobs.crimsoneducation.org/jobs.rss"
+
+[[company]]
+name = "Crocs, Inc."
+type = "successfactors"
+url = "https://careers-crocsinc.jobs.hr.cloud.sap"
+
+[[company]]
+name = "CScale"
+type = "greenhouse"
+board = "cscale"
+check_every_minutes = 120
+
+[[company]]
+name = "Cuculus"
+type = "personio"
+account = "cuculus-gmbh"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Customized Energy Solutions"
+type = "smartrecruiters"
+company = "CustomizedEnergySolutions"
+country = "in"
+
+[[company]]
+name = "D.B. Group (logistics)"
+type = "oracle"
+url = "https://fa-eozc-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2007/jobs"
+
+[[company]]
+name = "Dalmia Bharat Group"
+type = "oracle"
+url = "https://fa-ekwr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs"
+
+[[company]]
+name = "DataKrew Pvt. Ltd."
+type = "smartrecruiters"
+company = "DataKrewPvtLtd"
+country = "in"
+
+[[company]]
+name = "DB Financial"
+type = "recruitee"
+url = "https://career.dbfinancial.ae"
+
+[[company]]
+name = "Demandbase"
+type = "ashby"
+board = "demandbase"
+
+[[company]]
+name = "DENODO SL"
+type = "successfactors"
+url = "https://jobs.denodo.com"
+
+[[company]]
+name = "Derex Technologies Inc"
+type = "smartrecruiters"
+company = "derextechnologiesinc"
+country = "in"
+
+[[company]]
+name = "Design Bridge and Partners"
+type = "greenhouse"
+board = "designbridge"
+check_every_minutes = 120
+
+[[company]]
+name = "DRAEXLMAIER Group"
+type = "successfactors"
+url = "https://d-career.org"
+
+[[company]]
+name = "DSV"
+type = "successfactors"
+url = "https://jobs.dsv.com"
+
+[[company]]
+name = "e.l.f. Beauty"
+type = "lever"
+site = "elfbeauty"
+
+[[company]]
+name = "Eastman Chemical"
+type = "successfactors"
+url = "https://jobs.eastman.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Easyship"
+type = "greenhouse"
+board = "easyship"
+check_every_minutes = 120
+
+[[company]]
+name = "eClerx"
+type = "oracle"
+url = "https://fa-ewji-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Edelman Financial Engines, LLC"
+type = "greenhouse"
+board = "edelmanfinancialenginesllc"
+check_every_minutes = 120
+
+[[company]]
+name = "ElbeFruit GmbH"
+type = "join"
+company = "elbefruit"
+
+[[company]]
+name = "Embassy Property Developments"
+type = "successfactors"
+url = "https://careers.embassygroup.com"
+
+[[company]]
+name = "Emerald Clinical Trials"
+type = "rss"
+url = "https://careers.emeraldclinical.com/jobs.rss"
+
+[[company]]
+name = "Endress+Hauser InfoServe GmbH+Co. KG"
+type = "successfactors"
+url = "https://careers.endress.com"
+
+[[company]]
+name = "Enterpret"
+type = "greenhouse"
+board = "enterpret"
+check_every_minutes = 120
+
+[[company]]
+name = "Enterprise Bot"
+type = "join"
+company = "enterprisebot"
+
+[[company]]
+name = "Envoy Global, Inc."
+type = "greenhouse"
+board = "envoyglobalinc"
+check_every_minutes = 120
+
+[[company]]
+name = "EQT Group"
+type = "greenhouse"
+board = "eqtpartners"
+check_every_minutes = 120
+
+[[company]]
+name = "Estée Lauder Companies"
+type = "eightfold"
+url = "https://elcompanies.eightfold.ai"
+domain = "elcompanies.com"
+location = "India"
+
+[[company]]
+name = "Etraveli Group"
+type = "rss"
+url = "https://etraveligroup.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Eurasia"
+type = "rss"
+url = "https://careers.eurasiatravelnetwork.com/jobs.rss"
+
+[[company]]
+name = "EVERSANA"
+type = "smartrecruiters"
+company = "eversana1"
+country = "in"
+
+[[company]]
+name = "ExxonMobil"
+type = "successfactors"
+url = "https://jobs.exxonmobil.com"
+check_every_minutes = 240
+
+[[company]]
+name = "FAAC Technologies"
+type = "breezy"
+url = "https://faac-group.breezy.hr"
+
+[[company]]
+name = "FabricAir"
+type = "rss"
+url = "https://career.fabricair.com/jobs.rss"
+
+[[company]]
+name = "Factory"
+type = "ashby"
+board = "factory"
+
+[[company]]
+name = "Fairground"
+type = "ashby"
+board = "Fairground"
+
+[[company]]
+name = "FalconX"
+type = "greenhouse"
+board = "falconx"
+check_every_minutes = 120
+
+[[company]]
+name = "Ferrero International S.A"
+type = "successfactors"
+url = "https://jobs.ferrero.com"
+check_every_minutes = 240
+
+[[company]]
+name = "FinAgra"
+type = "ashby"
+board = "finagra"
+
+[[company]]
+name = "Financial Technology Partners"
+type = "greenhouse"
+board = "financialtechnologypartners"
+check_every_minutes = 120
+
+[[company]]
+name = "Findem"
+type = "lever"
+site = "findem"
+
+[[company]]
+name = "FinStrat Management"
+type = "breezy"
+url = "https://finstrat-management.breezy.hr"
+
+[[company]]
+name = "First Abu Dhabi Bank"
+type = "oracle"
+url = "https://ehjd.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "First Solar"
+type = "oracle"
+url = "https://fa-esbv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx_2001/jobs"
+
+[[company]]
+name = "FlexTrade"
+type = "recruitee"
+url = "https://careers.flextrade.com"
+
+[[company]]
+name = "FormativGroup"
+type = "greenhouse"
+board = "formativgroup"
+check_every_minutes = 120
+
+[[company]]
+name = "Fortis Healthcare"
+type = "oracle"
+url = "https://fa-ermg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Forward Networks"
+type = "greenhouse"
+board = "forwardnetworks"
+check_every_minutes = 120
+
+[[company]]
+name = "Foundever"
+type = "successfactors"
+url = "https://jobs.foundever.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Four Seasons Hotels and Resorts"
+type = "phenom"
+url = "https://careers.fourseasons.com/us/en"
+
+[[company]]
+name = "FourKites"
+type = "greenhouse"
+board = "fourkites"
+check_every_minutes = 120
+
+[[company]]
+name = "Frazier & Deeter"
+type = "greenhouse"
+board = "frazierdeeter"
+check_every_minutes = 120
+
+[[company]]
+name = "Fresh Prints"
+type = "greenhouse"
+board = "freshprints"
+check_every_minutes = 120
+
+[[company]]
+name = "FULL Creative"
+type = "recruitee"
+account = "fullcreative"
+
+[[company]]
+name = "Gain"
+type = "recruitee"
+account = "gain"
+
+[[company]]
+name = "Gainsight"
+type = "ashby"
+board = "gainsight"
+
+[[company]]
+name = "Garrett Advancing Motion"
+type = "oracle"
+url = "https://ehth.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/jobs"
+
+[[company]]
+name = "GCI Health"
+type = "greenhouse"
+board = "gcihealth"
+check_every_minutes = 120
+
+[[company]]
+name = "GEDU"
+type = "oracle"
+url = "https://geduglobal-iabmbn.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Genea"
+type = "greenhouse"
+board = "genea"
+check_every_minutes = 120
+
+[[company]]
+name = "Gera Developments Private Limited"
+type = "successfactors"
+url = "https://careers.gera.in"
+
+[[company]]
+name = "Get Well Network"
+type = "greenhouse"
+board = "getwellnetwork"
+check_every_minutes = 120
+
+[[company]]
+name = "Ghobash Group"
+type = "smartrecruiters"
+company = "ghobashgroup"
+country = "in"
+
+[[company]]
+name = "Giesecke + Devrient GmbH"
+type = "successfactors"
+url = "https://careers.gi-de.com"
+
+[[company]]
+name = "Giga"
+type = "ashby"
+board = "GigaML"
+
+[[company]]
+name = "GKN Aerospace"
+type = "successfactors"
+url = "https://careers.gknaerospace.com"
+
+[[company]]
+name = "Glanbia PLC"
+type = "successfactors"
+url = "https://careers.glanbia.com"
+
+[[company]]
+name = "Global Development Incubator"
+type = "smartrecruiters"
+company = "GlobalDevelopmentIncubator"
+country = "in"
+
+[[company]]
+name = "Global Industrial"
+type = "successfactors"
+url = "https://careers.globalindustrial.com"
+
+[[company]]
+name = "Gold Standard"
+type = "rss"
+url = "https://career.goldstandard.org/jobs.rss"
+
+[[company]]
+name = "Grantek Systems Integration"
+type = "smartrecruiters"
+company = "GrantekSystemsIntegration"
+country = "in"
+
+[[company]]
+name = "Grassi India"
+type = "greenhouse"
+board = "grassi-indiacareers"
+check_every_minutes = 120
+
+[[company]]
+name = "Greenlight Financial Technology"
+type = "lever"
+site = "greenlight"
+
+[[company]]
+name = "GreenWave Radios"
+type = "greenhouse"
+board = "greenwaveradios"
+check_every_minutes = 120
+
+[[company]]
+name = "GRIFOLS, S.A."
+type = "successfactors"
+url = "https://jobsearch.grifols.com"
+
+[[company]]
+name = "Gushwork"
+type = "lever"
+site = "gushwork"
+
+[[company]]
+name = "GXO Logistics"
+type = "successfactors"
+url = "https://jobs.gxo.com"
+
+[[company]]
+name = "H1"
+type = "lever"
+site = "h1"
+
+[[company]]
+name = "HackerOne"
+type = "ashby"
+board = "hackerone"
+
+[[company]]
+name = "Halliburton"
+type = "successfactors"
+url = "https://jobs.halliburton.com"
+check_every_minutes = 240
+
+[[company]]
+name = "HAMMOQ"
+type = "smartrecruiters"
+company = "HAMMOQ"
+country = "in"
+
+[[company]]
+name = "Harrison.ai"
+type = "ashby"
+board = "Harrison.ai"
+
+[[company]]
+name = "HEALTH BLOOM"
+type = "join"
+company = "thehealthbloomin"
+
+[[company]]
+name = "HelloKindred"
+type = "smartrecruiters"
+company = "hellokindred"
+country = "in"
+
+[[company]]
+name = "Hercules"
+type = "ashby"
+board = "hercules"
+
+[[company]]
+name = "Hinduja Global Solutions Ltd"
+type = "successfactors"
+url = "https://careers.joinhgs.com"
+
+[[company]]
+name = "Hinge Health"
+type = "ashby"
+board = "hinge-health"
+
+[[company]]
+name = "Hoya"
+type = "oracle"
+url = "https://fa-esta-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs"
+
+[[company]]
+name = "HSP Group"
+type = "greenhouse"
+board = "hspgroup"
+check_every_minutes = 120
+
+[[company]]
+name = "Hupo"
+type = "rss"
+url = "https://careers.hupo.co/jobs.rss"
+
+[[company]]
+name = "IDEMIA"
+type = "successfactors"
+url = "https://careers.idemia.com"
+
+[[company]]
+name = "IIX Global"
+type = "breezy"
+url = "https://iix-global.breezy.hr"
+
+[[company]]
+name = "IKS Health"
+type = "oracle"
+url = "https://eiyi.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx_3001/jobs"
+
+[[company]]
+name = "In All Media Inc"
+type = "breezy"
+url = "https://inallmedia-llc.breezy.hr"
+
+[[company]]
+name = "Infasta"
+type = "smartrecruiters"
+company = "Infasta"
+country = "in"
+
+[[company]]
+name = "Inflection.io"
+type = "ashby"
+board = "inflectionio"
+
+[[company]]
+name = "Infopro Learning"
+type = "recruitee"
+account = "infoprolearning"
+
+[[company]]
+name = "Infoway Group"
+type = "smartrecruiters"
+company = "InfowayGroup"
+country = "in"
+
+[[company]]
+name = "Insidea"
+type = "smartrecruiters"
+company = "Insidea1"
+country = "in"
+
+[[company]]
+name = "InstaTalent Recruit LLP"
+type = "smartrecruiters"
+company = "InstaTalentRecruitLLP1"
+country = "in"
+
+[[company]]
+name = "International SOS Pte Ltd"
+type = "successfactors"
+url = "https://careers.internationalsos.com"
+
+[[company]]
+name = "Intertek Global"
+type = "oracle"
+url = "https://hcog.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/jobs"
+
+[[company]]
+name = "ISS International SpA"
+type = "rss"
+url = "https://issinternational.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "ISS World Services A/S"
+type = "successfactors"
+url = "https://jobs.issworld.com"
+
+[[company]]
+name = "Iterative Health"
+type = "greenhouse"
+board = "iterativehealth"
+check_every_minutes = 120
+
+[[company]]
+name = "ITP Media Group"
+type = "rss"
+url = "https://itpmediagroup.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "J.S. Held LLC"
+type = "smartrecruiters"
+company = "jsheldllc"
+country = "in"
+
+[[company]]
+name = "Jay Analytix"
+type = "breezy"
+url = "https://jay-analytix.breezy.hr"
+
+[[company]]
+name = "JCB India Limited"
+type = "successfactors"
+url = "https://career-in.jcb.com"
+
+[[company]]
+name = "Jeeves"
+type = "lever"
+site = "tryjeeves"
+
+[[company]]
+name = "Jellyfish"
+type = "ashby"
+board = "jellyfishcareers"
+
+[[company]]
+name = "Jitterbit"
+type = "smartrecruiters"
+company = "Jitterbit"
+country = "in"
+
+[[company]]
+name = "John Deere"
+type = "successfactors"
+url = "https://jobs.deere.com"
+check_every_minutes = 240
+
+[[company]]
+name = "John Snow Labs"
+type = "smartrecruiters"
+company = "johnsnowlabs"
+country = "in"
+
+[[company]]
+name = "Josys"
+type = "ashby"
+board = "josys"
+
+[[company]]
+name = "Jungheinrich AG"
+type = "successfactors"
+url = "https://careers.jungheinrich.com"
+
+[[company]]
+name = "Kalmar"
+type = "successfactors"
+url = "https://jobs.kalmarglobal.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Kenko AI"
+type = "lever"
+site = "kenko"
+
+[[company]]
+name = "Kerv"
+type = "greenhouse"
+board = "kerv"
+check_every_minutes = 120
+
+[[company]]
+name = "Kingfish Group"
+type = "lever"
+site = "KingfishGroup"
+
+[[company]]
+name = "Knauf Ceiling Solutions"
+type = "rss"
+url = "https://careers.knaufceilingsolutions.com/jobs.rss"
+
+[[company]]
+name = "Knauf Asia Pacific"
+type = "rss"
+url = "https://careers.knaufapac.com/jobs.rss"
+
+[[company]]
+name = "Kulfi Collective"
+type = "greenhouse"
+board = "kulficollective"
+check_every_minutes = 120
+
+[[company]]
+name = "Kuoni Tumlare"
+type = "recruitee"
+url = "https://careers.kuonitumlare.com"
+
+[[company]]
+name = "Kwalee"
+type = "lever"
+site = "kwalee"
+region = "eu"
+
+[[company]]
+name = "Labelbox"
+type = "greenhouse"
+board = "labelbox"
+check_every_minutes = 120
+
+[[company]]
+name = "Leggett & Platt Incorporated"
+type = "successfactors"
+url = "https://careers.leggett.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Lenskart"
+type = "recruitee"
+account = "lenskartcareers"
+
+[[company]]
+name = "Lever Foundation"
+type = "breezy"
+url = "https://lever-foundation.breezy.hr"
+
+[[company]]
+name = "LG Ad Solutions"
+type = "ashby"
+board = "lgads"
+
+[[company]]
+name = "Lindström Oy"
+type = "successfactors"
+url = "https://careers.lindstromgroup.com"
+
+[[company]]
+name = "Lionbridge"
+type = "lever"
+site = "lionbridge"
+region = "eu"
+
+[[company]]
+name = "Liquidity Services"
+type = "oracle"
+url = "https://ebwi.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/careers-liquidityservices/jobs"
+
+[[company]]
+name = "LiteLLM"
+type = "ashby"
+board = "litellm"
+
+[[company]]
+name = "Lloyd's List Intelligence"
+type = "rss"
+url = "https://careers.lloydslistintelligence.com/jobs.rss"
+
+[[company]]
+name = "Lloyd's Register"
+type = "successfactors"
+url = "https://jobs.lr.org"
+check_every_minutes = 240
+
+[[company]]
+name = "Lokal"
+type = "smartrecruiters"
+company = "Lokal"
+country = "in"
+
+[[company]]
+name = "Loopio Inc."
+type = "ashby"
+board = "loopio"
+
+[[company]]
+name = "Loram"
+type = "smartrecruiters"
+company = "Loram1"
+country = "in"
+
+[[company]]
+name = "LSC Lifesciences Consultants"
+type = "rss"
+url = "https://careers.consultingls.com/jobs.rss"
+
+[[company]]
+name = "LTG"
+type = "breezy"
+url = "https://ltg.breezy.hr"
+
+[[company]]
+name = "Lubrizol Corporation"
+type = "successfactors"
+url = "https://jobs.lubrizol.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Lumilens"
+type = "ashby"
+board = "lumilens"
+
+[[company]]
+name = "Lux Decor Collection"
+type = "breezy"
+url = "https://luxdecorcollection.breezy.hr"
+
+[[company]]
+name = "LyondellBasell"
+type = "successfactors"
+url = "https://careers.lyondellbasell.com"
+
+[[company]]
+name = "Lyric"
+type = "ashby"
+board = "lyric"
+
+[[company]]
+name = "M3USA"
+type = "smartrecruiters"
+company = "m3usa"
+country = "in"
+
+[[company]]
+name = "Madhive"
+type = "ashby"
+board = "madhive"
+
+[[company]]
+name = "Manifest Health"
+type = "breezy"
+url = "https://atlasprimary.breezy.hr"
+
+[[company]]
+name = "Mapletree Investments Pte Ltd"
+type = "successfactors"
+url = "https://careers.mapletree.com.sg"
+
+[[company]]
+name = "Marcus Evans"
+type = "recruitee"
+url = "https://recruitee.marcusevanscareers.com"
+
+[[company]]
+name = "Marelli Group"
+type = "successfactors"
+url = "https://jobs.marelli.com"
+
+[[company]]
+name = "Masabi"
+type = "ashby"
+board = "masabi"
+
+[[company]]
+name = "Masters India Private Limited"
+type = "smartrecruiters"
+company = "MastersIndiaPrivateLimited"
+country = "in"
+
+[[company]]
+name = "Mativ Holdings, Inc."
+type = "successfactors"
+url = "https://careers.mativ.com"
+
+[[company]]
+name = "Max Life Insurance Company Limited"
+type = "successfactors"
+url = "https://careers.maxlifeinsurance.com"
+
+[[company]]
+name = "Maxima Consulting"
+type = "ashby"
+board = "maxima-consulting"
+
+[[company]]
+name = "MBH Architects"
+type = "ashby"
+board = "mbh-architects"
+
+[[company]]
+name = "McCain Foods"
+type = "phenom"
+url = "https://careers.mccain.com/us/en"
+
+[[company]]
+name = "Medfar"
+type = "smartrecruiters"
+company = "Medfar"
+country = "in"
+
+[[company]]
+name = "Mediboost"
+type = "breezy"
+url = "https://mediboost.breezy.hr"
+
+[[company]]
+name = "Medix Biochemica"
+type = "rss"
+url = "https://career.medixbiochemica.com/jobs.rss"
+
+[[company]]
+name = "Medusind"
+type = "oracle"
+url = "https://medusind-ibzajb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/MedusindCareers/jobs"
+
+[[company]]
+name = "Meltplan"
+type = "greenhouse"
+board = "meltplan"
+check_every_minutes = 120
+
+[[company]]
+name = "Meltzer Hellrung LLC"
+type = "breezy"
+url = "https://meltzer-hellrung-llc.breezy.hr"
+
+[[company]]
+name = "Merkle Science"
+type = "lever"
+site = "merklescience"
+
+[[company]]
+name = "Metropolis"
+type = "greenhouse"
+board = "metropolis"
+check_every_minutes = 120
+
+[[company]]
+name = "MGID"
+type = "recruitee"
+url = "https://careers.mgid.com"
+
+[[company]]
+name = "Mitsogo Inc"
+type = "greenhouse"
+board = "mitsogoinc"
+check_every_minutes = 120
+
+[[company]]
+name = "Modulr"
+type = "greenhouse"
+board = "modulrfinance"
+check_every_minutes = 120
+
+[[company]]
+name = "Monster Energy APAC"
+type = "greenhouse"
+board = "monsterenergyapac"
+check_every_minutes = 120
+
+[[company]]
+name = "Moonfrog Labs"
+type = "rss"
+url = "https://moonfroglabsbystillfront.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Moove"
+type = "rss"
+url = "https://careers.moove.io/jobs.rss"
+
+[[company]]
+name = "Murata America"
+type = "successfactors"
+url = "https://jobs.murata.com"
+
+[[company]]
+name = "Mythic"
+type = "lever"
+site = "mythic-ai.com"
+
+[[company]]
+name = "Nayara"
+type = "oracle"
+url = "https://fa-escq-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx_1001/jobs"
+
+[[company]]
+name = "Netpoleon"
+type = "breezy"
+url = "https://netpoleon-nssg.breezy.hr"
+
+[[company]]
+name = "Nexteer Automotive Corporation"
+type = "successfactors"
+url = "https://jobs.nexteer.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Nexus Cognitive Technologies"
+type = "ashby"
+board = "nexus-cognitive"
+
+[[company]]
+name = "Nord Anglia Education Ltd"
+type = "successfactors"
+url = "https://careers.nordanglia.com"
+
+[[company]]
+name = "NTT DATA, Inc."
+type = "successfactors"
+url = "https://careers-inc.nttdata.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Numerix"
+type = "greenhouse"
+board = "numerix"
+check_every_minutes = 120
+
+[[company]]
+name = "Nuvoton Technology Corporation"
+type = "successfactors"
+url = "https://jobs.nuvoton.com"
+
+[[company]]
+name = "o2h Group"
+type = "recruitee"
+account = "o2h"
+
+[[company]]
+name = "Ocrolus"
+type = "ashby"
+board = "ocrolus"
+
+[[company]]
+name = "OMRON Corporation"
+type = "successfactors"
+url = "https://careers.omron.com"
+
+[[company]]
+name = "One Retail Group"
+type = "rss"
+url = "https://careers.oneretailgroup.com/jobs.rss"
+
+[[company]]
+name = "OnePay"
+type = "ashby"
+board = "oneapp"
+
+[[company]]
+name = "Onity"
+type = "oracle"
+url = "https://ebhz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Onity/jobs"
+
+[[company]]
+name = "onsemi"
+type = "oracle"
+url = "https://hctz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs"
+
+[[company]]
+name = "Ontic"
+type = "ashby"
+board = "Ontic"
+
+[[company]]
+name = "Ontologize"
+type = "ashby"
+board = "ontologize"
+
+[[company]]
+name = "Openprovider"
+type = "personio"
+account = "openprovider"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Orbia"
+type = "rss"
+url = "https://careers.orbia.com/jobs.rss"
+
+[[company]]
+name = "Wavin (Orbia)"
+type = "rss"
+url = "https://careers.wavin.com/jobs.rss"
+
+[[company]]
+name = "Organon"
+type = "phenom"
+url = "https://jobs.organon.com/us/en"
+
+[[company]]
+name = "Oriole Networks"
+type = "rss"
+url = "https://careers.oriolenetworks.com/jobs.rss"
+
+[[company]]
+name = "Orion (Oracle site)"
+type = "oracle"
+url = "https://fa-esaq-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/OrionCareers/jobs"
+
+[[company]]
+name = "Outpost VFX"
+type = "smartrecruiters"
+company = "OutpostVFX"
+country = "in"
+
+[[company]]
+name = "Outreach"
+type = "lever"
+site = "outreach"
+
+[[company]]
+name = "PACCAR"
+type = "successfactors"
+url = "https://jobs.paccar.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Pantheon Ventures"
+type = "greenhouse"
+board = "pantheonpublic"
+check_every_minutes = 120
+
+[[company]]
+name = "Parallel (AI)"
+type = "recruitee"
+account = "parallel"
+
+[[company]]
+name = "Paralucent"
+type = "recruitee"
+url = "https://careers.paralucent.com"
+
+[[company]]
+name = "Parspec"
+type = "ashby"
+board = "parspec"
+
+[[company]]
+name = "PartsBase Inc."
+type = "ashby"
+board = "partsbase"
+
+[[company]]
+name = "Pattern"
+type = "lever"
+site = "pattern"
+
+[[company]]
+name = "Paytm Payments Services"
+type = "lever"
+site = "paytmpayments"
+
+[[company]]
+name = "Pentland Brands"
+type = "rss"
+url = "https://careers.pentland.com/jobs.rss"
+
+[[company]]
+name = "PeopleGrove"
+type = "lever"
+site = "peoplegrove"
+
+[[company]]
+name = "Percona"
+type = "ashby"
+board = "percona"
+
+[[company]]
+name = "Petsfolio"
+type = "smartrecruiters"
+company = "Petsfolio2"
+country = "in"
+
+[[company]]
+name = "Phizenix"
+type = "greenhouse"
+board = "phizenix"
+check_every_minutes = 120
+
+[[company]]
+name = "Pitch Black Creative"
+type = "smartrecruiters"
+company = "PitchBlackCreative"
+country = "in"
+
+[[company]]
+name = "Pitch Black Creative Canada Inc."
+type = "successfactors"
+url = "https://careers.pitchblackcompany.com"
+
+[[company]]
+name = "Playpower Labs"
+type = "ashby"
+board = "playpowerlabs"
+
+[[company]]
+name = "Plotline"
+type = "ashby"
+board = "plotlineso"
+
+[[company]]
+name = "Poshmark"
+type = "ashby"
+board = "poshmark"
+
+[[company]]
+name = "Pramaana Labs"
+type = "ashby"
+board = "pramaana-labs"
+
+[[company]]
+name = "Praxis Precision Medicines, Inc."
+type = "greenhouse"
+board = "praxisprecisionmedicines"
+check_every_minutes = 120
+
+[[company]]
+name = "Precision AQ"
+type = "greenhouse"
+board = "precisionaq"
+check_every_minutes = 120
+
+[[company]]
+name = "Precision for Medicine"
+type = "greenhouse"
+board = "pfm"
+check_every_minutes = 120
+
+[[company]]
+name = "Preferred by Nature"
+type = "rss"
+url = "https://career.preferredbynature.org/jobs.rss"
+
+[[company]]
+name = "Progyny Global"
+type = "join"
+company = "apryl"
+
+[[company]]
+name = "Prometteur Solutions Pvt. Ltd."
+type = "smartrecruiters"
+company = "PrometteurSolutionsPvtLtd"
+country = "in"
+
+[[company]]
+name = "Prophecy"
+type = "greenhouse"
+board = "prophecysimpledatalabs"
+check_every_minutes = 120
+
+[[company]]
+name = "Puig S.L."
+type = "successfactors"
+url = "https://jobs.puig.com"
+
+[[company]]
+name = "Pulse iD"
+type = "breezy"
+url = "https://pulse-id.breezy.hr"
+
+[[company]]
+name = "quadric"
+type = "ashby"
+board = "quadric"
+
+[[company]]
+name = "Qualifyze GmbH"
+type = "recruitee"
+account = "qualifyzegmbh"
+
+[[company]]
+name = "Qureos"
+type = "rss"
+url = "https://jobs.qureos.com/jobs.rss"
+
+[[company]]
+name = "RE/MAX"
+type = "ashby"
+board = "realremaxgroup"
+
+[[company]]
+name = "realfast.ai"
+type = "ashby"
+board = "realfast"
+
+[[company]]
+name = "REDICA Systems"
+type = "smartrecruiters"
+company = "redicasystems"
+country = "in"
+
+[[company]]
+name = "Redpin"
+type = "greenhouse"
+board = "currenciesdirect"
+check_every_minutes = 120
+
+[[company]]
+name = "Reo.Dev"
+type = "ashby"
+board = "reo-dev"
+
+[[company]]
+name = "ReOrbit"
+type = "rss"
+url = "https://careers.reorbit.space/jobs.rss"
+
+[[company]]
+name = "Revamp Engineering"
+type = "breezy"
+url = "https://revamp-engineering-inc.breezy.hr"
+
+[[company]]
+name = "Rhythms"
+type = "ashby"
+board = "Rhythms"
+
+[[company]]
+name = "RMgX Technologies LLP"
+type = "smartrecruiters"
+company = "RMgXTechnologiesLLP"
+country = "in"
+
+[[company]]
+name = "Rodeo FX"
+type = "smartrecruiters"
+company = "rodeofx"
+country = "in"
+
+[[company]]
+name = "Rojo Integrations"
+type = "ashby"
+board = "rojointegrations"
+
+[[company]]
+name = "Ruvixx"
+type = "breezy"
+url = "https://ruvixx.breezy.hr"
+
+[[company]]
+name = "SAIGroup"
+type = "greenhouse"
+board = "saigroup"
+check_every_minutes = 120
+
+[[company]]
+name = "Saks Global"
+type = "phenom"
+url = "https://careers.exemplarluxurygroup.com/us/en"
+
+[[company]]
+name = "Salary Finance"
+type = "greenhouse"
+board = "salaryfinance"
+check_every_minutes = 120
+
+[[company]]
+name = "Samsonite"
+type = "oracle"
+url = "https://ekkf.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx/jobs"
+
+[[company]]
+name = "SBI Card"
+type = "oracle"
+url = "https://edox.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/jobs"
+
+[[company]]
+name = "Schrödinger"
+type = "greenhouse"
+board = "schrdinger"
+check_every_minutes = 120
+
+[[company]]
+name = "SCOR"
+type = "oracle"
+url = "https://fa-errt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/jobs"
+
+[[company]]
+name = "Seven Retail"
+type = "breezy"
+url = "https://seven-retail.breezy.hr"
+
+[[company]]
+name = "SigNoz"
+type = "ashby"
+board = "SigNoz"
+
+[[company]]
+name = "Sinch"
+type = "oracle"
+url = "https://iaings.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/SinchCareer/jobs"
+
+[[company]]
+name = "Skechers"
+type = "phenom"
+url = "https://careers.skechers.com/us/en"
+
+[[company]]
+name = "SkyBlue Media"
+type = "rss"
+url = "https://careers.skybluegroup.com/jobs.rss"
+
+[[company]]
+name = "SkyCell AG"
+type = "recruitee"
+account = "skycellag"
+
+[[company]]
+name = "SkySpecs"
+type = "breezy"
+url = "https://skyspecs.breezy.hr"
+
+[[company]]
+name = "Skyworks"
+type = "successfactors"
+url = "https://careers.skyworksinc.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Smarsh"
+type = "lever"
+site = "smarsh"
+
+[[company]]
+name = "Softtek"
+type = "eightfold"
+url = "https://softtek.eightfold.ai"
+domain = "softtek.com"
+location = "India"
+
+[[company]]
+name = "Soho House & Co."
+type = "greenhouse"
+board = "sohohouseco"
+check_every_minutes = 120
+
+[[company]]
+name = "Solstice Advanced Materials"
+type = "oracle"
+url = "https://ibzdjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/SolsticeAdvancedMaterials/jobs"
+
+[[company]]
+name = "Solvd"
+type = "ashby"
+board = "Solvd"
+
+[[company]]
+name = "SONEPAR"
+type = "successfactors"
+url = "https://career.sonepar.com"
+
+[[company]]
+name = "South Star Software Private Limited"
+type = "greenhouse"
+board = "southstarcareers"
+check_every_minutes = 120
+
+[[company]]
+name = "Spector.ai"
+type = "ashby"
+board = "spector-ai"
+
+[[company]]
+name = "Spotter"
+type = "rss"
+url = "https://careers.spotter.ai/jobs.rss"
+
+[[company]]
+name = "Stake"
+type = "breezy"
+url = "https://stake.breezy.hr"
+
+[[company]]
+name = "Stark Future"
+type = "rss"
+url = "https://careers.starkfuture.com/jobs.rss"
+
+[[company]]
+name = "StarRez"
+type = "greenhouse"
+board = "starrez"
+check_every_minutes = 120
+
+[[company]]
+name = "Statisfy"
+type = "ashby"
+board = "statisfy"
+
+[[company]]
+name = "Stolt-Nielsen"
+type = "oracle"
+url = "https://eclo.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Strata Information Group"
+type = "greenhouse"
+board = "stratainformationgroup"
+check_every_minutes = 120
+
+[[company]]
+name = "Straumann Group"
+type = "phenom"
+url = "https://careers.straumann.com/global/en"
+
+[[company]]
+name = "Suntory Global Spirits"
+type = "successfactors"
+url = "https://careers.suntoryglobalspirits.com"
+
+[[company]]
+name = "Sycamore"
+type = "ashby"
+board = "sycamore"
+
+[[company]]
+name = "Symmetry AI"
+type = "ashby"
+board = "Symmetry"
+
+[[company]]
+name = "SyncVR Medical B.V. / GmbH / ApS / Ltd."
+type = "join"
+company = "syncvr"
+
+[[company]]
+name = "Syner-G"
+type = "greenhouse"
+board = "synerg"
+check_every_minutes = 120
+
+[[company]]
+name = "Synthesized"
+type = "rss"
+url = "https://synthesized.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Tala"
+type = "lever"
+site = "tala"
+
+[[company]]
+name = "Tata Play"
+type = "oracle"
+url = "https://hcoe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs"
+
+[[company]]
+name = "Tate & Lyle"
+type = "phenom"
+url = "https://careers.tateandlyle.com/global/en"
+
+[[company]]
+name = "TechGrove by Banyan Software"
+type = "greenhouse"
+board = "techgrovebybanyansoftware"
+check_every_minutes = 120
+
+[[company]]
+name = "Techtorch"
+type = "ashby"
+board = "techtorch"
+
+[[company]]
+name = "TechVedika"
+type = "smartrecruiters"
+company = "techvedika"
+country = "in"
+
+[[company]]
+name = "Teikametrics"
+type = "greenhouse"
+board = "teikametrics"
+check_every_minutes = 120
+
+[[company]]
+name = "Tejas Networks"
+type = "oracle"
+url = "https://iablcp.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/TejasNetworks/jobs"
+
+[[company]]
+name = "TEOCO"
+type = "rss"
+url = "https://teoco.na.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "Terac"
+type = "ashby"
+board = "terac"
+
+[[company]]
+name = "Termgrid"
+type = "lever"
+site = "termgrid"
+
+[[company]]
+name = "Tessera Labs"
+type = "ashby"
+board = "tessera-labs"
+
+[[company]]
+name = "TestYantra Software Solutions"
+type = "breezy"
+url = "https://test-yantra-eu-2.breezy.hr"
+
+[[company]]
+name = "Tetra Pak"
+type = "successfactors"
+url = "https://jobs.tetrapak.com"
+check_every_minutes = 240
+
+[[company]]
+name = "University of Cambridge"
+type = "successfactors"
+url = "https://careers.oup.com"
+
+[[company]]
+name = "The Edrington Group"
+type = "successfactors"
+url = "https://careers.edrington.com"
+
+[[company]]
+name = "THE EXECUTIVE CENTRE LIMITED"
+type = "successfactors"
+url = "https://careers.executivecentre.com"
+
+[[company]]
+name = "Indian Hotels Company (Taj)"
+type = "successfactors"
+url = "https://careers.ihcltata.com"
+
+[[company]]
+name = "The MISSION Group"
+type = "rss"
+url = "https://themissiongroup.teamtailor.com/jobs.rss"
+
+[[company]]
+name = "the force"
+type = "personio"
+account = "the-force"
+domain = "jobs.personio.com"
+
+[[company]]
+name = "Third Bridge"
+type = "greenhouse"
+board = "thirdbridge"
+check_every_minutes = 120
+
+[[company]]
+name = "TM Forum"
+type = "rss"
+url = "https://careers.tmforum.org/jobs.rss"
+
+[[company]]
+name = "Together Light"
+type = "rss"
+url = "https://careers.togetherlight.com/jobs.rss"
+
+[[company]]
+name = "Toku Ltd"
+type = "recruitee"
+url = "https://careers.toku.co"
+
+[[company]]
+name = "TSS Consultancy Pvt. Ltd."
+type = "smartrecruiters"
+company = "tssconsultancypvtltd"
+country = "in"
+
+[[company]]
+name = "Twin Health"
+type = "greenhouse"
+board = "twinhealth"
+check_every_minutes = 120
+
+[[company]]
+name = "UBQ Group"
+type = "recruitee"
+url = "https://careers.ubq.io"
+
+[[company]]
+name = "Unispace"
+type = "greenhouse"
+board = "unispace"
+check_every_minutes = 120
+
+[[company]]
+name = "Univers (Envision)"
+type = "breezy"
+url = "https://univers.breezy.hr"
+
+[[company]]
+name = "Universal Sompo General Insurance"
+type = "oracle"
+url = "https://usgi-iacoiz.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx_1/jobs"
+
+[[company]]
+name = "VALD"
+type = "breezy"
+url = "https://vald.breezy.hr"
+
+[[company]]
+name = "ValGenesis"
+type = "lever"
+site = "valgenesis"
+
+[[company]]
+name = "Varun Beverages Limited (VBL)"
+type = "oracle"
+url = "https://rjcorphcm-iacbiz.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Verto"
+type = "ashby"
+board = "verto"
+
+[[company]]
+name = "VINCI Energies Oil & Gas"
+type = "rss"
+url = "https://careers.ve-oil-and-gas.com/jobs.rss"
+
+[[company]]
+name = "VROUTES"
+type = "smartrecruiters"
+company = "Vroutes"
+country = "in"
+
+[[company]]
+name = "Wayground (formerly Quizizz)"
+type = "lever"
+site = "Wayground"
+
+[[company]]
+name = "We.PLM"
+type = "rss"
+url = "https://careers.theweplm.com/jobs.rss"
+
+[[company]]
+name = "Weave"
+type = "ashby"
+board = "weave"
+
+[[company]]
+name = "Wego"
+type = "rss"
+url = "https://careers.wego.com/jobs.rss"
+
+[[company]]
+name = "WEQ Technologies"
+type = "smartrecruiters"
+company = "WEQTechnologies"
+country = "in"
+
+[[company]]
+name = "Western Union"
+type = "greenhouse"
+board = "westernunion"
+check_every_minutes = 120
+
+[[company]]
+name = "WinnerBrands"
+type = "rss"
+url = "https://careers.winnerbrands.in/jobs.rss"
+
+[[company]]
+name = "WNS"
+type = "smartrecruiters"
+company = "wnsglobalservices144"
+country = "in"
+
+[[company]]
+name = "Wood"
+type = "oracle"
+url = "https://ehif.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+
+[[company]]
+name = "Wärtsilä Oyj Abp."
+type = "successfactors"
+url = "https://careers.wartsila.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Xendit"
+type = "greenhouse"
+board = "xendit"
+check_every_minutes = 120
+
+[[company]]
+name = "Xogene Services LLC"
+type = "recruitee"
+account = "xogene"
+
+[[company]]
+name = "XPO Logistics"
+type = "successfactors"
+url = "https://jobs.xpo.com"
+check_every_minutes = 240
+
+[[company]]
+name = "Yara International ASA"
+type = "successfactors"
+url = "https://jobs.yara.com"
+
+[[company]]
+name = "YipitData"
+type = "greenhouse"
+board = "yipitdata"
+check_every_minutes = 120
+
+[[company]]
+name = "Yubico Inc."
+type = "greenhouse"
+board = "yubico"
+check_every_minutes = 120
+
+[[company]]
+name = "Zafin"
+type = "greenhouse"
+board = "zafinlabsamericasinc"
+check_every_minutes = 120
+
+[[company]]
+name = "Zalaris ASA"
+type = "successfactors"
+url = "https://jobs.zalaris.com"
+
+[[company]]
+name = "Zamil Industrial"
+type = "oracle"
+url = "https://elzx.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/jobs"
+
+[[company]]
+name = "ZDHC Foundation"
+type = "recruitee"
+account = "zdhcfoundation"
+
+[[company]]
+name = "ZeroNorth"
+type = "rss"
+url = "https://careers.zeronorth.com/jobs.rss"
+
+[[company]]
+name = "ZimVie US Corp LLC"
+type = "successfactors"
+url = "https://careers.zimvie.com"
+
+[[company]]
+name = "Zinnov"
+type = "greenhouse"
+board = "zinnov"
+check_every_minutes = 120
+
+[[company]]
+name = "ZoomRx"
+type = "greenhouse"
+board = "zoomrx"
+check_every_minutes = 120
+
+[[company]]
+name = "Amazon (Stapply dataset)"
+type = "ats_index"
+platform = "amazon"
+country = "in"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Apple (Stapply dataset)"
+type = "ats_index"
+platform = "apple"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Employers on BrassRing (Stapply dataset)"
+type = "ats_index"
+platform = "brassring"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Employers on Comeet (Stapply dataset)"
+type = "ats_index"
+platform = "comeet"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Employers on Dayforce (Stapply dataset)"
+type = "ats_index"
+platform = "dayforce"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Employers on Gem (Stapply dataset)"
+type = "ats_index"
+platform = "gem"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Employers on Jobvite (Stapply dataset)"
+type = "ats_index"
+platform = "jobvite"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Meta (Stapply dataset)"
+type = "ats_index"
+platform = "meta"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Employers on Paradox (Stapply dataset)"
+type = "ats_index"
+platform = "paradox"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Employers on Pinpoint (Stapply dataset)"
+type = "ats_index"
+platform = "pinpoint"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Employers on Recruiterbox (Stapply dataset)"
+type = "ats_index"
+platform = "recruiterbox"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Employers on Recruiterflow (Stapply dataset)"
+type = "ats_index"
+platform = "recruiterflow"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Employers on Taleo Business Edition (Stapply dataset)"
+type = "ats_index"
+platform = "taleo"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Tesla (Stapply dataset)"
+type = "ats_index"
+platform = "tesla"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Employers on UKG (Stapply dataset)"
+type = "ats_index"
+platform = "ukg"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Employers on Y Combinator (Stapply dataset)"
+type = "ats_index"
+platform = "ycombinator"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Employers on Zoho Recruit (Stapply dataset)"
+type = "ats_index"
+platform = "zoho_recruit"
+careers_url = "https://github.com/kalil0321/ats-scrapers"
+check_every_minutes = 240
+
+[[company]]
+name = "Pune Job Radar (Adzuna and Jooble)"
+type = "github_list"
+repo = "claude121026-glitch/pune-job-radar"
+path = "web/jobs.json"
+skip = "workday|lever|greenhouse|smartrecruiters|ashby"
+careers_url = "https://github.com/claude121026-glitch/pune-job-radar"

@@ -17,7 +17,7 @@ from . import http, market
 from .alert_text import is_junior, kind_of
 from .config import MANUAL_LINK_TYPES, MANY_EMPLOYERS, SNAPSHOT_TYPES, Company, Config, Filters, FullTime, base_name, fold
 from .fields import degrees_named, years_asked
-from .indexes import INDIAN_PLATFORMS
+from .indexes import UNDATED, reads_india
 from .job_text import job_text
 from .models import Job
 from .notify import Notifier, send_all
@@ -416,11 +416,11 @@ def is_old_posting(company: Company, job: Job, now: datetime | None = None) -> b
         current = now or datetime.now(timezone.utc)
         stamp = _date(job.board_posted)
         if not stamp:
-            return True
+            return not (reads_india(company) and company.options.get("platform") in UNDATED)
         if len(job.board_posted) == 10:
             return not 0 <= (current.date() - stamp.date()).days <= 1
         # The files with Indian employers are built once a day from lists read an hour earlier: a day is too short for them.
-        most = 48 if company.options.get("platform") in INDIAN_PLATFORMS else 24
+        most = 48 if reads_india(company) else 24
         return not timedelta(0) <= current - stamp <= timedelta(hours=most)
     if company.type == "tech_index":
         # Date-only tracker entries may alert today or yesterday, never on a late import.
@@ -473,7 +473,7 @@ def note_open(store: Store, company: Company, jobs: list[Job], first_run: bool =
                 unclear.append(j)
         store.note_open(company.name, "fulltime" if fulltime else "student", listed, fitting, capped, unclear,
                         exact=not _rough_titles(company) and company.type not in UNTITLED_TYPES)
-        if company.options.get("platform") in INDIAN_PLATFORMS:   # their list says what each job asks for; no page is ever opened
+        if reads_india(company):   # their list says what each job asks for; no page is ever opened
             for j in fitting:
                 store.note_asks(company.name, j.id, j.years, j.degrees)
 

@@ -19,10 +19,20 @@ LEVEL = "https://raw.githubusercontent.com/finalburner/ai-jobs-list/main/README.
 STAPPLY = "https://storage.stapply.ai/jobs/v1/"
 PLATFORMS = {"amazon", "rexx", "coveto", "onapply", "breezy", "bite"}
 # Hiring systems we can't visit (Darwinbox, Keka, Workable) or have no reader for: only their Indian rows in this dataset are read.
-INDIAN_PLATFORMS = {"darwinbox", "keka", "avature", "bamboohr", "career_site", "cornerstone", "jazzhr", "rippling", "talentbrew", "taleo_enterprise", "workable"}
+INDIAN_PLATFORMS = {"darwinbox", "keka", "avature", "bamboohr", "career_site", "cornerstone", "jazzhr", "rippling", "talentbrew", "taleo_enterprise", "workable",
+                    "apple", "brassring", "comeet", "dayforce", "gem", "jobvite", "meta", "paradox", "pinpoint", "recruiterbox", "recruiterflow", "taleo",
+                    "tesla", "ukg", "ycombinator", "zoho_recruit"}
+# These name no day for some or all of their jobs. A job that is new in such a file counts as new: the file comes once a day.
+UNDATED = {"brassring", "comeet", "jobvite", "meta", "recruiterbox", "tesla", "ycombinator"}
 INDIAN_DAYS = 90   # an ad older than this is hardly still open
 MAX_FILE = 25_000_000
 MAX_WORLD_FILE = 200_000_000   # the files of the systems above hold jobs of the whole world (Workable: 111 MB)
+
+
+def reads_india(company: Company) -> bool:
+    """Is this a file of which only the Indian rows are read? (Amazon's has a second reader, for Europe.)"""
+    platform = company.options.get("platform")
+    return company.type == "ats_index" and (platform in INDIAN_PLATFORMS or platform == "amazon" and company.options.get("country") == "in")
 
 
 def _time(value: str) -> datetime:
@@ -254,7 +264,7 @@ def ats(company: Company, previous: str) -> Snapshot:
     snap = Snapshot(_time(manifest.get("generated_at")), previous, 36)
     if previous == snap.version:
         return snap
-    if platform in INDIAN_PLATFORMS:
+    if reads_india(company):
         return _indian(company, platform, info, snap)
     seen = set()
     vacancies: dict[str, dict] = {}
@@ -320,6 +330,23 @@ def ats(company: Company, previous: str) -> Snapshot:
 
 
 _INDIAN_LINKS = {   # what a job's address must look like; {host} and {id} come from its identifier in the file
+    "amazon": r"https://www\.amazon\.jobs/en/jobs/{id}/[\w%-]*",
+    "apple": r"https://jobs\.apple\.com/en-us/details/{id}(?:/[\w%-]*)?",
+    "brassring": r"https://[\w.-]+/TGnewUI/Search/home/HomeWithPreLoad\?[^#\s]*\bjobid={id}",
+    "comeet": r"https://[\w.-]+/\S*{id}\S*",
+    "dayforce": r"https://jobs\.dayforcehcm\.com/(?:[\w-]+/)+jobs/{id}",
+    "gem": r"https://jobs\.gem\.com/[\w.-]+/{id}",
+    "jobvite": r"https://{host}/job/{id}(?:\?nl=1)?",
+    "meta": r"https://www\.metacareers\.com/jobs/{id}/",
+    "paradox": r"https://{host}/(?:[^?#\s]+/)?job/{id}",
+    "pinpoint": r"https://[\w.-]+/(?:[\w-]+/)?postings/[0-9a-f-]{36}",
+    "recruiterbox": r"https://[\w-]+\.hire\.trakstar\.com/jobs/{id}/",
+    "recruiterflow": r"https://{host}/jobs/{id}",
+    "taleo": r"https://\w+\.tbe\.taleo\.net/\w+/ats/careers/v2/viewRequisition\?org=\w+&cws=\d+&rid={id}",
+    "tesla": r"https://www\.tesla\.com/careers/search/job/(?:[\w%-]*-)?{id}",
+    "ukg": r"https://recruiting\d*\.ultipro\.(?:com|ca)/\w+/JobBoard/[\w-]+/OpportunityDetail\?opportunityId={id}",
+    "ycombinator": r"https://www\.ycombinator\.com/companies/[\w-]+/jobs/[\w-]+",
+    "zoho_recruit": r"https://[\w.-]+/jobs/[\w-]+/{id}",
     "avature": r"https://{host}/(?:[^?#\s]+/)?(?:{id}(?:\?[^#\s]*)?|JobDetail\?jobId={id})",
     "bamboohr": r"https://{host}/careers/{id}",
     "career_site": r"https://{host}{id}",
@@ -334,7 +361,15 @@ _INDIAN_LINKS = {   # what a job's address must look like; {host} and {id} come 
 }
 
 
-_SILENT = {"IBM"}   # 3,265 ads whose text in the file never says how many years they ask for: only titles for beginners count
+# Their text in the file (nearly) never says how many years they ask for, so only titles for beginners count: IBM (3,265 ads),
+# Amazon (2,285; its demands stand in a part that the file leaves out), UBS and Deltek.
+_SILENT = {"IBM", "Amazon", "UBS", "Deltek"}
+_FIRST_GRADE = re.compile(r"\b(?:I|1)\b|\b(?i:associate|trainee|graduate|fresher|early career|entry level)\b(?! director| manager| vice)")
+
+
+def _beginner(employer: str, title: str) -> bool:
+    """Amazon calls the first grade "Data Engineer I" or "IT Support Associate". At IBM these words say less."""
+    return is_junior(title) or employer != "IBM" and bool(_FIRST_GRADE.search(title))
 
 
 def _years(row: dict) -> int | None:
@@ -354,19 +389,28 @@ def _indian(company: Company, platform: str, info: dict, snap: Snapshot) -> Snap
     seen, columns = set(), [*_COLUMNS, "experience", "employment_type", "description"]
     for row in _ats_rows(platform, info, columns, "IN"):
         ident = _text(row["global_id"])
+        if platform == "zoho_recruit" and ident in seen:          # one employer under two addresses
+            continue
         if row["ats_type"] != platform or not ident.startswith(platform + ":") or ident in seen:
             raise FetchError("Wrong platform or repeated ATS identifier")
         seen.add(ident)
         if row["country_iso"] != "IN" or str(row["is_stale"]).lower() != "false" or row["employment_type"] in ("INTERN", "PART_TIME"):
             continue
-        if not row["posted_at"] or not row["fetched_at"] or snap.now - _time(str(row["fetched_at"])) > timedelta(hours=48):
+        dated = bool(row["posted_at"])
+        if not (dated or platform in UNDATED) or not row["fetched_at"] or snap.now - _time(str(row["fetched_at"])) > timedelta(hours=48):
             continue
         host, _, number = ident.removeprefix(platform + ":").rpartition(":")
-        form = _INDIAN_LINKS[platform].replace("{id}", re.escape(number)).replace("{host}", re.escape(host.split(":")[0]))
+        if platform in ("brassring", "comeet"):
+            number = number.rpartition("/")[2]                     # employer/job
+        elif platform == "amazon":
+            number = number.partition("@")[0]                      # 123@loc1: one job in several towns
+        # Comeet's jobs stand on the employers' own sites, which write 8A.25C also as 8a-25c or 8A25C.
+        wanted = "(?i:" + "[.-]?".join(map(re.escape, number.split("."))) + ")" if platform == "comeet" else re.escape(number)
+        form = _INDIAN_LINKS[platform].replace("{id}", wanted).replace("{host}", re.escape(host.split(":")[0]))
         link, title, employer = _text(row["url"]), _text(row["title"]), _text(row["company"])
         try:
-            said = str(row["posted_at"])
-            stamp = _time(said + "+00:00" if re.fullmatch(r"[\d-]{10}[T ]00:00:00", said) else said)   # a bare day
+            said = str(row["posted_at"]) if dated else snap.now.isoformat()
+            stamp = _time(said + "+00:00" if re.fullmatch(r"[\d-]{10}[T ][\d:.]+", said) else said)   # a bare day, or no time zone
         except FetchError:
             snap.invalid += 1
             continue
@@ -376,7 +420,10 @@ def _indian(company: Company, platform: str, info: dict, snap: Snapshot) -> Snap
         if snap.now - stamp > timedelta(days=INDIAN_DAYS):
             continue
         years = _years(row)
-        if (employer in _SILENT if years is None else years > company.filters.max_years) and not is_junior(title):
+        if years is None and employer in _SILENT:
+            if not _beginner(employer, title):
+                continue
+        elif years is not None and years > company.filters.max_years and not is_junior(title):
             continue
         place = _text(row["location"]) or "India"
         if str(row["is_remote"]).lower() == "true" and "remote" not in place.lower():
@@ -384,8 +431,10 @@ def _indian(company: Company, platform: str, info: dict, snap: Snapshot) -> Snap
         # Midnight stands for a day and says nothing about the hour. Darwinbox writes midnight in India, 18:30 UTC of the day before.
         clock = (stamp.hour, stamp.minute, stamp.second)
         when = (stamp + timedelta(hours=5, minutes=30)).date().isoformat() if clock[:2] == (18, 30) else stamp.date().isoformat() if clock == (0, 0, 0) else stamp.isoformat()
+        when = when if dated else ""
         text = _text(row["description"])
-        snap.jobs.append(Job(ident, title, link, place, posted=when, board_posted=when, employer=employer, category=text[:1500],
+        # Zoho's own numbers, as in indian_sites.zoho: an employer that is also read directly alerts once (Store.seen_elsewhere).
+        snap.jobs.append(Job(number if platform == "zoho_recruit" else ident, title, link, place, posted=when, board_posted=when, employer=employer, category=text[:1500],
                              years=years, degrees=" ".join(degrees_named(text))))
     if not snap.jobs:
         raise FetchError("No readable ATS vacancies")

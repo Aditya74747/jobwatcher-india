@@ -59,3 +59,15 @@ By town and field, from lists of employers (Hyderabad and Bengaluru aerospace, A
 - **Already covered by the Darwinbox and Keka files:** Uno Minda, Ashok Leyland, Kirloskar Oil Engines, Praj, Pixxel, Data Patterns, LMW, Thermax, Shardul Amarchand, Evalueserve, LatentView, Datamatics, Quick Heal, ELGi, India Law LLP, MTAR, CleverTap.
 - **Refuse or forbid visits:** JSA, Dentons Link Legal, Wheels India, Torrent Power, CDW, Endurance, Ace Micromatic, Euler Motors, Bacancy, Zepto, IndiaNIC; LawSikho's list (its robots.txt closes the address).
 - **No reader possible or not built:** PeopleStrong (Amara Raja, Rane), RippleHire (LTM), Sense (Varroc), Kula (MoEngage), Zwayam (Persistent), iCIMS (QuisLex, Bridgenext), eazework (Lakshmikumaran), Trilegal's portal. Icertis lists no job in India on its public site.
+
+## Third search, 1 January 2027
+
+From the published job files of the same day: employers with a recent job in the wanted towns that were not watched yet. Each was read once with our own reader before it was added.
+
+- **Added:** SuccessFactors 81, Greenhouse 69, Ashby 68, Teamtailor 56, SmartRecruiters 42, Oracle 37, Lever 31, Breezy 26, Recruitee 23, Phenom 9, Join 6, Eightfold 4, Personio 3. Among them ExxonMobil, Alstom, AGCO, Halliburton, Colgate-Palmolive, Berger Paints, Indian Hotels (Taj), Fortis, Dalmia Bharat, SBI Card, Varun Beverages, WNS, Lenskart, JCB India, Airwallex.
+- **A better list of the same employer:** Arcadis, Bristol Myers Squibb, Fortive, Micron and Ralliant now through Eightfold, Mastercard and Alight through Phenom, Corning through SuccessFactors. Four of them had waited in Workday's long queue.
+- **From files only** (`ats_index`): Amazon, Apple, Meta, Tesla, and the employers on BrassRing, Comeet, Dayforce, Gem, Jobvite, Paradox, Pinpoint, Recruiterbox, Recruiterflow, Taleo Business Edition, UKG, Y Combinator and Zoho Recruit.
+- **Refuse programs (403 or 429), so out:** HSBC, Netflix, Fluor, Teva, CoStar, Insight, Forvia, Albemarle and Millennium on Eightfold. NVIDIA stays on Workday for the same reason. SixSense and PAMP forbid it in robots.txt.
+- **Broken or unreachable that day:** JK Cement and Shapoorji Pallonji (certificate expired), Zeotap, EWOR, DAMAC, athenahealth's Phenom page, and old SuccessFactors addresses (Atlas Copco, Sony Pictures Networks, SPX Flow, Air Arabia, Vistance).
+- **Files left out:** ADP, Paycom, Paycor, Paylocity (2 to 6 fitting jobs for 30 to 90 MB a day), ClearCompany, CATS.
+- **Law:** Lawctopus forbids all programs in robots.txt. LawFoyer has posted nothing since 9 December and keeps the ads behind a login.

@@ -46,9 +46,11 @@ Found on 31 December 2026: about 400 repositories from 35 searches on GitHub, 25
 | lampzi/New-Grad-Jobs-India | employers' sites | daily | 72 |
 | Tivrin (two lists) | employers' sites; one only finance and consulting | daily | 55, 44 |
 | iam-amd/aishu-public-job-listings | finance in Chennai | daily | 54 |
+| claude121026-glitch/pune-job-radar | Adzuna and Jooble, Pune and Mumbai, mostly business jobs (added 1 January 2027) | daily | 316 |
 | betheonebt1one-blip/india-jobs-portal | TCS and other large companies | daily | 54 |
 
 - These lists belong to private people. One may stop, move or change its form any day: it then stands under "Sites that failed" in the report. Remove it if that lasts.
 - Nobody checks these ads. Some recruiters behind them ask for money: a real employer never does.
+- somesh-chaudhary/bengaluru-tech-openings (1 January 2027): 103 fitting jobs, but all of employers we read ourselves. Not added.
 - No list for law was found; law jobs are only a few in the others.
 - Not used: government job lists (other jobs), lists last changed weeks ago (BINGUMALLASUDHEESH, KovvaliPrameela: Naukri), and saved links without a company or title (romyaranjan08: Naukri).

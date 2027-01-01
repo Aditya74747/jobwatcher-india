@@ -182,6 +182,14 @@ def test_indian_files_keep_what_a_graduate_can_apply_for(monkeypatch):
     ("talentbrew", "careers.arm.com:1007", "https://careers.arm.com/job/bengaluru/modelling/33099/1007"),
     ("taleo_enterprise", "ieee:260429", "https://ieee.taleo.net/careersection/2/jobdetail.ftl?job=260429&lang=en"),
     ("workable", "F44E", "https://apply.workable.com/j/F44E"),
+    ("apple", "200314122", "https://jobs.apple.com/en-us/details/200314122/in-technical-specialist"),
+    ("dayforce", "accuris:CANDIDATEPORTAL:1797", "https://jobs.dayforcehcm.com/en-US/accuris/CANDIDATEPORTAL/jobs/1797"),
+    ("gem", "am9icG9zdDrI", "https://jobs.gem.com/kriswork/am9icG9zdDrI"),
+    ("jobvite", "jobs.jobvite.com/isg-one:o4QdBfws", "https://jobs.jobvite.com/isg-one/job/o4QdBfws?nl=1"),
+    ("paradox", "careers.fedex.com:P25-1", "https://careers.fedex.com/full-stack-developer/job/P25-1"),
+    ("recruiterflow", "recruiterflow.com/coinswitch:662", "https://recruiterflow.com/coinswitch/jobs/662"),
+    ("taleo", "phe.tbe.taleo.net/EDUV6K:5034", "https://phe.tbe.taleo.net/phe02/ats/careers/v2/viewRequisition?org=EDUV6K&cws=38&rid=5034"),
+    ("ukg", "01715107-92cd", "https://recruiting2.ultipro.com/ADV1023AVR/JobBoard/6051d363-03fe/OpportunityDetail?opportunityId=01715107-92cd"),
 ])
 def test_files_of_the_other_hiring_systems(platform, ident, url, monkeypatch):
     day = (datetime.now(timezone.utc) - timedelta(days=1)).date().isoformat()
@@ -197,6 +205,53 @@ def test_ibm_ads_hide_the_experience_so_only_beginners_titles_count(monkeypatch)
         return dict(global_id=f"avature:careers.ibm.com:{n}", url=f"https://careers.ibm.com/en_US/careers/JobDetail?jobId={n}", title=title, company="IBM", experience=None)
     c = indian("avature", [ibm(1, "Application Developer-SAP ABAP HANA"), ibm(2, "Graduate Trainee Developer")], monkeypatch)
     assert [j.title for j in sources.fetch_jobs(c)] == ["Graduate Trainee Developer"]
+
+
+@pytest.mark.parametrize("platform, ident, url", [
+    ("brassring", "25008/355056", "https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=25008&siteid=5131&PageType=JobDetails&jobid=355056"),
+    ("comeet", "06.004/8A.25C", "https://coralogix.com/careers/co/gurugram/8A.25C/consultant/all/?t=1796881448065#apply"),
+    ("comeet", "D3.003/59.77C", "https://www.ceragon.com/about-ceragon/careers/director-sourcing-59-77c"),
+    ("comeet", "71.00A/17.573", "https://corporate.solaredge.com/en/careers/open-positions?position=comeet-17573"),
+    ("jobvite", "jobs.jobvite.com/acme:o4Q", "https://jobs.jobvite.com/acme/job/o4Q"),
+    ("meta", "1045686578504912", "https://www.metacareers.com/jobs/1045686578504912/"),
+    ("recruiterbox", "fk0z3kf", "https://allendigital.hire.trakstar.com/jobs/fk0z3kf/"),
+    ("tesla", "273437", "https://www.tesla.com/careers/search/job/dft-engineer-273437"),
+    ("ycombinator", "113087", "https://www.ycombinator.com/companies/adalat-ai/jobs/1cL4JjJ-full-stack-engineer"),
+])
+def test_files_without_days_count_a_job_as_new_when_it_appears(platform, ident, url, monkeypatch):
+    c = indian(platform, [dict(global_id=f"{platform}:{ident}", url=url, posted_at=None)], monkeypatch)
+    [job] = sources.fetch_jobs(c)
+    assert job.url == url and job.posted == "" and not watcher.is_old_posting(c, job)
+    dated = indian("keka", [keka(1, posted_at=None), keka(2)], monkeypatch)      # elsewhere a missing day is a fault
+    assert [j.id.rsplit(":", 1)[-1] for j in sources.fetch_jobs(dated)] == ["2"]
+
+
+def test_a_zoho_job_read_directly_too_alerts_once(monkeypatch, tmp_path):
+    url = "https://acme.zohorecruit.in/jobs/Careers/25955000629391510"
+    [job] = sources.fetch_jobs(indian("zoho_recruit", [dict(global_id="zoho_recruit:25955000629391510", url=url)], monkeypatch))
+    store = Store(tmp_path / "z.db")
+    store.record("Acme", [Job("25955000629391510", job.title, url)])
+    assert store.seen_elsewhere("Employers on Zoho", job) == "Acme"
+    store.close()
+
+
+def test_amazons_indian_jobs_for_beginners(monkeypatch):
+    def amazon(n, title, **more):
+        return dict(global_id=f"amazon:{n}", url=f"https://www.amazon.jobs/en/jobs/{n.partition('@')[0]}/x-y", title=title, company="Amazon", **{"experience": None, **more})
+    day = datetime.now(timezone.utc).date().isoformat() + "T00:00:00"
+    c = indian("amazon", [amazon("1", "Data Engineer I, Alexa", posted_at=day), amazon("2@loc1", "IT Support Associate", posted_at=day), amazon("3", "Data Scientist", posted_at=day),
+                          amazon("4", "Business Analyst II", posted_at=day), amazon("5", "Support Engineer", description="1 year of experience", posted_at=day),
+                          amazon("6", "Data Engineer I", country_iso="US", posted_at=day)], monkeypatch)
+    c.options["country"] = "in"
+    jobs = sources.fetch_jobs(c)
+    assert [j.title for j in jobs] == ["Data Engineer I, Alexa", "IT Support Associate", "Support Engineer"]
+    assert indexes.reads_india(c) and not watcher.is_old_posting(c, jobs[0])
+
+
+def test_days_with_an_hour_but_no_time_zone_are_read(monkeypatch):
+    when = (datetime.now(timezone.utc) - timedelta(days=3)).replace(tzinfo=None).isoformat()
+    [job] = sources.fetch_jobs(indian("keka", [keka(1, posted_at=when)], monkeypatch))
+    assert job.posted[:10] == when[:10]
 
 
 def test_only_the_rows_of_one_country_are_unpacked(monkeypatch):

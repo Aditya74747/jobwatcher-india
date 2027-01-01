@@ -154,6 +154,9 @@ def countries_of(text: str) -> list[str]:
 
 
 _INDIAN_STATE = re.compile(r"\b(?:AP|AS|BR|CG|CH|CT|DL|GA|GJ|HP|HR|JH|JK|KA|KL|MH|MP|OD|OR|PB|PY|RJ|TG|TN|TS|UK|UP|UT|WB),\s*IN\b")
+# India's code where it isn't Indiana's: "Hyderabad, IN, 500 032", "Pune, IND-27, IN, 411005" (Indian post codes have six digits,
+# American ones five), "IN - Bangalore", "IN-Pune". The town still has to be an Indian one.
+_INDIA_CODE = re.compile(r"^\s*IND?\s*-\s*(?=\w)|,\s*IND-\w{1,3}\b|(?:,\s*[A-Z]{2})?,\s*IN(?=\s*,\s*\d{3} ?\d{3}\s*$)")
 # A place in India without its town. The states are those of the wanted towns.
 _NO_TOWN = re.compile(r"(?:\s*(?:india|bharat|ind|in|karnataka|telangana|maharashtra|tamil nadu|gujarat|ka|tg|ts|mh|tn|gj|\d+ locations|multiple locations|multiple cities|various locations"
                       r"|pan india|all locations|any location|flexible|hybrid|office)\s*[,()/-]*)+")
@@ -374,6 +377,7 @@ class Filters:
         """One place. "Hyderabad, Pakistan" and "Delhi, NY" are elsewhere; "Bengaluru, IN" isn't in Indiana."""
         if re.search(r"\bindia\b", fold(place)):
             return True
+        place = _INDIA_CODE.sub("", place)
         text = place_text(place if _INDIAN_STATE.search(place) else re.sub(r",\s*IN$", "", place.strip()))
         return bool(self._locations and self._locations.search(text)) and not (self._outside and self._outside.search(text))
 

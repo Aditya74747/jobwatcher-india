@@ -48,7 +48,7 @@ def test_dropped(cfg, title, why):
 
 @pytest.mark.parametrize("place,ok", [
     ("Bengaluru", True), ("Gangaikondan, TN, IN", True), ("Remote - India", True), ("Pune; London", True), ("IND - Hyderabad", True),
-    ("Indianapolis, IN", False), ("Whitestown, IN", False), ("Bengaluru, IN", True), ("Delhi, NY", False), ("Berlin, Germany", False), ("Remote", False), ("Punjab, Pakistan", False), ("Hyderabad, Pakistan", False), ("Weiterstadt", False),
+    ("Indianapolis, IN", False), ("Whitestown, IN", False), ("Bengaluru, IN", True), ("Hyderabad, IN, 500 032", True), ("Bengaluru, IND-29, IN, 560035", True), ("Chennai, TN, IN, 600113", True), ("Nashville, TN, 37201", False), ("IN - Bangalore", True), ("IN-Pune", True), ("Bloomington, IN, 47401", False), ("IN - Bloomington", False), ("Delhi, NY", False), ("Berlin, Germany", False), ("Remote", False), ("Punjab, Pakistan", False), ("Hyderabad, Pakistan", False), ("Weiterstadt", False),
 ])
 def test_only_india(cfg, place, ok):
     assert cfg.filters.location_ok(place) is ok

@@ -62,7 +62,7 @@ def test_naukri_links_say_town_years_and_day(monkeypatch, filters, tmp_path):
 def test_a_json_list(monkeypatch, filters):
     row = {"title": "Data Analyst", "company": {"name": "Acme"}, "locations": ["Bengaluru"], "apply_url": "https://acme.test/1?utm_source=x&id=7", "posted_at": DAY}
     rows = [row, row | {"apply_url": "https://acme.test/2", "experience": {"min": 4.0}}, row | {"apply_url": "https://acme.test/3", "type": "Internship"},
-            row | {"apply_url": "https://acme.test/4", "status": "EXPIRED"}, row | {"apply_url": "https://acme.test/5", "source": "Telegram @x"},
+            row | {"apply_url": "https://acme.test/4", "status": "EXPIRED"}, row | {"apply_url": "https://acme.test/7", "closed": "2026-12-30"}, row | {"apply_url": "https://acme.test/5", "source": "Telegram @x"},
             row | {"apply_url": "javascript:alert(1)"}, row | {"apply_url": "https://acme.test/6", "locations": []}]
     [job] = read(monkeypatch, filters, "a/jobs.json", json.dumps({"jobs": rows}), skip="telegram")
     assert (job.id, job.employer, job.location, job.years) == ("https://acme.test/1?id=7", "Acme", "Bengaluru, India", None)
